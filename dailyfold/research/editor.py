@@ -11,6 +11,7 @@ from ..models import SECTION_MODELS
 from .context import BUILDERS, EditionInputs
 from .fallbacks import FALLBACKS
 from .providers import Provider, Usage
+from .style import tells
 
 log = logging.getLogger(__name__)
 
@@ -21,7 +22,10 @@ class BudgetReached(Exception):
 
 RESEARCH_TASK = ("Research today's material for your desk as your instructions describe. Reply with "
                  "working notes for the writer: verified facts, numbers with units, what is new since "
-                 "previous coverage, open questions, and the URL behind every claim.")
+                 "previous coverage, open questions, and the URL behind every claim. For each source, "
+                 "copy the one to three sentences that say it best exactly as written, in quotation "
+                 "marks with who wrote or said them, so the writer can quote the original rather than "
+                 "paraphrase it.")
 WRITE_TASK = ("Write today's section from the context and research notes. Every URL you cite must "
               "appear in the context or the notes.")
 
@@ -66,7 +70,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
     estimated_so_far = 0.0  # what the estimates said the paid steps run so far would cost
     for i, key in enumerate(desks):
         cfg = s.desk(key)
-        started, usage, notes, status = time.time(), Usage(), "", "ok"
+        started, usage, notes, status, style = time.time(), Usage(), "", "ok", []
         # Re-plan with the money really left and the estimates scaled by how far real costs
         # have run from them so far: writing for every remaining desk stays reserved, and
         # research still goes by priority, including to desks that come later.
@@ -106,6 +110,9 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                                     SECTION_MODELS[key], effort=effort, model=cfg.model,
                                     max_tokens=cfg.max_tokens, usage=usage)
             inp.sections[key] = result.model_dump(mode="json")
+            style = tells(inp.sections[key])
+            if style:
+                log.warning("desk %s: machine-prose habits slipped through: %s", key, ", ".join(style))
         except Exception as exc:
             log.warning("desk %s fell back: %s", key, exc)
             fallback = FALLBACKS.get(key)
@@ -117,7 +124,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                 status = f"omitted: {exc}"
         total.add(usage)
         report.append({"desk": key, "status": status, "seconds": round(time.time() - started, 1),
-                       **usage.as_dict()})
+                       **usage.as_dict(), **({"style": style} if style else {})})
         log.info("desk %-13s %s (%.1fs, $%.3f)", key, status, time.time() - started, usage.cost_usd)
     return {"usage": total.as_dict(), "desks": report}
 
