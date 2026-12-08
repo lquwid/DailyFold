@@ -195,6 +195,8 @@ def _report(result: dict) -> None:
     print(f"Edition {result['date']}")
     for desk in result["desks"]:
         print(f"  {desk['desk']:<14} {desk['status'][:90]}  ({desk['seconds']}s, ${desk['cost_usd']:.3f}, {desk['web_searches']} searches)")
+        if desk.get("style"):
+            print(f"  {'':<14} machine-prose habits: {', '.join(desk['style'])}")
     usage = result["usage"]
     print(f"  total: {usage['calls']} calls, {usage['input_tokens']:,} in / {usage['output_tokens']:,} out tokens, "
           f"{usage['web_searches']} searches, ${usage['cost_usd']:.2f}")
