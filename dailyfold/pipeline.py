@@ -20,7 +20,7 @@ from .collect.search import collect_search
 from .collect.weather_local import collect_local
 from .collect.weather_world import collect_world
 from .config import Settings
-from .deliver.notify import feedback_url, pull_feedback, send_notification
+from .deliver.notify import feedback_url, notify_edition, pull_feedback
 from .net import Net
 from .render.build import Renderer
 from .research.context import EditionInputs
@@ -111,12 +111,9 @@ def run(settings: Settings, *, day: date | None = None, provider_name: str | Non
         if fragment:
             outputs["fragment"] = str(renderer.write_bundle(edition, media_dir, settings.dist_dir / f"dailyfold-{day}.fragment.html", fragment=True))
         if notify:
-            base = settings.edition.base_url.rstrip("/")
-            try:
-                outputs["notify"] = send_notification(settings, net, edition, f"{base}/e/{day}/" if base else "")
-            except Exception as exc:
-                outputs["notify"] = f"notification failed: {exc}"
+            outputs["notify"] = notify_edition(settings, net, edition)
         store.prune(keep_days=60)
+        _prune_raw(settings, keep_days=7)
         return {"date": day.isoformat(), "usage": desks["usage"], "desks": desks["desks"], "outputs": outputs}
     finally:
         store.close()
@@ -254,6 +251,17 @@ def _remember(settings: Settings, store: Store, day: date, edition: dict) -> Non
     number = (day - settings.edition.first_issue).days + 1
     meta = edition["meta"]
     store.record_edition(day, number, "published", meta["provider"], meta["model"], meta["stats"]["usage"])
+
+
+def _prune_raw(settings: Settings, keep_days: int) -> None:
+    """Raw snapshots and research notes are only useful for re-running a recent day."""
+    root = settings.data_dir / "raw"
+    if not root.is_dir():
+        return
+    cutoff = (date.today() - timedelta(days=keep_days)).isoformat()
+    for folder in root.iterdir():
+        if folder.is_dir() and folder.name < cutoff:
+            shutil.rmtree(folder, ignore_errors=True)
 
 
 def _load(path: Path):

@@ -1,12 +1,24 @@
 name: Daily edition
 
-# 10:05 and 11:05 UTC are 6:05 a.m. in Boston in summer and winter respectively.
-# `--if-due` makes the second run a no-op once the day's edition exists.
+# On demand only: nothing runs (or spends) unless you start it.
+# Start it from the phone in the GitHub app: Actions -> Daily edition -> Run workflow.
+# It builds today's paper, and skips if today's paper exists unless "rebuild" is ticked.
+# A rebuild reuses the day's saved research notes when they are still cached, so it costs
+# only the writing. To build every morning on a timer instead, add under `on:`
+#   schedule:
+#     - cron: "5 11 * * *"    # 6:05 a.m. Boston in winter (10:05 UTC in summer)
 on:
-  schedule:
-    - cron: "5 10 * * *"
-    - cron: "5 11 * * *"
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Rebuild today's paper even if it exists (spends again)"
+        type: boolean
+        default: false
+      preset:
+        description: "Cost preset for this run (config = what config.yaml says)"
+        type: choice
+        options: [config, digest, lean, standard]
+        default: config
 
 permissions:
   contents: write
@@ -18,9 +30,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  edition:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       NWS_CONTACT: ${{ secrets.NWS_CONTACT }}
@@ -40,37 +55,68 @@ jobs:
       - name: Install
         run: pip install -e .
 
-      # Editions' images and radar loops aren't committed; carry them from run to run.
-      - uses: actions/cache@v4
+      # Edition media (images, radar loops) and the last week's research notes aren't committed;
+      # carry them from run to run. Notes let a retry or rebuild skip research it already paid for.
+      - uses: actions/cache/restore@v4
         with:
-          path: site/e
-          key: edition-media-${{ github.run_id }}
-          restore-keys: edition-media-
+          path: |
+            site/e
+            data/raw
+          key: edition-cache-${{ github.run_id }}
+          restore-keys: edition-cache-
 
       - name: Build the edition
-        run: python -m dailyfold run --if-due
-
-      - name: Render the site from every saved edition
-        run: python -m dailyfold render
+        env:
+          REBUILD: ${{ inputs.rebuild }}
+          PRESET: ${{ inputs.preset }}
+        run: |
+          opts="-v"
+          if [ -n "$PRESET" ] && [ "$PRESET" != "config" ]; then opts="$opts --preset $PRESET"; fi
+          if [ "$REBUILD" = "true" ]; then
+            python -m dailyfold $opts run --today --no-notify
+          else
+            python -m dailyfold $opts run --today --if-missing --no-notify
+          fi
 
       - name: Keep the backlog and the edition
+        id: commit
         run: |
           git config user.name "dailyfold-bot"
           git config user.email "dailyfold-bot@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "Edition $(date -u +%F)"
-          git push
+          if git diff --cached --quiet; then
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new was built; the site stays as it is."
+          else
+            git commit -m "Edition $(date -u +%F)"
+            git pull --rebase
+            git push
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render the site from every saved edition
+        if: steps.commit.outputs.built == 'true'
+        run: python -m dailyfold render
+
+      # Also saved when the build failed partway, so a retry reuses the research already bought.
+      - uses: actions/cache/save@v4
+        if: always() && steps.commit.outputs.built != 'false'
+        with:
+          path: |
+            site/e
+            data/raw
+          key: edition-cache-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.commit.outputs.built == 'true'
         with:
           path: site
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - id: deployment
+        if: steps.commit.outputs.built == 'true'
         uses: actions/deploy-pages@v4
+
+      # Ping the phone only once the page is live, so the tap never lands on a 404.
+      - name: Notify the phone
+        if: steps.commit.outputs.built == 'true'
+        run: python -m dailyfold notify

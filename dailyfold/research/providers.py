@@ -21,12 +21,19 @@ T = TypeVar("T", bound=BaseModel)
 
 # USD per million tokens: input, output, cache read. Cache writes bill at 1.25x input.
 PRICES = {
+    "claude-fable-5-2": (8.0, 40.0, 0.20),
     "claude-fable-5-1": (10.0, 50.0, 0.25),
     "claude-opus-5-5": (4.0, 20.0, 0.20),
-    "claude-sonnet-5-5": (2.0, 10.0, 0.20),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
+# A model missing from the table is priced as the most expensive one, so the cap errs on the safe side.
+_UNKNOWN = max(PRICES.values())
 WEB_SEARCH_USD = 10.0 / 1000
+
+
+def price(model: str) -> tuple[float, float, float]:
+    return PRICES.get(model, _UNKNOWN)
 
 
 class DeskError(RuntimeError):
@@ -76,27 +83,48 @@ class AnthropicProvider:
         self._anthropic = anthropic
         self.cfg = cfg
         self.model = cfg.model
-        self.client = anthropic.Anthropic(max_retries=3, timeout=900.0)
+        # Worst case per call is timeout x (retries + 1); keep it well inside the CI job's limit.
+        self.client = anthropic.Anthropic(max_retries=2, timeout=600.0)
 
-    def research(self, desk, system, prompt, *, max_searches, max_fetches, effort, model, usage) -> str:
+    def research(self, desk, system, prompt, *, max_searches, max_fetches, effort, model, usage,
+                 limit_usd: float | None = None) -> str:
+        """Research notes. `max_uses` applies per request, so the search and fetch allowances are
+        counted down across pause_turn resumes; resuming also stops once the call has spent
+        `limit_usd`. What was gathered before a stop is kept."""
         model = model or self.model
-        tools = []
-        if max_searches > 0:
-            tools.append({"type": self.cfg.web_search_tool, "name": "web_search", "max_uses": max_searches})
-        if max_fetches > 0:
-            tools.append({"type": self.cfg.web_fetch_tool, "name": "web_fetch", "max_uses": max_fetches})
         messages: list[dict] = [{"role": "user", "content": prompt}]
         notes: list[str] = []
         consulted: dict[str, str] = {}
+        spent = Usage()
+        container = None
+        searches_left, fetches_left = max_searches, max_fetches
         for _ in range(self.cfg.max_continuations + 1):
-            msg = self._call(desk, "research", model, usage, max_tokens=32000, system=system,
-                             messages=messages, tools=tools, output_config={"effort": effort},
-                             cache_control={"type": "ephemeral"})
+            # The same tools on every resume (the history refers to them), each with what is left.
+            tools = []
+            if max_searches > 0:
+                tools.append({"type": self.cfg.web_search_tool, "name": "web_search", "max_uses": searches_left})
+            if max_fetches > 0:
+                tools.append({"type": self.cfg.web_fetch_tool, "name": "web_fetch", "max_uses": fetches_left})
+            params = dict(max_tokens=16000, system=system, messages=messages, tools=tools,
+                          output_config={"effort": effort}, cache_control={"type": "ephemeral"})
+            if container:
+                params["container"] = container
+            msg = self._call(desk, "research", model, spent, **params)
             _collect_research(msg, notes, consulted)
+            container = getattr(getattr(msg, "container", None), "id", None) or container
+            server = getattr(msg.usage, "server_tool_use", None)
+            searches_left -= (getattr(server, "web_search_requests", 0) or 0) if server else 0
+            fetches_left -= (getattr(server, "web_fetch_requests", 0) or 0) if server else 0
             if msg.stop_reason != "pause_turn":
                 break
+            if limit_usd is not None and spent.cost_usd >= limit_usd:
+                log.warning("%s research stopped at $%.3f (its share of the cap is $%.3f)", desk, spent.cost_usd, limit_usd)
+                break
+            if (max_searches > 0 and searches_left <= 0) or (max_fetches > 0 and fetches_left <= 0):
+                break  # an allowance is used up: keep what was gathered rather than pay for more turns
             # A server-side tool loop hit its iteration cap; send the turn back to resume it.
             messages.append({"role": "assistant", "content": msg.content})
+        usage.add(spent)
         text = "\n".join(notes).strip()
         if consulted:
             text += "\n\nSources consulted:\n" + "\n".join(f"- {title} <{url}>" for url, title in consulted.items())
@@ -170,7 +198,8 @@ def _usage(msg, model: str) -> Usage:
     tokens_out = u.output_tokens or 0
     cache_read = getattr(u, "cache_read_input_tokens", 0) or 0
     cache_write = getattr(u, "cache_creation_input_tokens", 0) or 0
-    p_in, p_out, p_cache = PRICES.get(model, PRICES["claude-opus-5-5"])
+    # A server-side fallback bills at the model that actually answered.
+    p_in, p_out, p_cache = price(getattr(msg, "model", None) or model)
     cost = (tokens_in * p_in + tokens_out * p_out + cache_read * p_cache + cache_write * p_in * 1.25) / 1e6
     return Usage(1, tokens_in, tokens_out, cache_read, cache_write, searches, fetches, cost + searches * WEB_SEARCH_USD)
 

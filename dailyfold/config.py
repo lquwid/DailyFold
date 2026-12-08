@@ -84,10 +84,10 @@ class LLMSettings(BaseModel):
     model: str = "claude-sonnet-5-5"
     effort: str = "high"
     fallbacks: bool = True
-    web_search_tool: str = "web_search_20260209"
-    web_fetch_tool: str = "web_fetch_20260209"
-    max_continuations: int = 5
-    budget_usd: float = 4.0
+    web_search_tool: str = "web_search_20260318"
+    web_fetch_tool: str = "web_fetch_20260318"
+    max_continuations: int = 3
+    budget_usd: float = 1.0
     fixtures_dir: str = "fixtures"
 
 

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 from .config import load_settings
 from .costs import BLURBS, ORDER, PRESETS, actual, estimate, plan
+from .deliver.notify import notify_edition, send_test
 from .net import Net
 from .pipeline import collect_day, edition_date, is_due, render, run
 from .store import Store
@@ -29,7 +30,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("run", help="Build an edition end to end")
     p.add_argument("--date", type=date.fromisoformat, help="Edition date (default: the next morning's paper)")
     p.add_argument("--provider", choices=["anthropic", "fixtures", "none", "custom"], help="Override llm.provider")
+    p.add_argument("--today", action="store_true", help="Build today's paper even after the evening cutoff")
     p.add_argument("--if-due", action="store_true", help="Exit quietly unless an edition is due (for schedulers)")
+    p.add_argument("--if-missing", action="store_true", help="Exit quietly if the edition already exists (any hour)")
     p.add_argument("--no-collect", action="store_true", help="Reuse the day's saved collector output")
     p.add_argument("--no-notify", action="store_true", help="Don't send the phone notification")
     p.add_argument("--bundle", action="store_true", help="Also write a single-file HTML edition to dist/")
@@ -44,8 +47,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("render", help="Re-render the site from saved editions")
     v = sub.add_parser("serve", help="Serve site/ so you can open it on your phone over Wi-Fi")
     v.add_argument("--port", type=int, default=8000)
+    v.add_argument("--sample", action="store_true", help="Serve the sample edition built by `sample`")
     sub.add_parser("status", help="Show the backlog and recent editions")
     sub.add_parser("cost", help="Estimate what an issue costs under each preset, and show real past costs")
+    n = sub.add_parser("notify", help="Send the phone notification for the latest saved edition")
+    n.add_argument("--test", action="store_true", help="Send a test ping instead, to check your ntfy setup")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
@@ -57,6 +63,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "run":
+        now_local = datetime.now(ZoneInfo(settings.edition.timezone))
+        if args.today and not args.date:
+            args.date = now_local.date()
+        if args.if_missing:
+            day = args.date or edition_date(settings, now_local)
+            if (settings.editions_dir / f"{day}.json").exists():
+                print(f"the {day} edition already exists; skipping")
+                return 0
         if args.if_due:
             due, why = is_due(settings, datetime.now(ZoneInfo(settings.edition.timezone)))
             print(why)
@@ -81,7 +95,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {name}: {error.splitlines()[0]}")
         return 0
 
+    if args.command == "notify":
+        latest = max(settings.editions_dir.glob("*.json"), default=None)
+        net = Net(settings.user_agent())
+        try:
+            if args.test or not latest:
+                print(send_test(settings, net))
+            else:
+                print(f"{latest.stem}: {notify_edition(settings, net, json.loads(latest.read_text(encoding='utf-8')))}")
+        finally:
+            net.close()
+        return 0
+
     if args.command == "sample":
+        # The sample keeps its own backlog so it never shows up in (or skews) the real paper.
+        settings.paths.data = str(settings.root / ".sample" / "data")
+        settings.paths.site = str(settings.root / ".sample" / "site")
         snapshot = settings.fixtures_dir / SAMPLE_DATE.isoformat() / "raw"
         result = run(settings, day=SAMPLE_DATE, provider_name="fixtures", notify=False, bundle=True, fragment=True,
                      raw_from=None if args.live else snapshot, collect=args.live)
@@ -93,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "serve":
+        if args.sample:
+            settings.paths.site = str(settings.root / ".sample" / "site")
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(settings.site_dir))
         host = socket.gethostbyname(socket.gethostname())
         print(f"Serving {settings.site_dir}\n  on this PC:  http://localhost:{args.port}/\n  on your phone (same Wi-Fi): http://{host}:{args.port}/")
@@ -111,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _cost(args, current) -> None:
-    desks = [d for d in ORDER if d != "front"] + ["front"]
+    desks = ORDER
     print("Estimated cost per issue (USD). Rough: real runs vary with how much each desk reads.\n")
     print(f"  {'preset':<10}" + "".join(f"{d.replace('weather_', 'wx_'):>10}" for d in desks) + f"{'issue':>9}{'month':>9}")
     for name in PRESETS:

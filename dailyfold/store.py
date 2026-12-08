@@ -325,6 +325,7 @@ class Store:
         cutoff = iso(datetime.now(timezone.utc) - timedelta(days=keep_days))
         cur = self.db.execute("DELETE FROM items WHERE fetched_at<?", (cutoff,))
         self.db.commit()
+        self.db.execute("VACUUM")  # the file is committed daily; keep it compact
         return cur.rowcount
 
     def stats(self) -> dict:

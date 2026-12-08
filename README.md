@@ -33,22 +33,27 @@ GOES, ...   dedupe    per desk     validated  maps, math
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -e .
-.venv\Scripts\python -m dailyfold sample      # rebuilds the Oct. 22, 2026 edition from fixtures/
-.venv\Scripts\python -m dailyfold serve       # open the printed address on your phone over Wi-Fi
+.venv\Scripts\python -m dailyfold sample          # rebuilds the Oct. 22, 2026 edition from fixtures/ into .sample/
+.venv\Scripts\python -m dailyfold serve --sample  # open the printed address on your phone over Wi-Fi
 ```
+
+The sample keeps its own backlog in `.sample/`, so it never appears in (or skews) the real paper.
 
 ## Set up the daily paper
 
 1. **Keys.** Copy `.env.example` to `.env` and fill in `ANTHROPIC_API_KEY` (console.anthropic.com),
    `NWS_CONTACT` (an email address or URL; the NWS requires one) and `NTFY_TOPIC` (a long random name).
+   Keep personal details out of `config.yaml`: the repository is public, `.env` is not committed.
 2. **Config.** In `config.yaml`, set `edition.base_url` to your Pages address. Interests, cities,
    the lesson level and the tech you own all live under `reader:`.
 3. **First live run.** Run `python -m dailyfold run --no-notify --bundle` once and read the result.
    Each desk's cost is printed at the end.
 4. **GitHub.** Push the repository, add the `.env` values as repository secrets, and under
    Settings → Pages set the source to **GitHub Actions**. `.github/workflows/daily.yml` builds the
-   paper at 6:05 a.m. Boston time, commits `data/` and deploys.
-5. **The Fold.** Install the ntfy app and subscribe to your topic. Open the Pages address in Chrome
+   paper when you start it (see *From your phone*), commits `data/`, deploys, then pings your phone.
+   It has no timer, so it never runs or spends on its own; the file shows how to add one.
+5. **The Fold.** Install the ntfy app and subscribe to your topic (server `ntfy.sh`, the exact
+   `NTFY_TOPIC` value). Check it with `python -m dailyfold notify --test`. Open the Pages address in Chrome
    or Samsung Internet, then choose **Add to home screen**. Launched from the icon, the paper runs
    full screen with no address bar, works offline, and the morning ping opens it directly.
 
@@ -60,8 +65,8 @@ The estimates are rough; after a few real issues the same command also shows wha
 | Preset | About per issue | What you get |
 | --- | --- | --- |
 | `digest` | $0 | No Claude: sections straight from their sources |
-| `lean` | $1.30 | Sonnet, light research |
-| `standard` (default) | $2.00 | Sonnet, solid research; the AI desk thinks harder |
+| `lean` (in use, capped at $1) | $1.30 | Sonnet, light research |
+| `standard` | $2.00 | Sonnet, solid research; the AI desk thinks harder |
 | `deluxe` | $6.60 | Opus at high effort, deep research |
 
 Try a preset for one run with `python -m dailyfold --preset lean run`. Anything set in `config.yaml`
@@ -69,7 +74,23 @@ Try a preset for one run with `python -m dailyfold --preset lean run`. Anything 
 per-issue cap that a preset never raises. Writing every section is reserved first; research then
 goes to AI, science, the lesson, world weather and local weather, in that order, while money is left.
 Before each step the real spend is checked, and a section that no longer fits becomes a digest.
-`python -m dailyfold cost` shows what your cap buys.
+`python -m dailyfold cost` shows what your cap buys. Within one research call, the search and fetch
+limits hold across resumed turns and the call stops once it has used its share of the cap, so the cap
+can be overshot by at most the call in flight. Research notes are saved as soon as they arrive and
+reused by any later run for the same day, so a retry or rebuild only pays for the writing.
+
+## From your phone
+
+- **Read:** the morning ntfy ping opens the paper; it is sent only after the site is live.
+- **Build now:** in the GitHub app, open the repository → **Actions** → **Daily edition** → **Run workflow**.
+  A manual run builds *today's* paper and skips if it already exists, unless you tick **rebuild**
+  (which pays for the writing again, but reuses the day's research). You can also pick a cheaper preset
+  for that run. The ping arrives when it's done (about 10 minutes).
+- **One-tap button (optional):** create a fine-grained GitHub token limited to this repository with
+  *Actions: read and write*, and make a home-screen shortcut (for example with the *HTTP Shortcuts* app)
+  that sends `POST https://api.github.com/repos/<you>/DailyFold/actions/workflows/daily.yml/dispatches`
+  with headers `Authorization: Bearer <token>` and `Accept: application/vnd.github+json` and body
+  `{"ref":"main"}`. Keep the token on the phone only: never put it in this repository or in an ntfy message.
 
 ## Placeholders to fill
 
@@ -88,9 +109,11 @@ Before each step the real spend is checked, and a section that no longer fits be
 
 | Command | What it does |
 | --- | --- |
-| `run [--date D] [--provider anthropic\|fixtures\|none] [--if-due] [--bundle] [--fragment]` | Build an edition end to end |
+| `run [--date D \| --today] [--provider anthropic\|fixtures\|none] [--if-due \| --if-missing] [--no-notify] [--bundle] [--fragment]` | Build an edition end to end |
 | `collect [--date D]` | Gather feeds, weather and media only |
-| `sample [--live]` | Rebuild the bundled sample edition |
+| `sample [--live]` | Rebuild the bundled sample edition into `.sample/` |
 | `render` | Re-render the site from saved editions |
-| `serve [--port N]` | Serve `site/` on your network |
+| `serve [--port N] [--sample]` | Serve `site/` (or the sample) on your network |
+| `notify [--test]` | Send the phone ping for the latest edition, or a test ping |
+| `cost` | Estimated and actual cost per issue, and what your cap buys |
 | `status` | Backlog size and recent editions with their cost |

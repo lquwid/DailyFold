@@ -57,6 +57,32 @@ def send_notification(settings: Settings, net: Net, edition: dict, url: str) -> 
     return "notification sent"
 
 
+def notify_edition(settings: Settings, net: Net, edition: dict) -> str:
+    """The morning ping for a saved edition, linking to its page on the site."""
+    base = settings.edition.base_url.rstrip("/")
+    day = edition["meta"]["date"]
+    try:
+        return send_notification(settings, net, edition, f"{base}/e/{day}/" if base else "")
+    except Exception as exc:
+        return f"notification failed: {exc}"
+
+
+def send_test(settings: Settings, net: Net) -> str:
+    """A one-off ping, to check the phone is subscribed to the right topic."""
+    cfg = settings.notify
+    topic = settings.secret(cfg.topic_env)
+    if cfg.provider == "none" or not topic:
+        return f"{cfg.topic_env} is not set (or notify.provider is none); nothing sent"
+    token = settings.secret(cfg.token_env)
+    payload = {"topic": topic, "title": f"{settings.edition.title} · test",
+               "message": "If you can read this, the morning ping will reach you.", "tags": ["newspaper"]}
+    if settings.edition.base_url:
+        payload["click"] = settings.edition.base_url
+    net.post_json(cfg.server.rstrip("/") + "/", payload,
+                  headers={"Authorization": f"Bearer {token}"} if token else {})
+    return f"test notification sent to {cfg.server.rstrip('/')}/{topic[:3]}... (subscribe to the full topic name in the ntfy app)"
+
+
 def feedback_url(settings: Settings) -> str:
     topic = settings.secret(settings.notify.feedback_topic_env)
     return f"{settings.notify.server.rstrip('/')}/{topic}" if topic else ""

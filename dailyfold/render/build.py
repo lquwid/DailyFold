@@ -251,6 +251,12 @@ class Renderer:
         if assets.exists():
             shutil.rmtree(assets)
         shutil.copytree(STATIC, assets, ignore=shutil.ignore_patterns("sw.js"))
+        # Drop folders (and their media) for editions no longer kept, so site/ and its cache stay bounded.
+        kept = {e["meta"]["date"] for e in editions}
+        if (site_dir / "e").is_dir():
+            for old in (site_dir / "e").iterdir():
+                if old.is_dir() and old.name not in kept:
+                    shutil.rmtree(old)
         for e in editions:
             d = e["meta"]["date"]
             folder = site_dir / "e" / d

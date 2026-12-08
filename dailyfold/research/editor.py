@@ -18,7 +18,6 @@ log = logging.getLogger(__name__)
 class BudgetReached(Exception):
     """The per-issue cap leaves too little to write this desk; use its digest."""
 
-ORDER = ["weather_local", "weather_world", "science", "ai", "lesson", "front"]
 
 RESEARCH_TASK = ("Research today's material for your desk as your instructions describe. Reply with "
                  "working notes for the writer: verified facts, numbers with units, what is new since "
@@ -71,13 +70,23 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
             context = BUILDERS[key](inp)
             research_system, write_system = load_prompts(s.root, key, fill)
             effort = cfg.effort or s.llm.effort
+            saved = notes_dir / f"{key}.notes.md" if notes_dir else None
             if cfg.research and provider.can_research:
-                if steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
+                if saved and saved.exists() and saved.stat().st_size:
+                    # An earlier run today already paid for this research; don't buy it twice.
+                    notes, status = saved.read_text(encoding="utf-8"), "ok (reused today's research notes)"
+                elif steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
+                    log.info("desk %s: researching", key)
                     notes = provider.research(key, research_system, user_prompt(context, RESEARCH_TASK),
                                               max_searches=cfg.max_searches, max_fetches=cfg.max_fetches,
-                                              effort=effort, model=cfg.model, usage=usage)
+                                              effort=effort, model=cfg.model, usage=usage,
+                                              limit_usd=max(cap - total.cost_usd - reserve, 0.0))
+                    if notes and saved:
+                        saved.parent.mkdir(parents=True, exist_ok=True)
+                        saved.write_text(notes, encoding="utf-8")
                 else:
                     status = "ok (research skipped to stay under the cap)"
+            log.info("desk %s: writing", key)
             result = provider.write(key, write_system, user_prompt(context, WRITE_TASK, notes),
                                     SECTION_MODELS[key], effort=effort, model=cfg.model,
                                     max_tokens=cfg.max_tokens, usage=usage)
@@ -91,9 +100,6 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                 status = f"digest: {exc}"
             else:
                 status = f"omitted: {exc}"
-        if notes and notes_dir:
-            notes_dir.mkdir(parents=True, exist_ok=True)
-            (notes_dir / f"{key}.notes.md").write_text(notes, encoding="utf-8")
         total.add(usage)
         report.append({"desk": key, "status": status, "seconds": round(time.time() - started, 1),
                        **usage.as_dict()})

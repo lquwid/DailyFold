@@ -9,7 +9,7 @@ import copy
 import json
 from pathlib import Path
 
-from .research.providers import PRICES, WEB_SEARCH_USD
+from .research.providers import WEB_SEARCH_USD, price
 
 ORDER = ["weather_local", "weather_world", "science", "ai", "lesson", "front"]
 
@@ -80,7 +80,7 @@ _THINK = {"low": 400, "medium": 900, "high": 1_500, "xhigh": 2_500, "max": 4_000
 
 
 def estimate_desk(desk: str, model: str, effort: str, searches: int, fetches: int, research: bool) -> float:
-    p_in, p_out, p_cache = PRICES.get(model, PRICES["claude-opus-5-5"])
+    p_in, p_out, p_cache = price(model)
     context = _CONTEXT.get(desk, 10_000)
     think = _THINK.get(effort, 1_500)
     cost = 0.0

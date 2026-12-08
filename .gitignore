@@ -8,6 +8,9 @@ __pycache__/
 site/
 dist/
 
+# `python -m dailyfold sample` builds here, away from the real backlog
+.sample/
+
 # Raw collector snapshots are large and only needed to re-run a day
 data/raw/
 
