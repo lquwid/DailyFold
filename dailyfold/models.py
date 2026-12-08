@@ -84,7 +84,8 @@ class WorldWeather(BaseModel):
     deck: str
     summary: str
     events: list[WorldEvent] = Field(description="3-6 events, most consequential first.")
-    tropics: str = Field(description="One paragraph covering every active tropical cyclone worldwide.")
+    tropics: str = Field(description="One paragraph on storm systems: every active tropical cyclone worldwide, "
+                                     "plus the strongest ocean and winter storms, which lead outside hurricane season.")
     climate_pulse: str = Field(description="One paragraph interpreting the climate numbers provided.")
     sources: list[Source]
 

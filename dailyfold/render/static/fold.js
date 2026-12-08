@@ -122,9 +122,21 @@
     const lat = Number(panel.dataset.lat), lon = Number(panel.dataset.lon);
     const dark = doc.dataset.theme === "dark" || (!doc.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
     const map = L.map(panel.querySelector(".live-map"), { zoomControl: false, attributionControl: true }).setView([lat, lon], 7);
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-      subdomains: "abcd", maxZoom: 10, attribution: "© OpenStreetMap, © CARTO",
-    }).addTo(map);
+    // Esri's gray canvas needs no key (CARTO's basemaps began requiring one). Place names sit in
+    // their own pane above the radar. If Esri's tiles fail, fall back to OpenStreetMap's.
+    const esri = (name) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark ? "Dark" : "Light"}_Gray_${name}/MapServer/tile/{z}/{y}/{x}`;
+    map.createPane("labels");
+    map.getPane("labels").style.zIndex = 450;
+    map.getPane("labels").style.pointerEvents = "none";
+    const base = L.tileLayer(esri("Base"), { maxZoom: 10, attribution: "Map © Esri, HERE, Garmin, © OpenStreetMap contributors" }).addTo(map);
+    const names = L.tileLayer(esri("Reference"), { maxZoom: 10, pane: "labels" }).addTo(map);
+    let failed = 0;
+    base.on("tileerror", () => {
+      if (++failed !== 4) return;
+      map.removeLayer(base);
+      map.removeLayer(names);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 10, zIndex: 0, attribution: "© OpenStreetMap contributors" }).addTo(map);
+    });
     L.circleMarker([lat, lon], { radius: 5, weight: 2, color: "#fff", fillColor: "#0A4AB0", fillOpacity: 1 }).addTo(map);
     let info;
     try { info = await (await fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" })).json(); }

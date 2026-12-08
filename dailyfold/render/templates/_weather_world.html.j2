@@ -41,10 +41,14 @@
   </ol>
   {% endif %}
 
+  {% set shots = [] %}
+  {% for st in ww.storms %}{% set m = media('cone_' ~ st.id) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
+  {% for key in ['outlook_atlantic', 'outlook_east_pacific', 'ocean_atlantic', 'ocean_pacific'] %}{% set m = media(key) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
+  {% if w.tropics or ww.storms or ww.ocean_storms or shots or ww.storm_maps %}
   <div class="tropics">
-    <h3 class="label">The tropics</h3>
+    <h3 class="label">{{ ww.tropics_label }}</h3>
     {% if w.tropics %}<div class="body">{{ w.tropics|md }}</div>{% endif %}
-    {% if ww.storms %}
+    {% if ww.storms or ww.ocean_storms %}
     <div class="scroll-x">
       <table class="storms">
         <thead><tr><th>Storm</th><th>Winds</th><th>Pressure</th><th>Moving</th><th>From {{ settings.reader.location.name }}</th></tr></thead>
@@ -58,19 +62,27 @@
             <td>{% if st.distance_mi is defined %}{{ '{:,}'.format(st.distance_mi) }} mi {{ st.direction_from_reader }}{% endif %}</td>
           </tr>
           {% endfor %}
+          {% for o in ww.ocean_storms %}
+          <tr>
+            <td><b>{{ o.basin }} low</b><span class="meta">{{ o.warning }} warning{% if o.hours %} · forms within {{ o.hours }} h{% elif o.inland %} · center over land{% endif %} · {{ o.agency }}</span></td>
+            <td>{% if o.peak_wind_mph %}to {{ o.peak_wind_mph }} mph{% else %}–{% endif %}</td>
+            <td>{{ o.pressure_mb }} mb</td>
+            <td>{% if o.heading %}{{ o.heading }} at {{ o.speed_mph }} mph{% else %}–{% endif %}</td>
+            <td>{{ '{:,}'.format(o.distance_mi) }} mi {{ o.direction_from_reader }}</td>
+          </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
     {% endif %}
-    {% set shots = [] %}
-    {% for st in ww.storms %}{% set m = media('cone_' ~ st.id) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
-    {% for key in ['outlook_atlantic', 'outlook_east_pacific'] %}{% set m = media(key) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
-    {% if shots %}
+    {% if shots or ww.storm_maps %}
     <div class="gallery">
+      {% for m in ww.storm_maps %}<figure>{{ m.svg }}<figcaption>{{ m.caption }} · {{ m.credit }}</figcaption></figure>{% endfor %}
       {% for m in shots %}<figure><img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="lazy" decoding="async"><figcaption>{{ m.caption }} · {{ m.credit }}</figcaption></figure>{% endfor %}
     </div>
     {% endif %}
   </div>
+  {% endif %}
 
   {% if ww.cities %}
   <div class="cities">

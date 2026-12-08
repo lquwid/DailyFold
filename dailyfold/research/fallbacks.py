@@ -55,6 +55,17 @@ def weather_world(inp: EditionInputs) -> WorldWeather | None:
             headline=f"{storm['type']} {storm['name']}", summary=(storm.get("advisory") or {}).get("outlook") or "",
             impact=truncate((storm.get("advisory") or {}).get("hazards") or "", 240),
             sources=[Source(name="National Hurricane Center", url=storm.get("advisory_url") or "https://www.nhc.noaa.gov")]))
+    for low in [o for o in world.get("ocean_storms") or [] if not o.get("hours")][:2]:
+        where = f"{abs(low['lat'])}°{'N' if low['lat'] >= 0 else 'S'} {abs(low['lon'])}°{'W' if low['lon'] < 0 else 'E'}"
+        moving = f", moving {low['heading']} at {low['speed_mph']} mph" if low.get("heading") else ""
+        events.append(WorldEvent(
+            kind="storm", severity="high" if low["warning"] == "Hurricane-force" else "moderate",
+            region=low["basin"], lat=low["lat"], lon=low["lon"],
+            headline=f"{low['warning']} low, {low['basin']}",
+            summary=f"A {low['pressure_mb']} mb low {'over land ' if low.get('inland') else ''}near {where}{moving}, "
+                    f"with winds to {low.get('peak_wind_mph') or '?'} mph over the open water.",
+            impact=f"{low['distance_mi']:,} miles {low['direction_from_reader']} of {inp.settings.reader.location.name}.",
+            sources=[Source(name="NOAA Ocean Prediction Center", url=low.get("source_url") or "https://ocean.weather.gov")]))
     for hazard in (world.get("hazards") or [])[:4]:
         if hazard["alert"] in ("red", "orange"):
             events.append(WorldEvent(

@@ -56,6 +56,8 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     grab("earth", urls.get("earth"), "earth.jpg", "GOES-19 full disk in GeoColor", "NOAA/NESDIS STAR")
     grab("outlook_atlantic", urls.get("outlook_atlantic"), "outlook-atlantic.png", "NHC 7-day outlook, Atlantic", "NOAA/NHC")
     grab("outlook_east_pacific", urls.get("outlook_east_pacific"), "outlook-east-pacific.png", "NHC 7-day outlook, East Pacific", "NOAA/NHC")
+    grab("ocean_atlantic", urls.get("ocean_atlantic"), "ocean-atlantic.gif", "Surface analysis, North Atlantic", "NOAA/NWS Ocean Prediction Center")
+    grab("ocean_pacific", urls.get("ocean_pacific"), "ocean-pacific.gif", "Surface analysis, North Pacific", "NOAA/NWS Ocean Prediction Center")
     for storm in (world or {}).get("storms") or []:
         grab(f"cone_{storm['id']}", storm.get("cone_image"), f"cone-{storm['id']}.png",
              f"{storm['type']} {storm['name']}: five-day forecast cone", "NOAA/NHC")

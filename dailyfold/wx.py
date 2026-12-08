@@ -144,6 +144,7 @@ def jtwc_storms(eonet: dict, known: set, home_lat: float, home_lon: float, now: 
             "id": f"jtwc-{name.lower()}", "name": name, "type": kind or "Tropical cyclone", "basin": basin,
             "wind_kt": round(kt), "wind_mph": round(kt * 1.15078), "category": None, "pressure_mb": None,
             "lat": lat, "lon": lon, "heading": None, "speed_mph": None, "agency": "JTWC", "advisory_url": e.get("source"),
+            "track": e.get("track") or [],
             "distance_mi": round(haversine_mi(home_lat, home_lon, lat, lon)),
             "direction_from_reader": compass(bearing(home_lat, home_lon, lat, lon)),
         })

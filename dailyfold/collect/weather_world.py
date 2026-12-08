@@ -1,5 +1,6 @@
-"""World weather: active tropical cyclones (NHC), disaster alerts (GDACS), natural events
-(NASA EONET), conditions in world cities, and two climate vital signs (ERA5, NSIDC)."""
+"""World weather: active tropical cyclones (NHC), storm-force ocean lows (OPC), disaster alerts
+(GDACS), natural events (NASA EONET), conditions in world cities, and two climate vital signs
+(ERA5, NSIDC)."""
 from __future__ import annotations
 
 import html
@@ -24,10 +25,18 @@ EONET = "https://eonet.gsfc.nasa.gov/api/v3/events"
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 ERA5_WORLD = "https://climatereanalyzer.org/clim/t2_daily/json/era5_world_t2_day.json"
 SEA_ICE = "https://noaadata.apps.nsidc.org/NOAA/G02135/{hemi}/daily/data/{h}_seaice_extent_daily_v4.0.csv"
-MEDIA = {
-    "earth": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg",
-    "outlook_atlantic": f"{NHC}/xgtwo/two_atl_7d0.png",
-    "outlook_east_pacific": f"{NHC}/xgtwo/two_pac_7d0.png",
+OPC = "https://ocean.weather.gov/shtml"
+MEDIA = {"earth": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg"}
+# NHC basins, their season (month, day) and their 7-day outlook graphic. Out of season the
+# outlook is a blank map, so it is fetched only while the season runs or a storm is active.
+NHC_BASINS = {
+    "Atlantic": {"season": ((6, 1), (11, 30)), "media": "outlook_atlantic", "url": f"{NHC}/xgtwo/two_atl_7d0.png"},
+    "East Pacific": {"season": ((5, 15), (11, 30)), "media": "outlook_east_pacific", "url": f"{NHC}/xgtwo/two_pac_7d0.png"},
+}
+# OPC high seas forecasts and surface analyses: the big mid-latitude storms over the oceans.
+OCEANS = {
+    "North Atlantic": {"text": f"{OPC}/NFDHSFAT1.txt", "media": "ocean_atlantic", "map": f"{OPC}/A_full_00hrsfc.gif"},
+    "North Pacific": {"text": f"{OPC}/NFDHSFEP1.txt", "media": "ocean_pacific", "map": f"{OPC}/P_full_00hrsfc.gif"},
 }
 STORM_TYPES = {
     "TD": "Tropical Depression", "TS": "Tropical Storm", "HU": "Hurricane", "MH": "Major Hurricane",
@@ -43,6 +52,7 @@ def collect_world(settings: Settings, net: Net, now: datetime) -> dict:
     data: dict = {"collected_at": iso(now), "errors": {}, "media_urls": dict(MEDIA)}
     steps = {
         "storms": lambda: _storms(net, loc),
+        "ocean_storms": lambda: _ocean_storms(net, loc),
         "hazards": lambda: _gdacs(net),
         "events": lambda: _eonet(net),
         "cities": lambda: _cities(net, settings.reader.world_cities),
@@ -56,7 +66,21 @@ def collect_world(settings: Settings, net: Net, now: datetime) -> dict:
             data[key] = None
             data["errors"][key] = f"{type(exc).__name__}: {str(exc)[:200]}"
             log.warning("world weather step %s failed: %s", key, exc)
+    # Graphics worth showing today: NHC outlooks in season (or with a storm up), and the OPC
+    # surface analysis for any ocean with a storm- or hurricane-force low.
+    data["tropical_season"] = {basin: in_season(now.date(), basin) for basin in NHC_BASINS}
+    active = {s.get("basin") for s in data.get("storms") or []}
+    for basin, b in NHC_BASINS.items():
+        if data["tropical_season"][basin] or basin in active:
+            data["media_urls"][b["media"]] = b["url"]
+    for ocean in {s["basin"] for s in data.get("ocean_storms") or []}:
+        data["media_urls"][OCEANS[ocean]["media"]] = OCEANS[ocean]["map"]
     return data
+
+
+def in_season(day: date, basin: str) -> bool:
+    (m1, d1), (m2, d2) = NHC_BASINS[basin]["season"]
+    return (m1, d1) <= (day.month, day.day) <= (m2, d2)
 
 
 # ---- tropical cyclones -----------------------------------------------------------------
@@ -136,6 +160,57 @@ def _cone_image(net: Net, graphics_url: str) -> str | None:
     return f"{NHC}{thumb.group(1)}_5day_cone+png/{thumb.group(2)}.png" if thumb else None
 
 
+# ---- ocean storms (OPC high seas forecasts) ---------------------------------------------
+
+_LEVELS = {"HURRICANE FORCE WIND": "Hurricane-force", "STORM": "Storm-force"}
+_LOW = re.compile(r"LOW\b[^.]*?\b(\d{1,2})N(\d{1,3})([EW]) (\d{3,4}) MB(?: MOVING ([NSEW]{1,3}) (\d+) KT)?")
+_HOURS = re.compile(r"^(\d+) HOUR FORECAST")
+
+
+def _ocean_storms(net: Net, loc: Location) -> list[dict]:
+    """Storm- and hurricane-force lows from the OPC high seas warnings, strongest first.
+
+    Each warning block starts with the low as analyzed now (or, for a storm still to form,
+    its first forecast position), then its forecast track. Gale warnings are left out."""
+    out = []
+    for ocean, cfg in OCEANS.items():
+        text = net.text(cfg["text"])
+        for section in re.findall(r"\.WARNINGS\.(.*?)(?:\.SYNOPSIS AND FORECAST\.|$)", text, re.S):
+            for level, body in re.findall(r"\.\.\.([A-Z ]+?) WARNING\.\.\.\s*(.*?)(?=\n\s*\.\.\.[A-Z ]+ WARNING\.\.\.|\Z)", section, re.S):
+                if level.strip() not in _LEVELS:
+                    continue
+                paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\.(?=[A-Z0-9])", "\n" + body) if p.strip()]
+                storm = _ocean_low(paragraphs, loc)
+                if storm:
+                    winds = [int(hi) for hi in re.findall(r"WINDS \d+ TO (\d+) KT", body)]
+                    storm.update(basin=ocean, warning=_LEVELS[level.strip()], agency="OPC", source_url=cfg["text"],
+                                 peak_wind_kt=max(winds) if winds else None,
+                                 peak_wind_mph=round(max(winds) * 1.15078 / 5) * 5 if winds else None)
+                    out.append(storm)
+    rank = {"Hurricane-force": 0, "Storm-force": 1}
+    out.sort(key=lambda s: (rank[s["warning"]], s["hours"], s["pressure_mb"]))
+    return out[:6]
+
+
+def _ocean_low(paragraphs: list[str], loc: Location) -> dict | None:
+    for paragraph in paragraphs:
+        match = _LOW.search(paragraph)
+        if not match:
+            continue
+        hours = _HOURS.match(paragraph)
+        lat = int(match.group(1))
+        lon = int(match.group(2)) * (-1 if match.group(3) == "W" else 1)
+        return {
+            "lat": lat, "lon": lon, "pressure_mb": int(match.group(4)),
+            "hours": int(hours.group(1)) if hours else 0,  # 0: where it is now; else forecast to form
+            "inland": "INLAND" in paragraph.split(" MB")[0],
+            "heading": match.group(5), "speed_mph": round(int(match.group(6)) * 1.15078) if match.group(6) else None,
+            "distance_mi": round(haversine_mi(loc.lat, loc.lon, lat, lon)),
+            "direction_from_reader": compass(bearing(loc.lat, loc.lon, lat, lon)),
+        }
+    return None
+
+
 # ---- hazards and events ----------------------------------------------------------------
 
 def _gdacs(net: Net) -> list[dict]:
@@ -167,14 +242,16 @@ def _eonet(net: Net) -> dict:
         category = (e.get("categories") or [{}])[0].get("title", "Other")
         if category in EONET_SKIP:
             continue
-        geometry = (e.get("geometry") or [])[-1:]
-        point = geometry[0] if geometry and geometry[0].get("type") == "Point" else None
+        points = [g for g in e.get("geometry") or [] if g.get("type") == "Point"]
+        point = points[-1] if points else None
         events.append({
             "title": e.get("title"), "category": category,
             "date": point.get("date") if point else None,
             "lon": point["coordinates"][0] if point else None, "lat": point["coordinates"][1] if point else None,
             "magnitude": f"{point.get('magnitudeValue')} {point.get('magnitudeUnit')}" if point and point.get("magnitudeValue") else None,
             "source": (e.get("sources") or [{}])[0].get("url"),
+            # A storm's recent positions, oldest first, so its map can draw the track.
+            **({"track": [g["coordinates"] for g in points[-16:]]} if category == "Severe Storms" else {}),
         })
     return {"events": events[:40], "counts": dict(Counter(e["category"] for e in events))}
 

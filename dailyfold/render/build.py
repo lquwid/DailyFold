@@ -220,10 +220,20 @@ class Renderer:
         # NHC covers the Atlantic and eastern Pacific; JTWC's storms (via EONET) fill in the rest of the world.
         storms = list(world.get("storms") or [])
         storms += jtwc_storms(world.get("events") or {}, {s.get("name") for s in storms}, loc.lat, loc.lon, when)
+        # NHC storms come with NHC's forecast cone; everyone else gets a regional map with their track.
+        storm_maps = [{"key": s["id"], "svg": worldmap.storm_map(s),
+                       "caption": f"{s['name']}, {s['basin']}: position and recent track",
+                       "credit": f"{s.get('agency') or 'JTWC'} via NASA EONET"}
+                      for s in storms if s.get("agency") and s.get("lat") is not None]
+        ocean = world.get("ocean_storms") or []
+        season = world.get("tropical_season")
         return {
             "present": bool(world),
-            "map": worldmap.world_map(sec.get("events") or [], storms, (loc.lat, loc.lon, loc.name), when),
-            "storms": storms, "cities": cities, "global_temp": temp,
+            "map": worldmap.world_map(sec.get("events") or [], storms, (loc.lat, loc.lon, loc.name), when,
+                                      lows=[o for o in ocean if not o.get("hours")]),
+            # Older editions have no season flag; they were all built in hurricane season.
+            "tropics_label": "The tropics" if season is None or any(season.values()) else "Storm systems",
+            "storms": storms, "ocean_storms": ocean, "storm_maps": storm_maps, "cities": cities, "global_temp": temp,
             "spark": Markup(charts.anomaly_spark(temp.get("recent_anomalies") or [])),
             "sea_ice": world.get("sea_ice") or {}, "hazards": world.get("hazards") or [],
             "eonet": world.get("events") or {},

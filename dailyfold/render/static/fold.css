@@ -522,12 +522,22 @@ ul.plain li { margin-bottom: 0.4rem; }
 .worldmap .m-night { fill: var(--map-night); }
 .worldmap .m-home rect { fill: var(--line-blue); stroke: var(--paper); stroke-width: 2; }
 .worldmap text { font-family: var(--font-sans); }
-.worldmap .m-home text, .worldmap .m-label { font-size: 15px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; }
+.worldmap .m-home text, :is(.worldmap, .stormmap) .m-label { font-size: 15px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; }
 .worldmap .m-dot { fill: var(--sev); stroke: var(--paper); stroke-width: 2.5; }
 .worldmap .m-num { text-anchor: middle; font-size: 14px; font-weight: 800; fill: #FFFFFF; }
 .worldmap .m-pulse { fill: none; stroke: var(--sev); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
-.worldmap .m-storm path { fill: none; stroke: var(--sev-extreme); stroke-width: 2.6; stroke-linecap: round; }
-.worldmap .m-storm circle { fill: var(--sev-extreme); }
+.worldmap .m-L { text-anchor: middle; font-size: 19px; font-weight: 800; fill: var(--sev-high); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; }
+:is(.worldmap, .stormmap) .m-storm path { fill: none; stroke: var(--sev-extreme); stroke-width: 2.6; stroke-linecap: round; }
+.worldmap .m-storm circle, .stormmap .m-storm circle { fill: var(--sev-extreme); }
+.stormmap { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; }
+.stormmap .m-sea { fill: var(--sea); }
+.stormmap .m-land { fill: var(--land); }
+.stormmap .m-grid { stroke: var(--map-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.stormmap .m-equator { stroke-dasharray: 4 4; }
+.stormmap text { font-family: var(--font-sans); }
+.stormmap .s-tick { fill: var(--ink-3); }
+.stormmap .s-track { fill: none; stroke: var(--sev-extreme); stroke-linejoin: round; stroke-linecap: round; opacity: 0.7; }
+.stormmap .s-fix { fill: var(--paper); stroke: var(--sev-extreme); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .sev-low { --sev: var(--sev-low); }
 .sev-moderate { --sev: var(--sev-moderate); }
 .sev-high { --sev: var(--sev-high); }
@@ -753,4 +763,10 @@ ul.plain li { margin-bottom: 0.4rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* Bodoni Moda's largest optical sizes draw hairlines too thin for some screens (the stem of
+   a 4, the slash in 44°/31°). Big numerals keep the face but use a sturdier optical size. */
+.now-temp, .hilo b, .dp-temp, .ear-temp, .tile .big, .c-temp, .vital .big, .number .n {
+  font-variation-settings: "opsz" 14;
 }

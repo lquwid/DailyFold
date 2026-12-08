@@ -103,6 +103,8 @@ def weather_world(inp: EditionInputs) -> dict:
         "reader": reader_card(inp.settings),
         "edition_date": inp.day.isoformat(),
         "tropical_cyclones_nhc": [{k: v for k, v in s.items() if k != "cone_image"} for s in world.get("storms") or []],
+        "nhc_season_open": world.get("tropical_season"),
+        "ocean_storms_opc": world.get("ocean_storms"),
         "gdacs_alerts": (world.get("hazards") or [])[:20],
         "nasa_eonet": world.get("events"),
         "world_cities": world.get("cities"),
