@@ -2,15 +2,29 @@
 {% if list %}<p class="sources"><span class="src-label">{{ label }}</span>{% for src in list %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.name }}</a>{% endfor %}</p>{% endif %}
 {%- endmacro %}
 
-{% macro feedback(ref) -%}
-<div class="fb" role="group" aria-label="Tell the editor">
-  <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="more" aria-pressed="false">More like this</button>
-  <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="less" aria-pressed="false">Less</button>
+{% macro feedback(ref, votes=True) -%}
+<div class="fb" data-fb-box="{{ ref }}">
+  {% if votes %}<div class="fb-row" role="group" aria-label="Tell the editor">
+    <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="more" aria-pressed="false">More like this</button>
+    <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="less" aria-pressed="false">Less</button>
+  </div>{% endif %}
+  <div class="fb-note">
+    <label class="fb-label" for="note-{{ ref }}">{{ 'Note for the editor' if votes else 'Note on this section' }}</label>
+    <div class="fb-field">
+      <textarea id="note-{{ ref }}" data-note="{{ ref }}" rows="1" placeholder="Type, or tap the mic and speak"></textarea>
+      <button type="button" class="fb-mic" data-mic aria-label="Speak a note" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V21h1.5v-2.04a7.5 7.5 0 0 0 6.75-7.46z"/></svg></button>
+    </div>
+    <div class="fb-actions" hidden>
+      <button type="button" class="fb-btn" data-note-save>Save note</button>
+      <button type="button" class="fb-btn" data-note-send hidden>Send to Claude</button>
+      <span class="fb-status" aria-live="polite"></span>
+    </div>
+  </div>
 </div>
 {%- endmacro %}
 
 {% macro story(s, size="m", ref="", img=None) -%}
-<article class="story" id="{{ ref }}">
+<article class="story{% if not (s.why_it_matters or s.details or s.deck) %} brief{% endif %}" id="{{ ref }}">
   <p class="kicker">{{ s.kicker }}{% if s.is_update %} <span class="tag">Update</span>{% endif %}</p>
   <h3 class="headline {{ size }}">{{ s.headline }}</h3>
   {% if s.deck %}<p class="deck">{{ s.deck }}</p>{% endif %}

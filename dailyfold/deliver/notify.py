@@ -105,6 +105,8 @@ def pull_feedback(settings: Settings, net: Net, store: Store) -> int:
         rows.append({
             "id": message["id"],
             "received_at": iso(datetime.fromtimestamp(message["time"], timezone.utc)),
-            "edition": body.get("edition"), "ref": body.get("ref"), "value": body.get("value"),
+            "edition": body.get("edition"), "ref": body.get("ref"),
+            # A typed or spoken note reaches the desks as "note: ..." beside the votes.
+            "value": f"note: {str(body['text'])[:400]}" if body.get("text") else body.get("value"),
         })
     return store.add_feedback(rows)

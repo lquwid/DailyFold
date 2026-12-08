@@ -1,4 +1,4 @@
-{% from "_macros.html.j2" import sources, sec_head, digest_note with context %}
+{% from "_macros.html.j2" import sources, sec_head, digest_note, feedback with context %}
 {% set w = sections.weather_world %}
 <section class="sec wrap" id="world" data-line="green" aria-labelledby="h-world">
   {{ sec_head('weather_world', 'Tropical cyclones, disaster alerts and climate signals, as of ' ~ ap_time(collected)) }}
@@ -120,4 +120,5 @@
     </div>
   </div>
   {{ sources(w.sources) }}
+  {{ feedback('world', votes=False) }}
 </section>

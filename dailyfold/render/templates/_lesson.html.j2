@@ -1,4 +1,4 @@
-{% from "_macros.html.j2" import sec_head, glossary, checklist with context %}
+{% from "_macros.html.j2" import sec_head, glossary, checklist, feedback with context %}
 {% set L = sections.lesson %}
 <section class="sec wrap lesson" id="lesson" data-line="orange" aria-labelledby="h-lesson">
   {{ sec_head('lesson', L.field ~ ' · about ' ~ L.minutes ~ ' minutes · ' ~ L.level) }}
@@ -77,4 +77,5 @@
       <button type="button" class="btn" data-done="lesson" aria-pressed="false">Mark lesson complete</button>
     </div>
   </div>
+  {{ feedback('lesson', votes=False) }}
 </section>

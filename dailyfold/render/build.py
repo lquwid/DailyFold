@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import mimetypes
 import shutil
@@ -32,6 +33,15 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,
          "&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900"
          "&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900"
          "&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Math&display=swap")
+
+
+def _static_version() -> str:
+    """A short hash of the stylesheet, script and service worker. Asset URLs carry it, so a phone
+    that kept yesterday's files offline fetches the new ones as soon as they change."""
+    h = hashlib.sha1()
+    for name in ("fold.css", "fold.js", "sw.js"):
+        h.update((STATIC / name).read_bytes())
+    return h.hexdigest()[:10]
 
 # Newspaper sections, lettered in page order, each riding an MBTA line color.
 SECTIONS = {
@@ -198,7 +208,8 @@ class Renderer:
             "discussion": nws.get("discussion") or {}, "forecast_updated": self.local_dt(nws.get("updated")),
             "highlights": local.get("highlights") or {}, "normals": local.get("normals"),
             "hourly_svg": Markup(charts.hourly_chart(model.get("hourly", []), now_local)),
-            "week": charts.week(periods, model.get("daily", []), day, local.get("normals")),
+            "week": charts.week(periods, model.get("daily", []), day, local.get("normals"),
+                               (local.get("ensemble") or {}).get("days")),
             "ensemble": local.get("ensemble") or {},
             "ensemble_svg": Markup(charts.ensemble_chart((local.get("ensemble") or {}).get("days", []), nws_highs, local.get("normals"))),
             "tides": tides, "tide_svg": Markup(charts.tide_chart(tides.get("events", []), day, now_local)),
@@ -247,7 +258,7 @@ class Renderer:
         ctx = self.view(edition)
         ctx.update(
             mode=mode, fragment=mode == "fragment", inline=embed, fonts_url=FONTS, home=home,
-            asset=lambda name: f"{asset_prefix}assets/{name}",
+            asset=lambda name: f"{asset_prefix}assets/{name}?v={_static_version()}",
             media=self._media(edition, media_prefix, media_dir, embed),
             css=Markup((STATIC / "fold.css").read_text(encoding="utf-8")) if embed else None,
             js=Markup((STATIC / "fold.js").read_text(encoding="utf-8")) if embed else None,
@@ -281,11 +292,15 @@ class Renderer:
                       media_dir=site_dir / "e" / d / "media", feedback_url=feedback_url), encoding="utf-8")
         archive = self.env.get_template("archive.html.j2").render(
             editions=[self._archive_row(e) for e in editions], fonts_url=FONTS, settings=self.s,
-            asset=lambda name: f"../assets/{name}", home="../")
+            asset=lambda name: f"../assets/{name}?v={_static_version()}", home="../")
         (site_dir / "archive").mkdir(exist_ok=True)
         (site_dir / "archive" / "index.html").write_text(archive, encoding="utf-8")
-        build_id = f"{__version__}-{d}-{len(editions)}"
-        (site_dir / "sw.js").write_text((STATIC / "sw.js").read_text(encoding="utf-8").replace("__BUILD__", build_id), encoding="utf-8")
+        # A rebuild of the same day must still replace the phone's offline copy, so the id carries
+        # the assets' hash and the edition's own content as well as the date.
+        content = hashlib.sha1(json.dumps(latest, sort_keys=True, default=str).encode()).hexdigest()[:8]
+        build_id = f"{__version__}-{d}-{len(editions)}-{_static_version()}-{content}"
+        (site_dir / "sw.js").write_text((STATIC / "sw.js").read_text(encoding="utf-8")
+                                        .replace("__BUILD__", build_id).replace("__ASSETV__", _static_version()), encoding="utf-8")
         (site_dir / "manifest.webmanifest").write_text(json.dumps(self._manifest(), indent=2), encoding="utf-8")
         (site_dir / "latest.json").write_text(json.dumps(self._latest(latest), indent=2), encoding="utf-8")
         (site_dir / ".nojekyll").write_text("", encoding="utf-8")

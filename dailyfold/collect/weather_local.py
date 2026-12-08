@@ -285,6 +285,9 @@ def _tides(net: Net, loc: Location, day: date) -> dict:
             "url": f"https://tidesandcurrents.noaa.gov/stationhome.html?id={loc.tide_station}"}
 
 
+WPC = "https://www.wpc.ncep.noaa.gov"
+
+
 def _radar(net: Net, loc: Location) -> dict:
     rv = net.json(RAINVIEWER)
     frames = [{"time": f["time"], "path": f["path"]} for f in (rv.get("radar") or {}).get("past", [])]
@@ -294,6 +297,14 @@ def _radar(net: Net, loc: Location) -> dict:
         "loop_region": f"https://radar.weather.gov/ridge/standard/{loc.radar_region}_loop.gif",
         "satellite_dir": f"https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/{loc.goes_sector}/GEOCOLOR/",
         "page": f"https://radar.weather.gov/station/{loc.radar_site.lower()}/standard",
+        # WPC's national maps: where the fronts are now, and where they will be at 7 a.m. on each of
+        # the next three days, so the page can show them marching toward (and past) Boston.
+        "fronts": {
+            "now": f"{WPC}/sfc/namussfcwbg.gif",
+            "day1": f"{WPC}/basicwx/92fndfd.gif",
+            "day2": f"{WPC}/basicwx/94fndfd.gif",
+            "day3": f"{WPC}/basicwx/96fndfd.gif",
+        },
     }
 
 

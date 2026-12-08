@@ -308,7 +308,33 @@ details summary::before { content: "+"; font-size: 1rem; width: 1rem; }
 details[open] > summary::before { content: "−"; }
 details > .body { padding: 0.3rem 0 0.6rem; }
 .tag { font: 800 0.58rem/1 var(--font-sans); letter-spacing: 0.1em; padding: 0.15rem 0.35rem; border: 1px solid var(--line); border-radius: 2px; vertical-align: 1px; }
-.fb { display: flex; gap: 0.4rem; margin-top: 0.7rem; }
+.fb { margin-top: 0.7rem; }
+.fb-row { display: flex; gap: 0.4rem; }
+.fb-note { margin-top: 0.6rem; }
+.fb-label { display: block; font: 800 0.6rem/1.2 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.3rem; }
+.fb-field { display: flex; gap: 0.4rem; align-items: flex-start; }
+.fb-field textarea {
+  flex: 1; min-width: 0; resize: none; overflow: hidden; min-height: 40px; padding: 0.55rem 0.7rem;
+  font: 400 0.95rem/1.4 var(--font-sans); color: var(--ink); background: var(--paper-2);
+  border: 1px solid var(--rule); border-radius: 8px;
+}
+.fb-field textarea:focus { outline: 2px solid var(--line); outline-offset: 1px; border-color: transparent; }
+.fb-mic { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: none; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; }
+.fb-mic svg { fill: currentColor; }
+.fb-mic[aria-pressed="true"] { background: var(--signal, #C8102E); border-color: transparent; color: #fff; animation: pulse-mic 1.2s ease-in-out infinite; }
+@keyframes pulse-mic { 50% { opacity: 0.65; } }
+.fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.45rem; }
+.fb-actions[hidden] { display: none; }
+.fb-status { font: 500 0.75rem/1.3 var(--font-sans); color: var(--ink-3); }
+.sec > .fb { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; max-width: 40rem; }
+.notes-out { margin-top: 2.5rem; border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+.notes-out[hidden] { display: none; }
+.notes-list { padding-left: 1.2rem; margin: 0.6rem 0; }
+.notes-list li { margin-bottom: 0.6rem; }
+.notes-list p { margin: 0.15rem 0 0; color: var(--ink-2); }
+/* A brief: what the outlet reported, in a sentence or two, without the full treatment. */
+.story.brief .headline { font-size: 1.15rem; }
+.story.brief .body { font-size: 0.95rem; }
 .fb-btn { background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.75rem; min-height: 34px; cursor: pointer; color: var(--ink-3); font-size: 0.62rem; }
 .fb-btn[aria-pressed="true"] { border-color: var(--line); color: var(--line); background: color-mix(in srgb, var(--line) 10%, transparent); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
@@ -404,6 +430,8 @@ ul.plain li { margin-bottom: 0.4rem; }
 .alert { margin: 0 0 0.5rem; padding: 0.7rem 0.9rem; border-left: 5px solid var(--signal); background: color-mix(in srgb, var(--signal) 9%, transparent); font-family: var(--font-sans); font-size: 0.9rem; }
 .alert b { text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.4rem; color: var(--signal); }
 .wx-hero { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+/* Grid columns may shrink below their content, so a long line wraps instead of running off the page. */
+.wx-hero > *, .story, .news-item { min-width: 0; overflow-wrap: break-word; }
 .now { background: var(--paper-2); border: 1px solid var(--rule); padding: 1rem 1.1rem 1.1rem; border-radius: 3px; align-self: start; }
 .now-main { display: flex; align-items: center; gap: 0.6rem; margin: 0.2rem 0 0.1rem; }
 .now-temp { font: 600 clamp(4.3rem, 13vw, 6.4rem)/0.82 var(--font-display); margin: 0; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
@@ -423,7 +451,7 @@ ul.plain li { margin-bottom: 0.4rem; }
 .hz-advisory { border-color: var(--sev-moderate); }
 .hz-info { border-color: var(--rule); }
 .hz-level { display: block; font: 800 0.6rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
-.hz-when { font: 500 0.78rem/1 var(--font-sans); color: var(--ink-3); white-space: nowrap; }
+.hz-when { display: block; font: 500 0.78rem/1.35 var(--font-sans); color: var(--ink-3); margin: 0.1rem 0 0.15rem; }
 .hz-detail { display: block; color: var(--ink-2); }
 .dayparts { display: grid; grid-template-columns: 1fr; margin-top: 1.8rem; border-top: 3px solid var(--ink); }
 .daypart { padding: 0.9rem 0 1rem; border-bottom: 1px solid var(--rule); }
@@ -476,6 +504,7 @@ ul.plain li { margin-bottom: 0.4rem; }
 .wk-hi { font-weight: 700; }
 .track { position: relative; height: 8px; border-radius: 4px; background: var(--paper-3); }
 .track .range { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.track .spread { position: absolute; top: -3px; bottom: -3px; border-radius: 7px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
 .track .normal { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); opacity: 0.5; }
 .weekend { margin-top: 0.8rem; }
 .confidence { margin-top: 1.2rem; padding: 0.9rem 1rem; background: var(--paper-2); border-radius: 3px; }
@@ -485,6 +514,38 @@ ul.plain li { margin-bottom: 0.4rem; }
 .conf-low .conf-meter span:nth-child(-n+1),
 .conf-moderate .conf-meter span:nth-child(-n+2),
 .conf-high .conf-meter span { background: var(--line); }
+/* The weather map: fronts, lows and highs in the order they reach Boston, beside WPC's maps. */
+.mapstory { display: grid; gap: var(--gap); grid-template-columns: 1fr; margin: 2rem 0; border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+.mapstory > .label { grid-column: 1 / -1; margin: 0; }
+.mapstory > * { min-width: 0; }
+.fronts { list-style: none; margin: 0; padding: 0; position: relative; }
+.fronts::before { content: ""; position: absolute; left: 23px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--rule); }
+.fr { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0.8rem; padding: 0.55rem 0 0.8rem; }
+.fr-sym { background: var(--paper); padding: 0.15rem 0; align-self: start; }
+.fr-passed { opacity: 0.62; }
+.fr-now .fr-when { color: var(--line); }
+.fr-text p { margin: 0; }
+.fr-when { font: 800 0.62rem/1.3 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3); }
+.fr-name { margin: 0.15rem 0 0.1rem !important; }
+.fr-kind { font: 500 0.74rem/1 var(--font-sans); color: var(--ink-3); margin-left: 0.25rem; }
+.fr-where { font: 500 0.82rem/1.35 var(--font-sans); color: var(--ink-3); margin-bottom: 0.2rem !important; }
+.fr-effect { color: var(--ink-2); }
+.fsym { display: block; overflow: visible; }
+.fs-cold, .fs-warm, .fs-occl, .fs-trough { fill: none; stroke-width: 2.4; }
+.fs-cold { stroke: #2456C9; } .fs-cold-f { fill: #2456C9; }
+.fs-warm { stroke: #D2352B; } .fs-warm-f { fill: #D2352B; }
+.fs-occl { stroke: #8A3C9E; } .fs-occl-f { fill: #8A3C9E; }
+.fs-trough { stroke: #C97A1E; stroke-dasharray: 5 4; }
+.fs-h, .fs-l { font: 800 15px/1 var(--font-sans); text-anchor: middle; }
+.fs-h { fill: #2456C9; } .fs-l { fill: #D2352B; }
+.frontmaps { margin: 0; }
+.frontmaps .panel { position: relative; }
+.frontmaps .panel-cap { position: static; background: none; color: var(--ink-3); padding: 0.4rem 0 0; font-weight: 500; }
+.frontmaps img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; background: #fff; }
+.frontmaps .legend .fr-key { display: inline-block; vertical-align: middle; margin: 0 0.25rem 0 0.6rem; }
+.frontmaps .legend .fr-key:first-child { margin-left: 0; }
+.frontmaps .legend .fsym { width: 32px; height: 11px; }
+@media (min-width: 760px) { .mapstory { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .mapstory.no-maps { grid-template-columns: 1fr; } }
 @media (min-width: 600px) { .week-wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
 .plan { margin: 2rem 0; border-top: 3px solid var(--ink); padding-top: 0.9rem; }
@@ -765,8 +826,11 @@ ul.plain li { margin-bottom: 0.4rem; }
   html { scroll-behavior: auto; }
 }
 
-/* Bodoni Moda's largest optical sizes draw hairlines too thin for some screens (the stem of
-   a 4, the slash in 44°/31°). Big numerals keep the face but use a sturdier optical size. */
+/* Bodoni Moda's display optical sizes draw hairlines that vanish on the Fold's screen (the
+   diagonal of a 4 disappears, so 43 reads as 13). Big numerals keep the face but use its
+   sturdiest text cut, a touch bolder, so every stroke survives. */
 .now-temp, .hilo b, .dp-temp, .ear-temp, .tile .big, .c-temp, .vital .big, .number .n {
-  font-variation-settings: "opsz" 14;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 6;
+  font-weight: 700;
 }

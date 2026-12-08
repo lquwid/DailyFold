@@ -154,8 +154,13 @@ def hourly_chart(rows: list[dict], now_local: datetime, hours: int = 36) -> str:
     return "".join(out)
 
 
-def week(nws_periods: list[dict], daily: list[dict], day: date, normals: dict | None) -> list[dict]:
-    """Seven rows for the range-bar outlook. NWS numbers where NWS has them, model elsewhere."""
+def week(nws_periods: list[dict], daily: list[dict], day: date, normals: dict | None,
+         ensemble: list[dict] | None = None) -> list[dict]:
+    """Seven rows for the range-bar outlook. NWS numbers where NWS has them, model elsewhere.
+
+    Each row also carries the ensemble's spread (the coolest low to the warmest high that the
+    middle 80% of members allow), drawn as a faint band behind the bar, so one chart shows both
+    the forecast and how sure the models are."""
     rows: dict[str, dict] = {}
     for d in daily:
         if d["time"] < day.isoformat():
@@ -175,8 +180,14 @@ def week(nws_periods: list[dict], daily: list[dict], day: date, normals: dict | 
     days = sorted(rows.values(), key=lambda r: r["date"])[:7]
     if not days:
         return []
-    lo = min(r["low"] for r in days)
-    hi = max(r["high"] for r in days)
+    spread = {e["date"]: e for e in ensemble or [] if e.get("low_p10") is not None and e.get("high_p90") is not None}
+    for r in days:
+        e = spread.get(r["date"])
+        if e:
+            r["ens_low"], r["ens_high"] = round(e["low_p10"]), round(e["high_p90"])
+            r["wet_chance"] = e.get("wet_chance")
+    lo = min(min(r["low"], r.get("ens_low", r["low"])) for r in days)
+    hi = max(max(r["high"], r.get("ens_high", r["high"])) for r in days)
     span = max(1, hi - lo)
     for r in days:
         d = date.fromisoformat(r["date"])
@@ -185,6 +196,9 @@ def week(nws_periods: list[dict], daily: list[dict], day: date, normals: dict | 
         r["left"] = round((r["low"] - lo) / span * 100, 1)
         r["width"] = max(3.0, round((r["high"] - r["low"]) / span * 100, 1))
         r["grad"] = f"linear-gradient(90deg, {temp_color(r['low'])}, {temp_color(r['high'])})"
+        if "ens_low" in r:
+            r["ens_left"] = round((r["ens_low"] - lo) / span * 100, 1)
+            r["ens_width"] = max(3.0, round((r["ens_high"] - r["ens_low"]) / span * 100, 1))
         if normals:
             r["normal_at"] = round(min(100, max(0, (normals["high"] - lo) / span * 100)), 1)
     return days

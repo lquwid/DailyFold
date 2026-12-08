@@ -55,7 +55,32 @@
   "**Best time outside:** 2 to 6 p.m., the warmest and sunniest hours, with gusts dropping below 20 mph.",
   "**Garden:** cover or bring in tender plants on Friday evening, before the frosty Saturday start."
  ],
- "week_ahead": "High pressure keeps the region sunny and dry through Monday, with highs climbing from the lower 50s on Friday to the mid-60s by Monday. A cold front may sag in on Tuesday; the ensemble brings it through dry and turns the middle of next week cooler.",
+ "fronts": [
+  {
+   "when": "Wednesday afternoon",
+   "feature": "low",
+   "status": "passed",
+   "name": "Subtropical Storm Josephine",
+   "where_now": "About 195 miles south-southeast of Nantucket, racing northeast over the Gulf Stream",
+   "effect": "Its rain shield pivots toward Cape Cod, but dry air from the north eats most of it; Boston gets a gusty north to northeast wind of 20 to 30 mph instead."
+  },
+  {
+   "when": "Thursday night into Saturday",
+   "feature": "high",
+   "status": "coming",
+   "name": "High pressure from the Great Lakes",
+   "where_now": "Centered over Ontario, drifting southeast",
+   "effect": "Winds ease Friday evening and skies stay clear. If the wind goes calm, the interior drops into the upper 20s to mid-30s by Saturday morning."
+  },
+  {
+   "when": "Tuesday",
+   "feature": "cold front",
+   "status": "coming",
+   "name": "Cold front from southern Canada",
+   "where_now": "Not yet formed: expected to drop out of Quebec early next week",
+   "effect": "It sits between two strong highs, so it may stall or slide through dry. Behind it, the middle of next week turns cooler."
+  }
+ ],
  "weekend": "Frosty starts near 35, then sunshine: 57 on Saturday and 62 on Sunday.",
  "glossary": [
   {
