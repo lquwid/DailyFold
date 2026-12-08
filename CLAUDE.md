@@ -1,0 +1,67 @@
+# The Daily Fold
+
+A personal morning newspaper for one reader, built by `python -m dailyfold run` and published as a
+full-screen web app (GitHub Pages) for a Galaxy Z Fold. The owner usually edits this repo from a
+phone, through Claude Code cloud sessions. Read `README.md` for the full picture.
+
+## Rules
+
+- **This repository is public.** Never commit personal details (names, emails, addresses, phone
+  numbers), API keys, tokens, or ntfy topic names. Secrets live only in GitHub Actions secrets and
+  the owner's local `.env`, which is gitignored. If a change seems to need a secret in a file, stop and ask.
+- **The paper runs only on demand.** `.github/workflows/daily.yml` has `workflow_dispatch` and no
+  `schedule:`. Don't add a schedule unless the owner asks for one in so many words.
+- **Spending is capped at $1 per issue** (`llm.budget_usd` in `config.yaml`) with the `lean` preset.
+  Don't raise the cap, switch to a pricier preset or model, or raise research limits unless asked.
+  When asked, report the new cost (see Check your work).
+- **Don't commit `data/`.** The workflow commits each day's paper and backlog there. `site/`, `dist/`,
+  `.sample/`, `data/raw/` and `.env` are build output or private and are gitignored.
+- **Don't run real editions here.** No `run` with the Anthropic provider (it spends money; there is
+  no key here anyway). `run`, `collect` and `notify` also write to `data/` or message the owner's
+  phone. If one of them ran by mistake, `git checkout -- data/` before committing.
+
+## Where things live
+
+| To change | Edit |
+|---|---|
+| Reader's interests, cities, lesson level, tech owned | `config.yaml` → `reader:` |
+| Cost: preset, per-issue cap | `config.yaml` → `llm:` (`preset`, `budget_usd`); presets are defined in `dailyfold/costs.py` |
+| One section's research depth, model, effort | `config.yaml` → `desks:`, e.g. `ai: {max_searches: 4}` |
+| News sources | `config.yaml` → `feeds:` (`enabled: false` mutes one) |
+| Tone, and what each section covers | `prompts/editorial.md` (all desks), `prompts/<section>.md` (`## Research` and `## Write` parts) |
+| Section structure (fields the model must fill) | `dailyfold/models.py`, then the matching `dailyfold/render/templates/_<section>.html.j2` and `dailyfold/research/fallbacks.py` |
+| Look and layout | `dailyfold/render/static/fold.css`, templates in `dailyfold/render/templates/` |
+| How a run works | `dailyfold/pipeline.py`; desks and the budget in `dailyfold/research/editor.py` |
+
+Sections (desks): `weather_local`, `weather_world`, `science`, `ai`, `lesson`, `front`.
+
+## Check your work
+
+Set up once per session:
+
+```bash
+pip install -e .
+```
+
+After any change:
+
+```bash
+python -m dailyfold cost       # config still loads; shows the cost per issue and what the cap buys
+python -m dailyfold sample     # renders the bundled sample paper into .sample/ (no API key needed)
+```
+
+`sample` checks templates, models and rendering, but it replays saved section output, so a changed
+model or prompt won't show its effect there. If the change touches `models.py`, update the sample
+fixtures in `fixtures/2026-10-22/` so `sample` still passes. There are no unit tests yet.
+
+## Handing off
+
+Push to a branch and open a pull request that says, in plain words:
+- what changed for the reader,
+- the cost per issue before and after, from `python -m dailyfold cost`,
+- anything the owner must do outside the repo (a new secret, a setting on GitHub).
+
+The owner merges it in the GitHub app and then starts a run (Actions → Daily edition → Run
+workflow). Runs must use `main`: only `main` may deploy to the site. If a push that changes
+`.github/workflows/` is refused for lack of permission, say so in the pull request and give the
+exact edit, so the owner can make it on github.com.
