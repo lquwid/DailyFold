@@ -1,0 +1,45 @@
+{% set front = sections.front or {} %}
+{% if not fragment %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% endif %}
+<title>{{ settings.edition.title }}</title>
+{% if fragment %}<meta name="claude:viewport-fit-sides" content="cover">
+{% endif %}
+<meta name="description" content="{{ front.lead_headline or settings.edition.title }}">
+<meta name="theme-color" content="#F1F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+{% if mode == 'site' %}
+<link rel="manifest" href="{{ home }}manifest.webmanifest">
+<link rel="icon" href="{{ asset('icons/icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ fonts_url }}">
+{% if inline %}<style>{{ css }}</style>{% else %}<link rel="stylesheet" href="{{ asset('fold.css') }}">{% endif %}
+{% if not fragment %}
+</head>
+<body>
+{% endif %}
+<div class="paper" data-edition="{{ meta.date }}" data-mode="{{ mode }}"{% if mode == 'site' %} data-sw="{{ home }}sw.js"{% endif %}{% if feedback_url %} data-feedback="{{ feedback_url }}"{% endif %}>
+{% include "_folio.html.j2" %}
+{% include "_masthead.html.j2" %}
+<main>
+{% include "_front.html.j2" %}
+{% if sections.weather_local %}{% include "_weather_local.html.j2" %}{% endif %}
+{% if sections.weather_world %}{% include "_weather_world.html.j2" %}{% endif %}
+{% if sections.science %}{% include "_science.html.j2" %}{% endif %}
+{% if sections.lesson %}{% include "_lesson.html.j2" %}{% endif %}
+{% if sections.ai %}{% include "_ai.html.j2" %}{% endif %}
+</main>
+{% include "_colophon.html.j2" %}
+{% include "_reading.html.j2" %}
+</div>
+{% if inline %}<script>{{ js }}</script>{% else %}<script src="{{ asset('fold.js') }}" defer></script>{% endif %}
+{% if not fragment %}
+</body>
+</html>
+{% endif %}

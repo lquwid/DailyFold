@@ -1,0 +1,46 @@
+{% macro sources(list, label="Sources") -%}
+{% if list %}<p class="sources"><span class="src-label">{{ label }}</span>{% for src in list %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.name }}</a>{% endfor %}</p>{% endif %}
+{%- endmacro %}
+
+{% macro feedback(ref) -%}
+<div class="fb" role="group" aria-label="Tell the editor">
+  <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="more" aria-pressed="false">More like this</button>
+  <button type="button" class="fb-btn" data-fb="{{ ref }}" data-value="less" aria-pressed="false">Less</button>
+</div>
+{%- endmacro %}
+
+{% macro story(s, size="m", ref="", img=None) -%}
+<article class="story" id="{{ ref }}">
+  <p class="kicker">{{ s.kicker }}{% if s.is_update %} <span class="tag">Update</span>{% endif %}</p>
+  <h3 class="headline {{ size }}">{{ s.headline }}</h3>
+  {% if s.deck %}<p class="deck">{{ s.deck }}</p>{% endif %}
+  {% if img %}<figure class="story-img"><img src="{{ img.url }}" alt="" loading="lazy" decoding="async"{% if img.width %} width="{{ img.width }}" height="{{ img.height }}"{% endif %}>{% if img.credit %}<figcaption>Image via {{ img.credit }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="body">{{ s.summary|md }}</div>
+  {% if s.why_it_matters %}<p class="why"><b>Why it matters</b> {{ s.why_it_matters|mdi }}</p>{% endif %}
+  {% if s.details %}<details class="deeper"><summary>Go deeper</summary><div class="body">{{ s.details|md }}</div></details>{% endif %}
+  {{ sources(s.sources) }}
+  {{ feedback(ref) }}
+</article>
+{%- endmacro %}
+
+{% macro sec_head(key, meta_text="") -%}
+{% set sec = SECTIONS[key] %}
+<header class="sec-head">
+  <span class="roundel" aria-hidden="true">{{ sec.letter }}</span>
+  <p class="kicker">Section {{ sec.letter }} · {{ sec.label }}{% if key == 'weather_local' %} · {{ settings.reader.location.name }}{% endif %}</p>
+  <h2 class="sec-title" id="h-{{ sec.anchor }}">{{ sec.title }}</h2>
+  {% if meta_text %}<p class="sec-meta">{{ meta_text }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro digest_note(sec) -%}
+{% if sec.get('_digest') %}<p class="digest-note">Digest edition: this section was assembled straight from its sources because the research step was unavailable.</p>{% endif %}
+{%- endmacro %}
+
+{% macro glossary(terms) -%}
+{% if terms %}<dl class="glossary">{% for t in terms %}<div><dt>{{ t.term }}</dt><dd>{{ t.definition|mdi }}</dd></div>{% endfor %}</dl>{% endif %}
+{%- endmacro %}
+
+{% macro checklist(items, prefix) -%}
+<ul class="checks">{% for item in items %}<li><label><input type="checkbox" id="{{ prefix }}-{{ loop.index }}" data-persist="{{ prefix }}-{{ loop.index }}"><span>{{ item|mdi }}</span></label></li>{% endfor %}</ul>
+{%- endmacro %}

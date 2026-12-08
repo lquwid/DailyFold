@@ -1,0 +1,143 @@
+"""Command line: `python -m dailyfold <command>`."""
+from __future__ import annotations
+
+import argparse
+import functools
+import http.server
+import json
+import logging
+import socket
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+
+from .config import load_settings
+from .costs import BLURBS, ORDER, PRESETS, actual, estimate
+from .net import Net
+from .pipeline import collect_day, edition_date, is_due, render, run
+from .store import Store
+
+SAMPLE_DATE = date(2026, 10, 22)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="dailyfold", description="Collect, research and render The Daily Fold.")
+    parser.add_argument("--config", help="Path to config.yaml (default: ./config.yaml)")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    parser.add_argument("--preset", choices=list(PRESETS), help="Cost preset for this run (overrides config.yaml)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("run", help="Build an edition end to end")
+    p.add_argument("--date", type=date.fromisoformat, help="Edition date (default: the next morning's paper)")
+    p.add_argument("--provider", choices=["anthropic", "fixtures", "none", "custom"], help="Override llm.provider")
+    p.add_argument("--if-due", action="store_true", help="Exit quietly unless an edition is due (for schedulers)")
+    p.add_argument("--no-collect", action="store_true", help="Reuse the day's saved collector output")
+    p.add_argument("--no-notify", action="store_true", help="Don't send the phone notification")
+    p.add_argument("--bundle", action="store_true", help="Also write a single-file HTML edition to dist/")
+    p.add_argument("--fragment", action="store_true", help="Also write a fragment for hosts that add their own <html>")
+
+    c = sub.add_parser("collect", help="Gather today's feeds, weather and media without writing an edition")
+    c.add_argument("--date", type=date.fromisoformat, help="Edition date (default: the next morning's paper)")
+
+    s = sub.add_parser("sample", help="Rebuild the bundled sample edition (no API key or network needed)")
+    s.add_argument("--live", action="store_true", help="Collect today's live data instead of the saved snapshot")
+
+    sub.add_parser("render", help="Re-render the site from saved editions")
+    v = sub.add_parser("serve", help="Serve site/ so you can open it on your phone over Wi-Fi")
+    v.add_argument("--port", type=int, default=8000)
+    sub.add_parser("status", help="Show the backlog and recent editions")
+    sub.add_parser("cost", help="Estimate what an issue costs under each preset, and show real past costs")
+
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    settings = load_settings(args.config, args.preset)
+
+    if args.command == "cost":
+        _cost(args, settings)
+        return 0
+
+    if args.command == "run":
+        if args.if_due:
+            due, why = is_due(settings, datetime.now(ZoneInfo(settings.edition.timezone)))
+            print(why)
+            if not due:
+                return 0
+        result = run(settings, day=args.date, provider_name=args.provider, collect=not args.no_collect,
+                     notify=not args.no_notify, bundle=args.bundle, fragment=args.fragment)
+        _report(result)
+        return 0
+
+    if args.command == "collect":
+        now_local = datetime.now(ZoneInfo(settings.edition.timezone))
+        day = args.date or edition_date(settings, now_local)
+        store, net = Store(settings.db_path), Net(settings.user_agent())
+        try:
+            *_, report = collect_day(settings, store, net, day, now_local)
+        finally:
+            store.close()
+            net.close()
+        print(f"Collected {day}: {report['added']} new items from {report['feeds']} feeds -> {settings.raw_dir(day)}")
+        for name, error in report.get("errors", {}).items():
+            print(f"  {name}: {error.splitlines()[0]}")
+        return 0
+
+    if args.command == "sample":
+        snapshot = settings.fixtures_dir / SAMPLE_DATE.isoformat() / "raw"
+        result = run(settings, day=SAMPLE_DATE, provider_name="fixtures", notify=False, bundle=True, fragment=True,
+                     raw_from=None if args.live else snapshot, collect=args.live)
+        _report(result)
+        return 0
+
+    if args.command == "render":
+        print(render(settings))
+        return 0
+
+    if args.command == "serve":
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(settings.site_dir))
+        host = socket.gethostbyname(socket.gethostname())
+        print(f"Serving {settings.site_dir}\n  on this PC:  http://localhost:{args.port}/\n  on your phone (same Wi-Fi): http://{host}:{args.port}/")
+        http.server.ThreadingHTTPServer(("0.0.0.0", args.port), handler).serve_forever()
+        return 0
+
+    if args.command == "status":
+        store = Store(settings.db_path)
+        print(json.dumps(store.stats(), indent=2))
+        for row in store.db.execute("SELECT day, status, provider, model, usage FROM editions ORDER BY day DESC LIMIT 7"):
+            usage = json.loads(row["usage"] or "{}")
+            print(f"{row['day']}  {row['status']:<10} {row['provider']}/{row['model']}  ${usage.get('cost_usd', 0):.2f}")
+        store.close()
+        return 0
+    return 1
+
+
+def _cost(args, current) -> None:
+    desks = [d for d in ORDER if d != "front"] + ["front"]
+    print("Estimated cost per issue (USD). Rough: real runs vary with how much each desk reads.\n")
+    print(f"  {'preset':<10}" + "".join(f"{d.replace('weather_', 'wx_'):>10}" for d in desks) + f"{'issue':>9}{'month':>9}")
+    for name in PRESETS:
+        s = load_settings(args.config, name)
+        est = estimate(s)
+        total = sum(est.values())
+        mark = " <- yours" if name == current.llm.preset else ""
+        print(f"  {name:<10}" + "".join(f"{est.get(d, 0):>10.2f}" for d in desks) + f"{total:>9.2f}{total * 30:>9.0f}{mark}")
+    print("\n  " + "\n  ".join(f"{k:<9} {v}" for k, v in BLURBS.items()))
+    cap = current.llm.budget_usd
+    print(f"\nYour cap: ${cap:.2f} per issue (llm.budget_usd). Desks after the cap is reached fall back to digests.")
+    past = actual(current.editions_dir)
+    if past:
+        print("\nWhat recent researched issues actually cost:")
+        for row in past:
+            parts = "  ".join(f"{d}: ${c:.2f}" for d, c in row["desks"].items())
+            print(f"  {row['date']}  ${row['total']:.2f}  ({row['model']})  {parts}")
+    print("\nChange it: set llm.preset in config.yaml, or try one run with  python -m dailyfold --preset lean run")
+
+
+def _report(result: dict) -> None:
+    print(f"Edition {result['date']}")
+    for desk in result["desks"]:
+        print(f"  {desk['desk']:<14} {desk['status'][:90]}  ({desk['seconds']}s, ${desk['cost_usd']:.3f}, {desk['web_searches']} searches)")
+    usage = result["usage"]
+    print(f"  total: {usage['calls']} calls, {usage['input_tokens']:,} in / {usage['output_tokens']:,} out tokens, "
+          f"{usage['web_searches']} searches, ${usage['cost_usd']:.2f}")
+    for name, path in result["outputs"].items():
+        print(f"  {name}: {path}")

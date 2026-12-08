@@ -1,0 +1,11 @@
+<div class="folio" data-folio>
+  <div class="folio-in">
+    <a class="folio-title" href="#top">{{ settings.edition.title }}</a>
+    <span class="folio-sec" data-folio-label>Front page</span>
+    <nav class="folio-stops" aria-label="Jump to section">
+      {% for n in nav %}<a href="#{{ n.anchor }}" data-line="{{ n.line }}" data-stop="{{ n.anchor }}" aria-label="{{ n.label }}"></a>{% endfor %}
+    </nav>
+    <button class="folio-btn" type="button" popovertarget="reading" aria-label="Reading options">Aa</button>
+  </div>
+  <div class="folio-progress" aria-hidden="true"><span></span></div>
+</div>

@@ -1,0 +1,84 @@
+{
+ "radar_local": {
+  "file": "radar-local.gif",
+  "source_url": "https://radar.weather.gov/ridge/standard/KBOX_loop.gif",
+  "caption": "KBOX base reflectivity, last two hours",
+  "credit": "NOAA/NWS",
+  "bytes": 723884,
+  "width": 600,
+  "height": 550,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "radar_region": {
+  "file": "radar-region.gif",
+  "source_url": "https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif",
+  "caption": "Northeast radar mosaic",
+  "credit": "NOAA/NWS",
+  "bytes": 536838,
+  "width": 600,
+  "height": 571,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "satellite": {
+  "file": "satellite.webp",
+  "frames": 14,
+  "bytes": 875728,
+  "width": 600,
+  "height": 600,
+  "start": "2026-10-22T08:26:00+00:00",
+  "end": "2026-10-22T10:56:00+00:00",
+  "source_url": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ne/GEOCOLOR/",
+  "caption": "GOES-19 GeoColor, Northeast sector",
+  "credit": "NOAA/NESDIS STAR"
+ },
+ "earth": {
+  "file": "earth.jpg",
+  "source_url": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg",
+  "caption": "GOES-19 full disk in GeoColor",
+  "credit": "NOAA/NESDIS STAR",
+  "bytes": 378225,
+  "width": 678,
+  "height": 678,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "outlook_atlantic": {
+  "file": "outlook-atlantic.png",
+  "source_url": "https://www.nhc.noaa.gov/xgtwo/two_atl_7d0.png",
+  "caption": "NHC 7-day outlook, Atlantic",
+  "credit": "NOAA/NHC",
+  "bytes": 69791,
+  "width": 900,
+  "height": 679,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "outlook_east_pacific": {
+  "file": "outlook-east-pacific.png",
+  "source_url": "https://www.nhc.noaa.gov/xgtwo/two_pac_7d0.png",
+  "caption": "NHC 7-day outlook, East Pacific",
+  "credit": "NOAA/NHC",
+  "bytes": 47751,
+  "width": 900,
+  "height": 547,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "cone_al102026": {
+  "file": "cone-al102026.png",
+  "source_url": "https://www.nhc.noaa.gov/storm_graphics/AT10/refresh/AL102026_5day_cone+png/220847.png",
+  "caption": "Subtropical Storm Josephine: five-day forecast cone",
+  "credit": "NOAA/NHC",
+  "bytes": 227537,
+  "width": 897,
+  "height": 736,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ },
+ "cone_ep222026": {
+  "file": "cone-ep222026.png",
+  "source_url": "https://www.nhc.noaa.gov/storm_graphics/EP22/refresh/EP222026_5day_cone+png/220847.png",
+  "caption": "Tropical Storm Vance: five-day forecast cone",
+  "credit": "NOAA/NHC",
+  "bytes": 176363,
+  "width": 897,
+  "height": 736,
+  "fetched_at": "2026-10-22T11:10:26+00:00"
+ }
+}

@@ -1,0 +1,111 @@
+{% from "_macros.html.j2" import sources, sec_head, digest_note with context %}
+{% set w = sections.weather_world %}
+<section class="sec wrap" id="world" data-line="green" aria-labelledby="h-world">
+  {{ sec_head('weather_world', 'Tropical cyclones, disaster alerts and climate signals, as of ' ~ ap_time(collected)) }}
+  {{ digest_note(w) }}
+  <div class="world-hero">
+    {% set earth = media('earth') %}
+    {% if earth %}
+    <figure class="earth">
+      <img src="{{ earth.url }}" alt="Earth seen from GOES-19" {% if earth.width %}width="{{ earth.width }}" height="{{ earth.height }}"{% endif %} loading="lazy" decoding="async">
+      <figcaption>{{ earth.caption }} · {{ earth.credit }}</figcaption>
+    </figure>
+    {% endif %}
+    <div class="world-story">
+      <h3 class="headline l">{{ w.headline }}</h3>
+      {% if w.deck %}<p class="deck">{{ w.deck }}</p>{% endif %}
+      <div class="body dropcap">{{ w.summary|md }}</div>
+    </div>
+  </div>
+
+  <figure class="fig map-fig">
+    <figcaption class="fig-head"><span class="fig-title">Where the weather is</span><span class="meta">Numbers match the stories below · shading shows night at press time</span></figcaption>
+    <div class="scroll-x map-scroll">{{ ww.map }}</div>
+    <p class="legend"><span class="lg lg-sev sev-extreme"></span>Extreme <span class="lg lg-sev sev-high"></span>High <span class="lg lg-sev sev-moderate"></span>Moderate <span class="lg lg-sev sev-low"></span>Low <span class="lg lg-home"></span>{{ settings.reader.location.name }}</p>
+  </figure>
+
+  {% if w.events %}
+  <ol class="events">
+    {% for ev in w.events %}
+    <li class="event sev-{{ ev.severity }}">
+      <span class="ev-num" aria-hidden="true">{{ loop.index }}</span>
+      <div class="ev-body">
+        <p class="kicker">{{ ev.kind|capitalize }} · {{ ev.region }}</p>
+        <h4 class="headline s">{{ ev.headline }}</h4>
+        <div class="body">{{ ev.summary|md }}</div>
+        {% if ev.impact %}<p class="why"><b>Impact</b> {{ ev.impact|mdi }}</p>{% endif %}
+        {{ sources(ev.sources) }}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  <div class="tropics">
+    <h3 class="label">The tropics</h3>
+    {% if w.tropics %}<div class="body">{{ w.tropics|md }}</div>{% endif %}
+    {% if ww.storms %}
+    <div class="scroll-x">
+      <table class="storms">
+        <thead><tr><th>Storm</th><th>Winds</th><th>Pressure</th><th>Moving</th><th>From {{ settings.reader.location.name }}</th></tr></thead>
+        <tbody>
+          {% for st in ww.storms %}
+          <tr>
+            <td><b>{{ st.name }}</b><span class="meta">{{ st.type }}{% if st.category %}, Category {{ st.category }}{% endif %} · {{ st.basin }}{% if st.agency %} · {{ st.agency }}{% endif %}</span></td>
+            <td>{{ st.wind_mph }} mph</td>
+            <td>{% if st.pressure_mb %}{{ st.pressure_mb }} mb{% else %}–{% endif %}</td>
+            <td>{% if st.heading %}{{ st.heading }} at {{ st.speed_mph }} mph{% else %}–{% endif %}</td>
+            <td>{% if st.distance_mi is defined %}{{ '{:,}'.format(st.distance_mi) }} mi {{ st.direction_from_reader }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% set shots = [] %}
+    {% for st in ww.storms %}{% set m = media('cone_' ~ st.id) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
+    {% for key in ['outlook_atlantic', 'outlook_east_pacific'] %}{% set m = media(key) %}{% if m %}{% set _ = shots.append(m) %}{% endif %}{% endfor %}
+    {% if shots %}
+    <div class="gallery">
+      {% for m in shots %}<figure><img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="lazy" decoding="async"><figcaption>{{ m.caption }} · {{ m.credit }}</figcaption></figure>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if ww.cities %}
+  <div class="cities">
+    <h3 class="label">Around the world right now</h3>
+    <ul>
+      {% for c in ww.cities %}<li><span class="c-name">{{ c.name }}</span>{{ icon(c.icon, 's') }}<span class="c-temp">{{ c.temp_f }}°</span><span class="meta">{{ c.clock }} · {{ c.high_f }}°/{{ c.low_f }}°</span></li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="pulse">
+    <div class="pulse-text">
+      <h3 class="label">Climate pulse</h3>
+      <div class="body">{{ w.climate_pulse|md }}</div>
+    </div>
+    <div class="vitals">
+      {% set gt = ww.global_temp %}
+      {% if gt %}
+      <div class="vital">
+        <p class="label">Global air temperature</p>
+        <p class="big">{{ '%+.2f'|format(gt.anomaly_c) }} °C</p>
+        <p class="meta">vs. {{ gt.baseline }} average for the date ({{ gt.date }}) · {{ 'warmest' if gt.rank == 1 else ordinal(gt.rank) ~ ' warmest' }} of {{ gt.years }} years</p>
+        {{ ww.spark }}
+      </div>
+      {% endif %}
+      {% for hemi, label in [('north', 'Arctic sea ice'), ('south', 'Antarctic sea ice')] %}{% set si = ww.sea_ice.get(hemi) %}
+      {% if si %}
+      <div class="vital">
+        <p class="label">{{ label }}</p>
+        <p class="big">{{ '%.2f'|format(si.extent_mkm2) }} <small>million km²</small></p>
+        <p class="meta">{{ '%+.2f'|format(si.anomaly_mkm2) }} vs. {{ si.baseline }} · {{ ordinal(si.rank_lowest) }} lowest of {{ si.years }} years for {{ si.date }}</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {{ sources(w.sources) }}
+</section>

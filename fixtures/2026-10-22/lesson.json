@@ -1,0 +1,145 @@
+{
+ "field": "Mathematics · dynamical systems",
+ "title": "Why forecasts fade: chaos and the limits of prediction",
+ "topic_key": "chaos-lyapunov-predictability",
+ "hook": "The weather page has a chart that fans out: 51 versions of the same forecast agree for a few days, then drift apart. That spread isn't sloppy modeling; it's mathematics. Once you see why tiny errors grow exponentially, you'll see why the new machine-learning forecasts aim at the odds three to five weeks out, not at exact days.",
+ "connection": "It explains why the machine-learning tool in today's Science section targets the hard subseasonal range, and why the ensemble fan on the weather page widens with time.",
+ "level": "Undergraduate: algebra, logarithms and a first derivative",
+ "minutes": 20,
+ "series": null,
+ "part": null,
+ "prerequisites": [
+  "Exponents and logarithms",
+  "Iterating a function",
+  "A first derivative (helpful)"
+ ],
+ "objectives": [
+  "Explain sensitive dependence on initial conditions with a concrete example.",
+  "Compute how long an error takes to reach a tolerance, given its doubling time.",
+  "Iterate the logistic map and watch two nearby starts separate.",
+  "Define the Lyapunov exponent and use it to estimate a forecast horizon."
+ ],
+ "sections": [
+  {
+   "heading": "Two forecasts, one tiny difference",
+   "body": "In 1961 Edward Lorenz restarted a weather simulation from numbers printed to three decimal places instead of the six his computer stored. The rerun matched the original for a while, then wandered off until the two \"weathers\" had nothing in common. The code was fine. The equations themselves amplify small differences.\n\nThis is **sensitive dependence on initial conditions**. If \\(x_0\\) is the true starting state and \\(x_0 + \\delta_0\\) is our slightly wrong measurement of it, the error \\(\\delta_t\\) after time \\(t\\) typically grows like\n\n\\[ |\\delta_t| \\approx |\\delta_0|\\, e^{\\lambda t}, \\]\n\nwhere \\(\\lambda > 0\\) is a rate set by the system itself, not by our instruments.",
+   "figure_svg": "<svg viewBox=\"0 0 640 290\" font-size=\"14\"><rect class=\"mu\" x=\"247.6\" y=\"50\" width=\"374.4\" height=\"194\" fill=\"currentColor\" fill-opacity=\"0.07\"/><line class=\"mu\" x1=\"46\" y1=\"244\" x2=\"622\" y2=\"244\" stroke=\"currentColor\"/><line class=\"mu\" x1=\"46\" y1=\"50\" x2=\"46\" y2=\"244\" stroke=\"currentColor\"/><text class=\"mu\" x=\"46.0\" y=\"264\" text-anchor=\"middle\" fill=\"currentColor\">0</text><text class=\"mu\" x=\"190.0\" y=\"264\" text-anchor=\"middle\" fill=\"currentColor\">10</text><text class=\"mu\" x=\"334.0\" y=\"264\" text-anchor=\"middle\" fill=\"currentColor\">20</text><text class=\"mu\" x=\"478.0\" y=\"264\" text-anchor=\"middle\" fill=\"currentColor\">30</text><text class=\"mu\" x=\"622.0\" y=\"264\" text-anchor=\"middle\" fill=\"currentColor\">40</text><text class=\"mu\" x=\"38\" y=\"249.0\" text-anchor=\"end\" fill=\"currentColor\">0</text><text class=\"mu\" x=\"38\" y=\"152.0\" text-anchor=\"end\" fill=\"currentColor\">0.5</text><text class=\"mu\" x=\"38\" y=\"55.0\" text-anchor=\"end\" fill=\"currentColor\">1</text><text class=\"mu\" x=\"334\" y=\"286\" text-anchor=\"middle\" fill=\"currentColor\">step n</text><polyline class=\"a2\" points=\"46.0,166.4 60.4,62.4 74.8,198.7 89.2,108.5 103.6,84.6 118.0,133.1 132.4,58.7 146.8,211.6 161.2,138.6 175.6,56.3 190.0,220.4 204.4,163.1 218.8,60.0 233.2,206.9 247.6,126.9 262.0,63.0 276.4,196.8 290.8,104.7 305.2,90.7 319.6,118.5 334.0,71.2 348.4,170.4 362.8,65.8 377.2,187.4 391.6,87.6 406.0,125.8 420.4,63.9 434.8,193.7 449.2,98.8 463.6,101.6 478.0,96.3 492.4,106.5 506.8,87.7 521.2,125.4 535.6,64.2 550.0,192.7 564.4,96.8 578.8,105.6 593.2,89.4 607.6,121.6 622.0,67.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" pathLength=\"1\" stroke-dasharray=\"1\" stroke-dashoffset=\"1\"><animate attributeName=\"stroke-dashoffset\" from=\"1\" to=\"0\" dur=\"5s\" begin=\"0s\" fill=\"freeze\"/></polyline><polyline class=\"a1\" points=\"46.0,166.2 60.4,62.3 74.8,199.2 89.2,109.6 103.6,83.0 118.0,137.3 132.4,56.7 146.8,218.6 161.2,157.9 175.6,57.3 190.0,216.8 204.4,152.7 218.8,55.5 233.2,223.1 247.6,171.4 262.0,66.8 276.4,184.2 290.8,82.7 305.2,138.0 319.6,56.5 334.0,219.6 348.4,160.9 362.8,58.7 377.2,211.5 391.6,138.6 406.0,56.3 420.4,220.3 434.8,162.9 449.2,59.9 463.6,207.3 478.0,127.8 492.4,62.2 506.8,199.3 521.2,109.8 535.6,82.6 550.0,138.2 564.4,56.4 578.8,219.9 593.2,161.6 607.6,59.2 622.0,209.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" pathLength=\"1\" stroke-dasharray=\"1\" stroke-dashoffset=\"1\"><animate attributeName=\"stroke-dashoffset\" from=\"1\" to=\"0\" dur=\"5s\" begin=\"0.4s\" fill=\"freeze\"/></polyline><text x=\"253.6\" y=\"42\" fill=\"currentColor\">out of step from step 14</text><text class=\"a2\" x=\"46\" y=\"18\" fill=\"currentColor\">start 0.400</text><text class=\"a1\" x=\"158\" y=\"18\" fill=\"currentColor\">start 0.401</text></svg>",
+   "figure_caption": "Two runs of the logistic map \\(x_{n+1} = 3.9\\,x_n(1 - x_n)\\), started at 0.400 and 0.401. They stay within 0.1 of each other for 13 steps; after that they move independently, only now and then passing close.",
+   "callout": "**Intuition.** Chaos isn't randomness. Every step follows exactly from the one before; the trouble is that the rule stretches small differences, and no measurement of the starting state is perfect."
+  },
+  {
+   "heading": "A one-line chaotic system",
+   "body": "You don't need a supercomputer to see this. Take the **logistic map**\n\n\\[ x_{n+1} = f(x_n) = r\\,x_n(1 - x_n), \\qquad 0 \\le x_n \\le 1, \\]\n\na toy model of a population that grows when small and crowds itself out when large. With \\(r = 2.8\\), every start strictly between 0 and 1 settles to the same value, \\(1 - 1/r \\approx 0.643\\). With \\(r\\) near 4 the sequence never settles, and two starts 0.001 apart soon disagree completely.\n\nWhy does the error grow? If \\(x_n\\) carries a small error \\(\\delta_n\\), a first-order Taylor step gives\n\n\\[ \\delta_{n+1} \\approx f'(x_n)\\,\\delta_n, \\qquad f'(x) = r(1 - 2x). \\]\n\nWherever \\(|f'(x_n)| > 1\\) the error is stretched; near \\(x = \\tfrac{1}{2}\\), where \\(f'\\) is close to 0, it shrinks. Errors don't grow at every step, but in a chaotic regime they grow on average.",
+   "figure_svg": null,
+   "figure_caption": null,
+   "callout": "**Pitfall.** Rounding is a perturbation too. Run the same chaotic map in single and double precision and the two runs part ways, for exactly the same reason."
+  },
+  {
+   "heading": "Measuring the stretch: the Lyapunov exponent",
+   "body": "Chain the stretch factors along a run. After \\(n\\) steps,\n\n\\[ |\\delta_n| \\approx |\\delta_0| \\prod_{k=0}^{n-1} |f'(x_k)|. \\]\n\nLogarithms turn the product into a sum, and averaging gives the **Lyapunov exponent**\n\n\\[ \\lambda = \\lim_{n \\to \\infty} \\frac{1}{n} \\sum_{k=0}^{n-1} \\ln |f'(x_k)|. \\]\n\nIf \\(\\lambda > 0\\), errors grow on average by a factor of \\(e^{\\lambda}\\) per step, and the system is chaotic. For the logistic map with \\(r = 4\\), \\(\\lambda = \\ln 2\\): errors double every step on average. (The stretch exercise below proves it.)\n\nA friendlier unit is the **doubling time**, \\(T_d = \\ln 2 / \\lambda\\): how long an error takes to double.",
+   "figure_svg": null,
+   "figure_caption": null,
+   "callout": null
+  },
+  {
+   "heading": "From error growth to a forecast horizon",
+   "body": "Say a forecast stops being useful once its error reaches a tolerance \\(\\Delta\\). Solving \\(\\delta_0 e^{\\lambda t} = \\Delta\\) for \\(t\\) gives the **predictability horizon**\n\n\\[ t^* = \\frac{1}{\\lambda} \\ln \\frac{\\Delta}{\\delta_0} = T_d \\log_2 \\frac{\\Delta}{\\delta_0}. \\]\n\nThe logarithm is the cruel part. Measuring the atmosphere ten times more accurately buys only \\(T_d \\log_2 10 \\approx 3.3\\,T_d\\) of extra time, and each further gain costs ten times as much. Errors also grow fastest at small scales and then spill into larger ones, which is why atmospheric scientists put the limit for day-to-day weather at roughly two weeks.\n\nReal errors can't grow forever: once two forecasts are as different as two random days, the error levels off. That saturation is the flat top of the curve below.",
+   "figure_svg": "<svg viewBox=\"0 0 640 280\" font-size=\"14\"><line class=\"mu\" x1=\"54\" y1=\"234\" x2=\"620\" y2=\"234\" stroke=\"currentColor\"/><line class=\"mu\" x1=\"54\" y1=\"20\" x2=\"54\" y2=\"234\" stroke=\"currentColor\"/><line class=\"mu\" x1=\"54\" x2=\"620\" y1=\"234.0\" y2=\"234.0\" stroke=\"currentColor\" stroke-opacity=\"0.25\"/><text class=\"mu\" x=\"46\" y=\"239.0\" text-anchor=\"end\" fill=\"currentColor\">0.1</text><line class=\"mu\" x1=\"54\" x2=\"620\" y1=\"147.6\" y2=\"147.6\" stroke=\"currentColor\" stroke-opacity=\"0.25\"/><text class=\"mu\" x=\"46\" y=\"152.6\" text-anchor=\"end\" fill=\"currentColor\">1</text><line class=\"mu\" x1=\"54\" x2=\"620\" y1=\"61.2\" y2=\"61.2\" stroke=\"currentColor\" stroke-opacity=\"0.25\"/><text class=\"mu\" x=\"46\" y=\"66.2\" text-anchor=\"end\" fill=\"currentColor\">10</text><text class=\"mu\" x=\"54.0\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">0</text><text class=\"mu\" x=\"148.3\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">5</text><text class=\"mu\" x=\"242.7\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">10</text><text class=\"mu\" x=\"337.0\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">15</text><text class=\"mu\" x=\"431.3\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">20</text><text class=\"mu\" x=\"525.7\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">25</text><text class=\"mu\" x=\"620.0\" y=\"254\" text-anchor=\"middle\" fill=\"currentColor\">30</text><text class=\"mu\" x=\"337\" y=\"276\" text-anchor=\"middle\" fill=\"currentColor\">days ahead · error in °C, log scale</text><line class=\"a2\" x1=\"54\" x2=\"620\" y1=\"95.6\" y2=\"95.6\" stroke=\"currentColor\" stroke-dasharray=\"6 5\"/><text class=\"a2\" x=\"616\" y=\"87.6\" text-anchor=\"end\" fill=\"currentColor\">useful-forecast limit, 4 °C</text><polyline class=\"a1\" points=\"54.0,208.0 58.7,204.7 63.4,201.5 68.2,198.2 72.9,195.0 77.6,191.7 82.3,188.5 87.0,185.2 91.7,182.0 96.5,178.7 101.2,175.5 105.9,172.2 110.6,169.0 115.3,165.7 120.0,162.5 124.8,159.2 129.5,156.0 134.2,152.7 138.9,149.5 143.6,146.2 148.3,143.0 153.1,139.7 157.8,136.5 162.5,133.2 167.2,130.0 171.9,126.7 176.6,123.5 181.3,120.2 186.1,117.0 190.8,113.7 195.5,110.5 200.2,107.3 204.9,104.0 209.7,100.8 214.4,97.6 219.1,94.4 223.8,91.2 228.5,88.0 233.2,84.8 237.9,81.7 242.7,78.7 247.4,75.7 252.1,72.9 256.8,70.1 261.5,67.6 266.2,65.2 271.0,63.1 275.7,61.3 280.4,59.7 285.1,58.5 289.8,57.4 294.6,56.6 299.3,56.0 304.0,55.6 308.7,55.2 313.4,55.0 318.1,54.8 322.9,54.7 327.6,54.6 332.3,54.5 337.0,54.5 341.7,54.5 346.4,54.4 351.1,54.4 355.9,54.4 360.6,54.4 365.3,54.4 370.0,54.4 374.7,54.4 379.4,54.4 384.2,54.4 388.9,54.4 393.6,54.4 398.3,54.4 403.0,54.4 407.8,54.4 412.5,54.4 417.2,54.4 421.9,54.4 426.6,54.4 431.3,54.4 436.1,54.4 440.8,54.4 445.5,54.4 450.2,54.4 454.9,54.4 459.6,54.4 464.4,54.4 469.1,54.4 473.8,54.4 478.5,54.4 483.2,54.4 487.9,54.4 492.6,54.4 497.4,54.4 502.1,54.4 506.8,54.4 511.5,54.4 516.2,54.4 521.0,54.4 525.7,54.4 530.4,54.4 535.1,54.4 539.8,54.4 544.5,54.4 549.2,54.4 554.0,54.4 558.7,54.4 563.4,54.4 568.1,54.4 572.8,54.4 577.5,54.4 582.3,54.4 587.0,54.4 591.7,54.4 596.4,54.4 601.1,54.4 605.9,54.4 610.6,54.4 615.3,54.4 620.0,54.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linejoin=\"round\" pathLength=\"1\" stroke-dasharray=\"1\" stroke-dashoffset=\"1\"><animate attributeName=\"stroke-dashoffset\" from=\"1\" to=\"0\" dur=\"4s\" fill=\"freeze\"/></polyline><line x1=\"217.1\" x2=\"217.1\" y1=\"95.6\" y2=\"234\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"217.1\" cy=\"95.6\" r=\"4.5\" fill=\"currentColor\"/><text x=\"225.1\" y=\"224\" fill=\"currentColor\">horizon ≈ 8.6 days</text><text class=\"a1\" x=\"140.8\" y=\"180.0\" fill=\"currentColor\">doubles every 2 days</text><text class=\"mu\" x=\"616\" y=\"44.4\" text-anchor=\"end\" fill=\"currentColor\">levels off: as different as two random days</text></svg>",
+   "figure_caption": "An error of 0.2 °C that doubles every 2 days crosses a 4 °C limit after about 8.6 days, then levels off. On a log scale, steady doubling is a straight line.",
+   "callout": null
+  },
+  {
+   "heading": "Beyond two weeks: forecasting odds instead of days",
+   "body": "If exact weather is unknowable after about two weeks, how can anyone forecast three to five weeks ahead? By changing the question. Instead of \"will it rain on November 20?\", a subseasonal forecast asks \"will the week of November 16 be wetter than normal?\" Averages over a week and a region forget much of the chaotic detail, yet they still feel slow, predictable drivers such as El Niño, soil moisture, sea ice and the stratosphere.\n\nEnsembles make this concrete: run the model many times from slightly different starts and read the spread as uncertainty. The ECMWF fan on today's weather page shows 51 members agreeing within a few degrees through Monday and then fanning out. Machine-learning tools like the one in today's *Nature* paper learn to refine such forecasts, so that the odds they give in the subseasonal window are sharper and more trustworthy.",
+   "figure_svg": null,
+   "figure_caption": null,
+   "callout": "**Intuition.** Weather is the exact state; climate is the odds. Chaos limits the first, not the second."
+  }
+ ],
+ "worked_example": {
+  "problem": "A weather model's errors double every 2 days. Today's temperature analysis is off by about 0.2 °C, and a forecast stops being useful once its error reaches 4 °C. Roughly how many days ahead is the forecast useful? What if the starting error were 0.02 °C?",
+  "steps": [
+   {
+    "title": "Find how much growth is allowed",
+    "body": "The error may grow from 0.2 °C to 4 °C, a factor of \\(4 / 0.2 = 20\\)."
+   },
+   {
+    "title": "Count the doublings",
+    "body": "We need \\(n\\) doublings with \\(2^n = 20\\), so \\(n = \\log_2 20 = \\ln 20 / \\ln 2 \\approx 2.996 / 0.693 \\approx 4.32\\)."
+   },
+   {
+    "title": "Convert to days",
+    "body": "Each doubling takes 2 days, so \\(t^* \\approx 4.32 \\times 2 \\approx 8.6\\) days."
+   },
+   {
+    "title": "Try ten-times-better data",
+    "body": "With \\(\\delta_0 = 0.02\\) °C the factor is 200, so \\(n = \\log_2 200 \\approx 7.64\\) and \\(t^* \\approx 15.3\\) days. Ten times better data buys \\(2 \\log_2 10 \\approx 6.6\\) more days, not ten times as many."
+   }
+  ],
+  "answer": "About 8.6 days, and about 15.3 days with ten-times-better data. The horizon grows only with the logarithm of the accuracy."
+ },
+ "exercises": [
+  {
+   "difficulty": "warm-up",
+   "prompt": "An error doubles every 18 hours. Starting at 0.1 °C, how big is it after 3 days?",
+   "hint": "How many 18-hour doubling periods fit in 3 days?",
+   "solution": "3 days is 72 hours, which is 4 doubling periods, so the error is \\(0.1 \\times 2^4 = 1.6\\) °C."
+  },
+  {
+   "difficulty": "core",
+   "prompt": "Iterate \\(x_{n+1} = 4x_n(1 - x_n)\\) for five steps from \\(x_0 = 0.3\\) and from \\(y_0 = 0.301\\) (a phone calculator is fine). Track the gap \\(|x_n - y_n|\\) and compare it with the average-growth prediction \\(0.001 \\cdot 2^n\\).",
+   "hint": "Keep at least six decimal places; rounding early is itself a perturbation. Then check \\(|f'(x)| = |4(1 - 2x)|\\) at each step to see why the gap shrinks once.",
+   "solution": "| \\(n\\) | \\(x_n\\) | \\(y_n\\) | gap | \\(0.001 \\cdot 2^n\\) |\n|---|---|---|---|---|\n| 0 | 0.300000 | 0.301000 | 0.001000 | 0.001 |\n| 1 | 0.840000 | 0.841596 | 0.001596 | 0.002 |\n| 2 | 0.537600 | 0.533249 | 0.004351 | 0.004 |\n| 3 | 0.994345 | 0.995578 | 0.001233 | 0.008 |\n| 4 | 0.022492 | 0.017609 | 0.004883 | 0.016 |\n| 5 | 0.087945 | 0.069197 | 0.018748 | 0.032 |\n\nThe gap grows about 19-fold in five steps, close to the predicted 32 on average but not step by step. From step 2 to step 3 it shrinks, because \\(x_2 \\approx 0.54\\) sits near \\(\\tfrac{1}{2}\\), where \\(|f'(x)| = |4(1 - 2x)| \\approx 0.3\\). Near 0 or 1, \\(|f'| \\approx 4\\) and the gap jumps."
+  },
+  {
+   "difficulty": "stretch",
+   "prompt": "Show that the logistic map with \\(r = 4\\) has Lyapunov exponent \\(\\ln 2\\). Substitute \\(x_n = \\sin^2(\\pi \\theta_n)\\) and show the map becomes \\(\\theta_{n+1} = 2\\theta_n \\bmod 1\\), then explain why that settles \\(\\lambda\\).",
+   "hint": "Use \\(1 - \\sin^2 a = \\cos^2 a\\) and \\(2 \\sin a \\cos a = \\sin 2a\\). Then ask what the doubling map does to a small difference in \\(\\theta\\), and what the change of variables does to that difference.",
+   "solution": "If \\(x_n = \\sin^2(\\pi\\theta_n)\\), then \\(x_{n+1} = 4\\sin^2(\\pi\\theta_n)\\cos^2(\\pi\\theta_n) = \\sin^2(2\\pi\\theta_n)\\). Since \\(\\sin^2\\) has period \\(\\pi\\), we may take \\(\\theta_{n+1} = 2\\theta_n \\bmod 1\\). In \\(\\theta\\) a small difference is multiplied by exactly 2 at every step, so after \\(n\\) steps \\(\\delta\\theta_n = 2^n \\delta\\theta_0\\).\n\nBack in \\(x\\), \\(\\delta x_n \\approx h'(\\theta_n)\\,\\delta\\theta_n\\) with \\(h(\\theta) = \\sin^2(\\pi\\theta)\\), so\n\n\\[ \\frac{1}{n} \\ln \\left| \\frac{\\delta x_n}{\\delta x_0} \\right| = \\ln 2 + \\frac{1}{n} \\ln \\left| \\frac{h'(\\theta_n)}{h'(\\theta_0)} \\right|. \\]\n\nFor a typical orbit the last term goes to 0 as \\(n \\to \\infty\\), because the conversion factor enters only at the two ends of the run. Hence \\(\\lambda = \\ln 2\\)."
+  }
+ ],
+ "recall": null,
+ "takeaways": [
+  "Chaos means a deterministic rule that stretches small errors exponentially; it isn't randomness.",
+  "The Lyapunov exponent \\(\\lambda\\) is the average stretch rate; the doubling time is \\(\\ln 2 / \\lambda\\).",
+  "A forecast's horizon grows only with the logarithm of the accuracy of its starting data.",
+  "Beyond about two weeks, forecasters predict the odds of averages instead of the weather on a given day."
+ ],
+ "glossary": [
+  {
+   "term": "Sensitive dependence",
+   "definition": "Nearby starting states lead to outcomes that eventually differ completely."
+  },
+  {
+   "term": "Lyapunov exponent",
+   "definition": "The long-run average rate at which nearby trajectories separate; positive means chaos."
+  },
+  {
+   "term": "Ensemble forecast",
+   "definition": "Many runs of a model from slightly different starts, read together as probabilities."
+  },
+  {
+   "term": "Subseasonal",
+   "definition": "The forecast range from about two weeks to two months ahead."
+  }
+ ],
+ "further": [
+  {
+   "name": "Edward Lorenz, “Deterministic Nonperiodic Flow” (1963)",
+   "url": "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2"
+  },
+  {
+   "name": "MIT OpenCourseWare 18.385J: Nonlinear Dynamics and Chaos",
+   "url": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/"
+  },
+  {
+   "name": "Guan et al., \"Advancing subseasonal forecasting with machine learning\" (Nature, 2026)",
+   "url": "https://www.nature.com/articles/s41586-026-11126-x"
+  },
+  {
+   "name": "Lyapunov exponent (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Lyapunov_exponent"
+  }
+ ],
+ "next_up": "Strange attractors: why the Lorenz system's chaos still has a shape, and what that means for climate rather than weather."
+}

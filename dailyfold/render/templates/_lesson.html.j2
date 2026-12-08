@@ -1,0 +1,80 @@
+{% from "_macros.html.j2" import sec_head, glossary, checklist with context %}
+{% set L = sections.lesson %}
+<section class="sec wrap lesson" id="lesson" data-line="orange" aria-labelledby="h-lesson">
+  {{ sec_head('lesson', L.field ~ ' · about ' ~ L.minutes ~ ' minutes · ' ~ L.level) }}
+  <div class="lesson-col">
+    {% if L.series %}<p class="kicker">{{ L.series }}{% if L.part %} · Part {{ L.part }}{% endif %}</p>{% endif %}
+    <h3 class="headline xl lesson-title">{{ L.title }}</h3>
+    <div class="hook">{{ L.hook|md }}</div>
+    <p class="connection"><b>From today's paper</b> {{ L.connection|mdi }}</p>
+  </div>
+
+  <div class="lesson-intro">
+    <div class="box">
+      <p class="label">By the end you can</p>
+      {{ checklist(L.objectives, 'objective') }}
+    </div>
+    {% if L.prerequisites %}
+    <div class="box">
+      <p class="label">Helpful background</p>
+      <p class="chips">{% for p in L.prerequisites %}<span class="chip">{{ p }}</span>{% endfor %}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="lesson-col">
+    {% for part in L.sections %}
+    <section class="l-sec">
+      <h4 class="l-head"><span class="l-num">{{ loop.index }}</span>{{ part.heading }}</h4>
+      <div class="body">{{ part.body|md }}</div>
+      {% set fig = part.figure_svg|svg %}
+      {% if fig %}<figure class="l-fig">{{ fig }}{% if part.figure_caption %}<figcaption>{{ part.figure_caption|mdi }}</figcaption>{% endif %}</figure>{% endif %}
+      {% if part.callout %}<aside class="callout">{{ part.callout|md }}</aside>{% endif %}
+    </section>
+    {% endfor %}
+
+    <section class="worked" data-steps>
+      <h4 class="l-head"><span class="l-num">✎</span>Worked example</h4>
+      <div class="body problem">{{ L.worked_example.problem|md }}</div>
+      <ol class="steps">
+        {% for st in L.worked_example.steps %}<li class="step"><p class="step-title">{{ st.title }}</p><div class="body">{{ st.body|md }}</div></li>{% endfor %}
+      </ol>
+      <button type="button" class="btn" data-next hidden>Show the next step</button>
+      <div class="answer"><p class="label">Answer</p><div class="body">{{ L.worked_example.answer|md }}</div></div>
+    </section>
+
+    <section class="exercises">
+      <h4 class="l-head"><span class="l-num">?</span>Your turn</h4>
+      {% for ex in L.exercises %}
+      <div class="exercise">
+        <p class="diff diff-{{ ex.difficulty }}">{{ ex.difficulty }}</p>
+        <div class="body">{{ ex.prompt|md }}</div>
+        <details><summary>Hint</summary><div class="body">{{ ex.hint|md }}</div></details>
+        <details><summary>Solution</summary><div class="body">{{ ex.solution|md }}</div></details>
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+
+  <div class="lesson-outro">
+    <div class="box takeaways">
+      <p class="label">Takeaways</p>
+      <ul>{% for t in L.takeaways %}<li>{{ t|mdi }}</li>{% endfor %}</ul>
+    </div>
+    {% if L.recall %}
+    <div class="box recall">
+      <p class="label">Recall · from {{ L.recall.from_date }}</p>
+      <p class="meta">{{ L.recall.lesson }}</p>
+      <div class="body">{{ L.recall.question|md }}</div>
+      <details><summary>Answer</summary><div class="body">{{ L.recall.answer|md }}</div></details>
+    </div>
+    {% endif %}
+    {% if L.glossary %}<div class="box"><p class="label">Glossary</p>{{ glossary(L.glossary) }}</div>{% endif %}
+    <div class="box">
+      <p class="label">Keep going</p>
+      <ol class="further">{% for f in L.further %}<li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.name }}</a></li>{% endfor %}</ol>
+      <p class="meta">Next time: {{ L.next_up|mdi }}</p>
+      <button type="button" class="btn" data-done="lesson" aria-pressed="false">Mark lesson complete</button>
+    </div>
+  </div>
+</section>

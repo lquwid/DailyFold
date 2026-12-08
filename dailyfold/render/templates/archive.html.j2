@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ settings.edition.title }} archive</title>
+<meta name="theme-color" content="#F1F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="{{ home }}manifest.webmanifest">
+<link rel="stylesheet" href="{{ fonts_url }}">
+<link rel="stylesheet" href="{{ asset('fold.css') }}">
+</head>
+<body>
+<div class="paper">
+  <header class="masthead wrap">
+    <div class="mast-row archive-mast"><h1 class="mast-title">{{ settings.edition.title }}</h1></div>
+    <div class="mast-rule"></div>
+    <p class="mast-motto">Past editions</p>
+  </header>
+  <main class="wrap archive">
+    <ol class="archive-list">
+      {% for e in editions %}
+      <li><a href="{{ home }}e/{{ e.date }}/"><span class="a-date">{{ e.label }}</span><span class="a-head">{{ e.headline }}</span>{% if e.lesson %}<span class="meta">Lesson: {{ e.lesson }}{% if e.build %} · Build: {{ e.build }}{% endif %}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ol>
+    <p class="meta"><a href="{{ home }}">Back to today's paper</a></p>
+  </main>
+</div>
+</body>
+</html>

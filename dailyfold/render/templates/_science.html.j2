@@ -1,0 +1,21 @@
+{% from "_macros.html.j2" import story, sec_head, digest_note with context %}
+{% set w = sections.science %}
+<section class="sec wrap" id="science" data-line="red" aria-labelledby="h-science">
+  {{ sec_head('science', w.headline) }}
+  {{ digest_note(w) }}
+  {% set lead_img = media(w.lead.image_key) if w.lead.image_key else None %}
+  <div class="lead-story">
+    {{ story(w.lead, 'l', 'sci-lead', lead_img) }}
+  </div>
+  <div class="stories">
+    {% for s in w.stories %}{{ story(s, 'm', 'sci-' ~ loop.index, media(s.image_key) if s.image_key else None) }}{% endfor %}
+  </div>
+  {% if w.numbers %}
+  <div class="numbers">
+    <h3 class="label">By the numbers</h3>
+    <div class="numbers-grid">
+      {% for n in w.numbers %}<div class="number"><p class="n">{{ n.value }}</p><p class="n-label">{{ n.label }}</p><p class="meta">{{ n.context|mdi }}</p></div>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>

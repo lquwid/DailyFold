@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Build output: regenerated from data/editions/*.json on every run
+site/
+dist/
+
+# Raw collector snapshots are large and only needed to re-run a day
+data/raw/
+
+# Keep: data/dailyfold.db (the backlog) and data/editions/*.json (each day's paper)

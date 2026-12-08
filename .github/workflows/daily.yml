@@ -1,0 +1,76 @@
+name: Daily edition
+
+# 10:05 and 11:05 UTC are 6:05 a.m. in Boston in summer and winter respectively.
+# `--if-due` makes the second run a no-op once the day's edition exists.
+on:
+  schedule:
+    - cron: "5 10 * * *"
+    - cron: "5 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-edition
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NWS_CONTACT: ${{ secrets.NWS_CONTACT }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      NTFY_FEEDBACK_TOPIC: ${{ secrets.NTFY_FEEDBACK_TOPIC }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      # Editions' images and radar loops aren't committed; carry them from run to run.
+      - uses: actions/cache@v4
+        with:
+          path: site/e
+          key: edition-media-${{ github.run_id }}
+          restore-keys: edition-media-
+
+      - name: Build the edition
+        run: python -m dailyfold run --if-due
+
+      - name: Render the site from every saved edition
+        run: python -m dailyfold render
+
+      - name: Keep the backlog and the edition
+        run: |
+          git config user.name "dailyfold-bot"
+          git config user.email "dailyfold-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Edition $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

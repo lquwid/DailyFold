@@ -1,0 +1,173 @@
+# The Daily Fold: who the paper is for, what it covers, and how it is made.
+# Secrets (API keys, ntfy topic) live in .env locally or in GitHub Actions secrets.
+
+edition:
+  title: The Daily Fold
+  motto: All the news that fits the fold
+  timezone: America/New_York
+  publish_hour: 6          # local hour the edition should be ready
+  next_day_after_hour: 18  # a run after 6 p.m. builds tomorrow morning's edition
+  first_issue: 2026-10-22  # sets the "Vol. / No." line
+  base_url: "https://lquwid.github.io/DailyFold/"             # e.g. https://<you>.github.io/dailyfold/ (used in notifications)
+  contact: ""              # identifies you to the NWS API; NWS_CONTACT env var overrides
+  keep_editions: 365
+
+reader:
+  name: ""
+  location:
+    name: Boston
+    region: Massachusetts
+    lat: 42.3601
+    lon: -71.0589
+    nws_office: BOX          # NWS Boston/Norton
+    radar_site: KBOX         # Taunton WSR-88D
+    radar_region: NORTHEAST  # NWS regional mosaic loop
+    obs_station: KBOS        # Logan Airport
+    tide_station: "8443970"  # Boston Harbor
+    marine_point: [42.35, -70.85]   # Boston Harbor approaches, for waves and water temperature
+    goes_sector: ne          # GOES-19 Northeast sector
+    # Approximate 1991-2020 Logan normals by month: [mean high, mean low] in °F. Edit freely.
+    normals:
+      1: [37, 23]
+      2: [39, 25]
+      3: [46, 31]
+      4: [56, 41]
+      5: [67, 50]
+      6: [76, 60]
+      7: [82, 66]
+      8: [80, 65]
+      9: [73, 59]
+      10: [62, 48]
+      11: [52, 38]
+      12: [42, 29]
+
+  world_cities:
+    - {name: Reykjavík, lat: 64.15, lon: -21.94}
+    - {name: London, lat: 51.51, lon: -0.13}
+    - {name: Cairo, lat: 30.04, lon: 31.24}
+    - {name: Nairobi, lat: -1.29, lon: 36.82}
+    - {name: Mumbai, lat: 19.08, lon: 72.88}
+    - {name: Singapore, lat: 1.35, lon: 103.82}
+    - {name: Tokyo, lat: 35.68, lon: 139.69}
+    - {name: Sydney, lat: -33.87, lon: 151.21}
+    - {name: Anchorage, lat: 61.22, lon: -149.90}
+    - {name: Los Angeles, lat: 34.05, lon: -118.24}
+    - {name: Mexico City, lat: 19.43, lon: -99.13}
+    - {name: São Paulo, lat: -23.55, lon: -46.63}
+
+  # Words that nudge ranking toward what you care about.
+  interests:
+    science: [mathematics, proof, conjecture, theorem, physics, quantum, cosmology, astronomy, neuroscience, climate, materials, biology]
+    ai: [Claude, Anthropic, Gemini, Galaxy AI, Android, agent, MCP, open-weight, local model, Ollama, coding, voice, on-device]
+    weather_world: [hurricane, typhoon, cyclone, flood, heat wave, wildfire, drought, record, El Niño, La Niña]
+
+  learning:
+    level: Comfortable with undergraduate math and science; wants intuition first, then real rigor.
+    minutes: 15
+    fields: [mathematics, physics, computer science, earth science, biology, chemistry]
+    avoid_repeat_days: 180
+
+  # The AI desk designs builds around this. Edit it as your setup changes.
+  tech:
+    owned:
+      - Samsung Galaxy Z Fold8 Ultra (Android, One UI, Galaxy AI, Gemini)
+      - Windows 11 Pro desktop PC
+      - VS Code with Claude Code
+      - Claude subscription (claude.ai)
+      - Google account (Gmail, Calendar, Drive)
+      - GitHub account
+    considering: []
+    notes: >-
+      Comfortable running Python, editing YAML and using git. Prefers builds that
+      take under two hours, run on hardware already owned, and keep personal data local
+      where possible.
+
+# How much Claude does, and so what an issue costs. Pick a preset; `python -m dailyfold cost`
+# prints the estimate for each one (and, after a few editions, what yours really cost).
+#   digest    $0      no Claude: sections straight from their sources
+#   lean      ~$1.30  Sonnet, light research; no research for local weather
+#   standard  ~$2.00  Sonnet, solid research; AI desk thinks harder (recommended)
+#   deluxe    ~$6.60  Opus at high effort, deep research
+# Try one for a single run with:  python -m dailyfold --preset lean run
+llm:
+  preset: standard
+  provider: anthropic        # anthropic | fixtures | none (digest only) | custom (wire your own)
+  fallbacks: true            # server-side refusal fallback ("default" routing)
+  web_search_tool: web_search_20260209
+  web_fetch_tool: web_fetch_20260209
+  max_continuations: 5       # pause_turn resumes per research call
+  fixtures_dir: fixtures
+  # Anything below overrides the preset:
+  # model: claude-opus-5-5
+  # effort: medium           # low | medium | high
+  # budget_usd: 1.50         # per-issue cap: once spent, remaining desks fall back to digests
+
+# One desk per section. The preset sets each desk's research limits; override one here, e.g.
+#   ai: {max_searches: 10, max_fetches: 10, model: claude-opus-5-5}
+desks: {}
+
+# Optional extra collection through a search API. The Anthropic research step already
+# searches the web, so this mainly helps when llm.provider is not anthropic.
+search:
+  provider: none             # none | tavily | brave
+  queries:
+    science: [new mathematics proof, physics discovery this week]
+    ai: [Claude new feature, Gemini Android update, Galaxy AI update, open-weight model release]
+    weather_world: [extreme weather today, tropical cyclone landfall]
+
+notify:
+  provider: ntfy             # ntfy | none
+  server: https://ntfy.sh
+  topic_env: NTFY_TOPIC
+  token_env: NTFY_TOKEN
+  feedback_topic_env: NTFY_FEEDBACK_TOPIC
+
+paths:
+  data: data
+  site: site
+  dist: dist
+
+feeds:
+  # Science and mathematics
+  - {name: Quanta Magazine, url: "https://www.quantamagazine.org/feed/", section: science, weight: 1.6}
+  - {name: Nature, url: "https://www.nature.com/nature.rss", section: science, weight: 1.2}
+  - {name: Science News (AAAS), url: "https://www.science.org/rss/news_current.xml", section: science, weight: 1.3}
+  - {name: Phys.org, url: "https://phys.org/rss-feed/", section: science, weight: 0.9}
+  - {name: Phys.org Mathematics, url: "https://phys.org/rss-feed/science-news/mathematics/", section: science, weight: 1.2}
+  - {name: ScienceDaily, url: "https://www.sciencedaily.com/rss/top/science.xml", section: science, weight: 0.8}
+  - {name: ScienceDaily Mathematics, url: "https://www.sciencedaily.com/rss/computers_math/mathematics.xml", section: science, weight: 1.0}
+  - {name: New Scientist, url: "https://www.newscientist.com/feed/home/", section: science, weight: 1.0}
+  - {name: APS Physics, url: "https://feeds.aps.org/rss/recent/physics.xml", section: science, weight: 1.0}
+  - {name: NASA, url: "https://www.nasa.gov/news-release/feed/", section: science, weight: 1.0}
+  - {name: ESA, url: "https://www.esa.int/rss/latest-news-homepage.rss", section: science, weight: 1.0}
+  - {name: Harvard Gazette, url: "https://news.harvard.edu/gazette/section/science-technology/feed/", section: science, weight: 0.8}
+  - {name: Terence Tao, url: "https://terrytao.wordpress.com/feed/", section: science, weight: 1.3}
+  - {name: arXiv History & Overview of Math, url: "https://rss.arxiv.org/rss/math.HO", section: science, weight: 0.7}
+
+  # World weather and climate
+  - {name: NHC Atlantic, url: "https://www.nhc.noaa.gov/index-at.xml", section: weather_world, weight: 1.4}
+  - {name: NHC East Pacific, url: "https://www.nhc.noaa.gov/index-ep.xml", section: weather_world, weight: 1.0}
+  - {name: GDACS (24 h), url: "https://www.gdacs.org/xml/rss_24h.xml", section: weather_world, weight: 1.2}
+  - {name: Yale Climate Connections, url: "https://yaleclimateconnections.org/feed/", section: weather_world, weight: 1.1}
+  - {name: Severe Weather Europe, url: "https://www.severe-weather.eu/feed/", section: weather_world, weight: 0.9}
+  - {name: Carbon Brief, url: "https://www.carbonbrief.org/feed/", section: weather_world, weight: 0.8}
+
+  # AI
+  - {name: Anthropic, url: "https://www.anthropic.com/news", section: ai, weight: 1.6, kind: page, link_pattern: "^/news/[a-z0-9-]+$", exclude: [/news/announcements, /news/features, /news/policy, /news/safeguards, /news/product, /news/research, /news/societal-impacts, /news/economic-research]}
+  - {name: Claude Code releases, url: "https://github.com/anthropics/claude-code/releases.atom", section: ai, weight: 1.3}
+  - {name: Anthropic Python SDK releases, url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom", section: ai, weight: 0.6}
+  - {name: OpenAI, url: "https://openai.com/news/rss.xml", section: ai, weight: 1.2}
+  - {name: Google DeepMind, url: "https://deepmind.google/blog/rss.xml", section: ai, weight: 1.2}
+  - {name: Google AI, url: "https://blog.google/technology/ai/rss/", section: ai, weight: 1.1}
+  - {name: Samsung Newsroom, url: "https://news.samsung.com/global/feed", section: ai, weight: 0.8}
+  - {name: Android Developers, url: "https://android-developers.googleblog.com/feeds/posts/default", section: ai, weight: 0.9}
+  - {name: Hugging Face, url: "https://huggingface.co/blog/feed.xml", section: ai, weight: 0.8}
+  - {name: Simon Willison, url: "https://simonwillison.net/atom/everything/", section: ai, weight: 1.4}
+  - {name: Latent Space, url: "https://www.latent.space/feed", section: ai, weight: 1.0}
+  - {name: Import AI, url: "https://importai.substack.com/feed", section: ai, weight: 0.9}
+  - {name: The Verge AI, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", section: ai, weight: 0.9}
+  - {name: Ars Technica AI, url: "https://arstechnica.com/ai/feed/", section: ai, weight: 0.9}
+  - {name: TechCrunch AI, url: "https://techcrunch.com/category/artificial-intelligence/feed/", section: ai, weight: 0.7}
+  - {name: GitHub Blog AI, url: "https://github.blog/ai-and-ml/feed/", section: ai, weight: 0.7}
+  - {name: Ollama releases, url: "https://github.com/ollama/ollama/releases.atom", section: ai, weight: 0.6}
+  - {name: Hacker News (AI), url: "https://hnrss.org/frontpage?q=AI+OR+LLM+OR+Claude+OR+GPT+OR+Gemini", section: ai, weight: 0.8}

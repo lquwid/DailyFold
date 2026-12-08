@@ -1,0 +1,160 @@
+{% from "_macros.html.j2" import sources, sec_head, digest_note, glossary, checklist with context %}
+{% set w = sections.weather_local %}
+{% set c = wl.current %}
+<section class="sec wrap" id="weather" data-line="blue" aria-labelledby="h-weather">
+  {{ sec_head('weather_local', 'NWS ' ~ (wl.office or '') ~ ' forecast updated ' ~ ap_time(wl.forecast_updated) ~ ' · Logan observation ' ~ ap_time(c.time)) }}
+  {{ digest_note(w) }}
+  {% if wl.alerts %}
+  <div class="alerts" role="alert">
+    {% for a in wl.alerts %}<p class="alert"><b>{{ a.event }}</b> {{ a.headline }}</p>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="wx-hero">
+    <div class="now">
+      <p class="label">Now at Logan · {{ c.station }}</p>
+      <div class="now-main">
+        {{ icon(c.icon, 'xl', c.text) }}
+        <p class="now-temp">{{ c.temp }}<span>°F</span></p>
+      </div>
+      <p class="now-text">{{ c.text }}{% if c.feels is not none and c.feels != c.temp %} · feels like {{ c.feels }}°{% endif %}</p>
+      <dl class="facts">
+        <div><dt>Wind</dt><dd>{{ c.wind_dir }} {{ c.wind }} mph{% if c.gust %}, gusts {{ c.gust }}{% endif %}</dd></div>
+        <div><dt>Humidity</dt><dd>{{ c.humidity }}%</dd></div>
+        {% if c.dewpoint is not none %}<div><dt>Dew point</dt><dd>{{ c.dewpoint }}°</dd></div>{% endif %}
+        {% if c.pressure_in %}<div><dt>Pressure</dt><dd>{{ c.pressure_in }} in</dd></div>{% endif %}
+      </dl>
+      <div class="hilo">
+        <div><span class="label">High</span><b>{{ wl.highlights.high }}°</b></div>
+        <div><span class="label">Low</span><b>{{ wl.highlights.low }}°</b></div>
+        {% if wl.normals %}<div><span class="label">Normal</span><b>{{ wl.normals.high }}°/{{ wl.normals.low }}°</b></div>{% endif %}
+      </div>
+    </div>
+    <div class="wx-story">
+      <h3 class="headline l">{{ w.headline }}</h3>
+      {% if w.deck %}<p class="deck">{{ w.deck }}</p>{% endif %}
+      <div class="body dropcap">{{ w.summary|md }}</div>
+      {% if w.hazards %}
+      <ul class="hazards">
+        {% for h in w.hazards %}<li class="hz hz-{{ h.level }}"><span class="hz-level">{{ h.level }}</span><b>{{ h.title }}</b>{% if h.when %} <span class="hz-when">{{ h.when }}</span>{% endif %}<span class="hz-detail">{{ h.detail|mdi }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if wl.dayparts %}
+  <div class="dayparts">
+    {% for dp in wl.dayparts %}
+    <article class="daypart">
+      <p class="dp-label">{{ dp.label }}</p>
+      <div class="dp-top">{{ icon(dp.icon, 'l') }}<p class="dp-temp">{{ dp.temp }}°<span>{{ 'high' if dp.is_day else 'low' }}</span></p></div>
+      <h4 class="headline s">{{ dp.headline }}</h4>
+      <p class="dp-detail">{{ dp.detail|mdi }}</p>
+      <p class="meta">{% if dp.rain %}Rain {{ dp.rain }}% · {% endif %}Wind {{ dp.wind }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if wl.hourly_svg %}
+  <figure class="fig">
+    <figcaption class="fig-head"><span class="fig-title">The next 36 hours</span><span class="meta">Open-Meteo model blend · shading is night</span></figcaption>
+    <div class="scroll-x">{{ wl.hourly_svg }}</div>
+    <p class="legend"><span class="lg lg-temp"></span>Temperature <span class="lg lg-feels"></span>Feels like <span class="lg lg-rain"></span>Chance of rain <span class="lg lg-wind"></span>Wind <span class="lg lg-gust"></span>Gusts</p>
+  </figure>
+  {% endif %}
+
+  {% include "_radar.html.j2" %}
+
+  {% if w.forecaster_notes %}
+  <div class="notes">
+    <h3 class="label">From the forecasters, translated</h3>
+    <div class="body columns">{{ w.forecaster_notes|md }}</div>
+    {% if wl.discussion.url %}<p class="meta">From the NWS Boston/Norton Area Forecast Discussion issued at {{ wl.discussion.issued|clock }} · <a href="{{ wl.discussion.url }}" target="_blank" rel="noopener">Read the original</a></p>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="week-wrap">
+    {% if wl.week %}
+    <div class="week">
+      <h3 class="label">Seven days</h3>
+      {% for d in wl.week %}
+      <div class="week-row{% if loop.first %} today{% endif %}">
+        <span class="wk-day">{{ d.name }}</span>
+        {{ icon(d.icon, 's', d.text) }}
+        <span class="wk-pop">{% if d.rain %}{{ d.rain }}%{% endif %}</span>
+        <span class="wk-lo">{{ d.low }}°</span>
+        <span class="track"><span class="range" style="left: {{ d.left }}%; width: {{ d.width }}%; background: {{ d.grad }}"></span>{% if d.normal_at is defined %}<span class="normal" style="left: {{ d.normal_at }}%"></span>{% endif %}</span>
+        <span class="wk-hi">{{ d.high }}°</span>
+      </div>
+      {% endfor %}
+      <p class="meta">Each bar runs from the overnight low to the daytime high; the tick marks today's normal high. NWS numbers where NWS has them.</p>
+    </div>
+    {% endif %}
+    <div class="outlook">
+      <h3 class="label">The week ahead</h3>
+      <div class="body">{{ w.week_ahead|md }}</div>
+      {% if w.weekend %}<p class="weekend"><b>Weekend</b> {{ w.weekend|mdi }}</p>{% endif %}
+      <div class="confidence conf-{{ w.confidence }}">
+        <p class="label">Forecast confidence</p>
+        <div class="conf-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p><b>{{ w.confidence|capitalize }}.</b> {{ w.confidence_reason|mdi }}</p>
+      </div>
+    </div>
+  </div>
+
+  {% if wl.ensemble_svg %}
+  <figure class="fig">
+    <figcaption class="fig-head"><span class="fig-title">How sure are the models?</span><span class="meta">{{ wl.ensemble.model }}</span></figcaption>
+    <div class="scroll-x">{{ wl.ensemble_svg }}</div>
+    <p class="legend"><span class="lg lg-band-hi"></span>Daily highs, middle 80% of members <span class="lg lg-band-lo"></span>Overnight lows <span class="lg lg-official"></span>NWS official high <span class="lg lg-normal"></span>Normal</p>
+  </figure>
+  {% endif %}
+
+  {% if w.plan %}
+  <div class="plan">
+    <h3 class="label">Plan your day</h3>
+    {{ checklist(w.plan, 'plan') }}
+  </div>
+  {% endif %}
+
+  <div class="extras">
+    {% if wl.tide_svg %}
+    <figure class="tile tile-wide">
+      <figcaption class="fig-head"><span class="fig-title">Boston Harbor tides</span><span class="meta">feet above mean lower low water · NOAA {{ wl.tides.station }}</span></figcaption>
+      <div class="scroll-x">{{ wl.tide_svg }}</div>
+    </figure>
+    {% endif %}
+    {% if wl.astro.sunrise_text %}
+    <div class="tile">
+      <p class="label">Sun and moon</p>
+      <p class="big">{{ wl.astro.sunrise_text }} <small>sunrise</small></p>
+      <p class="big">{{ wl.astro.sunset_text }} <small>sunset</small></p>
+      <p class="meta">{{ wl.astro.daylight_text }} of daylight{% if wl.astro.change_text %}, {{ wl.astro.change_text }} on yesterday{% endif %}</p>
+      <p class="moon"><span class="moon-disc{% if not wl.astro.moon.waxing %} waning{% endif %}" style="--lit: {{ wl.astro.moon.illumination }}%"></span>{{ wl.astro.moon.name }}, {{ wl.astro.moon.illumination }}% lit</p>
+    </div>
+    {% endif %}
+    {% if wl.air.aqi is not none and wl.air.aqi is defined %}
+    <div class="tile">
+      <p class="label">Air quality</p>
+      <p class="big">{{ wl.air.aqi }} <small>US AQI · {{ wl.air.category }}</small></p>
+      <div class="aqi-meter" aria-hidden="true"><span style="left: {{ wl.aqi_pos }}%"></span></div>
+      <p class="meta">PM2.5 {{ wl.air.pm25 }} µg/m³ · ozone {{ wl.air.ozone }} µg/m³ · next 24 h peaks at {{ wl.air.max_24h }}</p>
+    </div>
+    {% endif %}
+    {% if wl.marine.wave_ft is defined %}
+    <div class="tile">
+      <p class="label">The harbor</p>
+      <p class="big">{{ '%.1f'|format(wl.marine.wave_ft) }} ft <small>waves from the {{ wl.marine.wave_dir }}, {{ wl.marine.period_s|round|int }} s apart</small></p>
+      <p class="big">{{ wl.marine.water_f }}° <small>water temperature</small></p>
+      <p class="meta">Mass. Bay approaches, Open-Meteo marine model</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if wl.verification %}{% set v = wl.verification %}
+  <p class="scorecard"><b>Yesterday's call</b> The paper forecast a high of {{ v.forecast_high }}°; the model analysis says Boston reached {{ v.observed_high }}°.</p>
+  {% endif %}
+  {{ glossary(w.glossary) }}
+  {{ sources(w.sources) }}
+</section>

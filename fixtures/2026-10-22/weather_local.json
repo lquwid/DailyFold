@@ -1,0 +1,88 @@
+{
+ "headline": "Josephine spins by offshore, and frost follows",
+ "deck": "Boston stays dry and breezy while the storm races out to sea; the wind and waves are the story on the water.",
+ "summary": "Subtropical Storm Josephine is about 195 miles south-southeast of Nantucket and speeding away to the northeast, so Boston gets sunshine, a high near 61 and a gusty north wind instead of rain. Showers stay on the Cape and Islands this morning, while gales and seas of 15 feet or more churn the outer waters. Behind the storm, high pressure brings a sunny, chilly Friday and frosty starts on Saturday and Sunday.",
+ "dayparts": [
+  {
+   "label": "Today",
+   "headline": "Sun, clouds and a gusty north wind",
+   "detail": "Partly sunny with a high near 61. North wind 10 to 14 mph with gusts to 26 mph, easing this afternoon."
+  },
+  {
+   "label": "Tonight",
+   "headline": "Clear and cooling",
+   "detail": "Mostly clear with a low around 40. North wind 9 to 14 mph, gustier near the water."
+  },
+  {
+   "label": "Friday",
+   "headline": "Sunny but chilly",
+   "detail": "Sunshine and a lighter north breeze, but the high is only about 53, some 6 degrees below normal."
+  }
+ ],
+ "hazards": [
+  {
+   "level": "warning",
+   "title": "Gale Warning on the outer waters",
+   "when": "Until 2 p.m. Friday",
+   "detail": "Northeast gusts of 30 to 45 knots and seas up to 15 or 16 feet; brief storm-force gusts over 50 knots are possible on the outer southeastern waters into early afternoon."
+  },
+  {
+   "level": "advisory",
+   "title": "Small Craft Advisory, Boston Harbor",
+   "when": "Until 8 a.m. Friday",
+   "detail": "Gusty north to northeast winds and choppy water for small boats."
+  },
+  {
+   "level": "info",
+   "title": "Dangerous surf and beach erosion",
+   "when": "Today",
+   "detail": "Josephine's swells bring life-threatening surf and rip currents along the East Coast, and persistent northeast winds may erode east-facing beaches."
+  },
+  {
+   "level": "info",
+   "title": "Patchy frost",
+   "when": "Early Saturday and Sunday",
+   "detail": "Lows near 35 in the city and upper 20s to mid-30s inland if the wind goes calm."
+  }
+ ],
+ "forecaster_notes": "The coastal storm forecasters have watched all week picked up subtropical traits on Wednesday afternoon and was named **Josephine**. The Norton office is blunt that the name changes nothing here: the center stays well offshore over the Gulf Stream, and the Hurricane Center expects it to lose its tropical character as it races northeast.\n\nRadar shows a shield of rain pivoting toward Cape Cod and the Islands, but dry air flowing out of the high to the north evaporates most of it before it reaches the ground. A few light showers could reach east of a New Bedford to Plymouth line; the best chance of measurable rain is Nantucket to Chatham this morning.\n\nThe real hazard is the ocean. Gale Warnings cover the coastal waters, a brief burst of storm-force gusts is possible far to the southeast, and seas could build to 15 or 16 feet. On land, expect north to northeast gusts of 20 to 30 mph inland and 35 to 45 mph on the coastal plain, strongest on the Cape and Islands.\n\nBehind Josephine, high pressure builds in from the west. How fast the wind dies on Friday night decides the frost: if it goes calm, the interior drops into the upper 20s to mid-30s. Next week a cold front may approach on Tuesday, but it sits between two strong highs and could stall or slide through dry.",
+ "confidence": "high",
+ "confidence_reason": "The NWS rates the next few days high confidence, and the middle 80 percent of the 51 ECMWF ensemble members keep their highs within 5 degrees of each other through Monday.",
+ "plan": [
+  "**Commute:** dry roads, but expect a gusty north wind on bridges and along the waterfront this morning.",
+  "**Wear:** layers and a light jacket; it's 46 at sunrise, low 60s this afternoon, and the wind takes a few degrees off.",
+  "**Umbrella:** not needed in Boston; any showers stay near the Cape and Islands.",
+  "**Best time outside:** 2 to 6 p.m., the warmest and sunniest hours, with gusts dropping below 20 mph.",
+  "**Garden:** cover or bring in tender plants on Friday evening, before the frosty Saturday start."
+ ],
+ "week_ahead": "High pressure keeps the region sunny and dry through Monday, with highs climbing from the lower 50s on Friday to the mid-60s by Monday. A cold front may sag in on Tuesday; the ensemble brings it through dry and turns the middle of next week cooler.",
+ "weekend": "Frosty starts near 35, then sunshine: 57 on Saturday and 62 on Sunday.",
+ "glossary": [
+  {
+   "term": "Subtropical storm",
+   "definition": "A storm that draws energy both from warm ocean water, like a tropical storm, and from contrasting air masses, like a nor'easter, with its strongest winds spread far from the center."
+  },
+  {
+   "term": "Extratropical cyclone",
+   "definition": "A storm powered by clashing air masses rather than warm water; Josephine is becoming one and could reach hurricane force over the open Atlantic by Friday."
+  },
+  {
+   "term": "Gale Warning",
+   "definition": "Issued for sustained winds or frequent gusts of 34 to 47 knots (39 to 54 mph) on the water."
+  }
+ ],
+ "sources": [
+  {
+   "name": "NWS Boston/Norton forecast discussion",
+   "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+  },
+  {
+   "name": "NWS forecast for Boston",
+   "url": "https://forecast.weather.gov/MapClick.php?lat=42.3601&lon=-71.0589"
+  },
+  {
+   "name": "NHC advisory on Josephine",
+   "url": "https://www.nhc.noaa.gov/text/MIATCPAT5.shtml"
+  }
+ ]
+}

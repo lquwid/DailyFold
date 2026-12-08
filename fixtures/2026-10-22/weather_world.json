@@ -1,0 +1,119 @@
+{
+ "headline": "Champi bears down on Taiwan as Vance gathers strength off Mexico",
+ "deck": "Four tropical cyclones are spinning across three oceans while El Niño builds toward a December peak that may set records.",
+ "summary": "Typhoon Champi, no longer a super typhoon but still carrying 132-mph winds, is due to pass Taiwan's northeast coast on Friday and Saturday, with up to 35 inches of rain forecast for the northern mountains. Off Mexico, Tropical Storm Vance is expected to intensify rapidly into a major hurricane by Saturday, while Josephine heads out over the North Atlantic. Behind much of the season sits El Niño: the World Meteorological Organization expects the Pacific warming to peak in December at levels never recorded before.",
+ "events": [
+  {
+   "kind": "tropical",
+   "severity": "extreme",
+   "region": "Taiwan and the East China Sea",
+   "lat": 20.3,
+   "lon": 126.0,
+   "headline": "Typhoon Champi to rake northeast Taiwan on Friday and Saturday",
+   "summary": "Champi peaked near 186 mph as a super typhoon after battering Guam last week and still carries 132-mph sustained winds, according to the Joint Typhoon Warning Center. Taiwan's Central Weather Administration expects the storm, which has a radius of about 199 miles, to pass the northeast coast before turning toward China and Japan, with the worst from Friday through Saturday morning.",
+   "impact": "More than 150 flights in Taiwan and over 110 in Japan are canceled, 23,000 Taiwanese troops are on standby, and China has started its lowest-level flood emergency response for Shanghai and three coastal provinces.",
+   "sources": [
+    {
+     "name": "Phys.org (AFP)",
+     "url": "https://phys.org/news/2026-10-taiwan-issues-typhoon-champi-nears.html"
+    },
+    {
+     "name": "Yale Climate Connections",
+     "url": "https://yaleclimateconnections.org/2026/10/super-typhoon-champi-intensifies-to-a-cat-5-after-battering-guam/"
+    },
+    {
+     "name": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001338"
+    }
+   ]
+  },
+  {
+   "kind": "wildfire",
+   "severity": "high",
+   "region": "New Guinea",
+   "lat": -8.0,
+   "lon": 141.5,
+   "headline": "Drought-fed fires smother southern New Guinea in smoke",
+   "summary": "Fires set for farming, land clearing and hunting are spreading out of control across a landscape parched by El Niño drought; parts of southern Papua New Guinea have gone more than 90 days without rain. By Oct. 19, fires in Papua New Guinea had released nearly 32 megatons of carbon, more than in any other year on record at this point.",
+   "impact": "Smoke covers much of the island's southern third, and Indonesian Papua's fire emissions are the third highest on record, behind only 2015 and 1997.",
+   "sources": [
+    {
+     "name": "NASA Earth Observatory",
+     "url": "https://science.nasa.gov/earth/earth-observatory/fires-char-new-guinea/"
+    }
+   ]
+  },
+  {
+   "kind": "tropical",
+   "severity": "moderate",
+   "region": "Eastern Pacific, off southern Mexico",
+   "lat": 9.7,
+   "lon": -101.5,
+   "headline": "Vance is forecast to become a major hurricane by Saturday",
+   "summary": "Tropical Storm Vance, 510 miles south-southwest of Acapulco with 50-mph winds, is moving west at 7 mph and should turn northwest over the next couple of days. The National Hurricane Center expects rapid intensification.",
+   "impact": "Swells will reach southern and southwestern Mexico this weekend with life-threatening surf and rip currents; no coastal watches or warnings are in effect yet.",
+   "sources": [
+    {
+     "name": "National Hurricane Center",
+     "url": "https://www.nhc.noaa.gov/text/MIATCPEP2.shtml"
+    }
+   ]
+  },
+  {
+   "kind": "tropical",
+   "severity": "moderate",
+   "region": "Atlantic, south of New England",
+   "lat": 38.7,
+   "lon": -68.3,
+   "headline": "Josephine speeds away toward a hurricane-force future at sea",
+   "summary": "At 5 a.m., Subtropical Storm Josephine had 65-mph winds and was moving northeast at 13 mph, 195 miles south-southeast of Nantucket. The Hurricane Center expects it to become a powerful extratropical cyclone with hurricane-force winds by early Friday, staying south of Nova Scotia and Newfoundland.",
+   "impact": "Its swells are driving life-threatening surf and rip currents along much of the East Coast and Atlantic Canada, with minor to locally moderate coastal flooding in the Mid-Atlantic at high tide.",
+   "sources": [
+    {
+     "name": "National Hurricane Center",
+     "url": "https://www.nhc.noaa.gov/text/MIATCPAT5.shtml"
+    },
+    {
+     "name": "NWS Boston/Norton",
+     "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+    }
+   ]
+  },
+  {
+   "kind": "tropical",
+   "severity": "low",
+   "region": "Southwest Indian Ocean",
+   "lat": -6.0,
+   "lon": 50.8,
+   "headline": "Cyclone Agueda churns over the southwest Indian Ocean",
+   "summary": "The Joint Typhoon Warning Center placed Tropical Cyclone Agueda near 6°S, 50.8°E on Wednesday evening with 50-knot (58-mph) winds, north of Madagascar.",
+   "impact": "It is over open water; the outer islands of the Seychelles are the nearest land.",
+   "sources": [
+    {
+     "name": "JTWC via NASA EONET",
+     "url": "https://www.metoc.navy.mil/jtwc/products/sh0227.tcw"
+    }
+   ]
+  }
+ ],
+ "tropics": "Four tropical cyclones are active. In the **Atlantic**, Subtropical Storm Josephine (65 mph) is racing northeast away from New England and turning extratropical. In the **eastern Pacific**, Tropical Storm Vance (50 mph) is forecast to become a major hurricane by Saturday. In the **western Pacific**, Typhoon Champi (132 mph, per the Joint Typhoon Warning Center) closes in on Taiwan. In the **southwest Indian Ocean**, Tropical Cyclone Agueda had 58-mph winds on Wednesday evening. The Hurricane Center's seven-day outlooks are below.",
+ "climate_pulse": "ERA5 puts the planet's average air temperature on Oct. 16 at 15.35 °C, 0.89 °C above the 1991–2020 norm for the date and the warmest Oct. 16 in its 87-year record. Antarctic sea ice is 2.06 million km² below normal, the second-lowest for the date in 44 years of satellite data, while the Arctic's refreeze runs 11th-lowest.\n\nThe Pacific explains a lot of it. The WMO says the Niño-3.4 region ran 2.5 °C above normal in August and is forecast to average about 3.7 °C above normal from October to December, past the previous record of 2.6 °C set in 2015–16, with El Niño almost certain to last through February. El Niño's warmth usually shows up in global temperatures a few months after its peak, and it reshuffles rain: Yale Climate Connections looks at how a super El Niño plus a warmer atmosphere could make this a record-wet winter for California.",
+ "sources": [
+  {
+   "name": "WMO",
+   "url": "https://wmo.int/node/39068"
+  },
+  {
+   "name": "Climate Reanalyzer",
+   "url": "https://climatereanalyzer.org/clim/t2_daily/"
+  },
+  {
+   "name": "NSIDC",
+   "url": "https://nsidc.org/sea-ice-today"
+  },
+  {
+   "name": "Yale Climate Connections",
+   "url": "https://yaleclimateconnections.org/2026/10/climate-change-plus-a-super-el-nino-could-add-up-to-a-record-wet-winter-for-california/"
+  }
+ ]
+}

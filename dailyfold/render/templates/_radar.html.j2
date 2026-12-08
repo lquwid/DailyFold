@@ -1,0 +1,28 @@
+{% set panels = [] %}
+{% for key, label in [('radar_local', settings.reader.location.radar_site ~ ' radar'), ('radar_region', 'Northeast'), ('satellite', 'Satellite')] %}
+{% set m = media(key) %}{% if m %}{% set _ = panels.append((key, label, m)) %}{% endif %}
+{% endfor %}
+{% if panels or live_radar %}
+<figure class="radar" id="radar">
+  <figcaption class="fig-head"><span class="fig-title">Radar and satellite</span><span class="meta">Loops captured {{ ap_time(collected) }}{% if live_radar %} · Live map updates every 10 minutes{% endif %}</span></figcaption>
+  <div class="tabs" role="tablist" data-tabs>
+    {% for key, label, m in panels %}<button type="button" class="tab" role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+    {% if live_radar %}<button type="button" class="tab" role="tab" id="t-live" aria-controls="p-live" aria-selected="{{ 'false' if panels else 'true' }}" data-live>Live map</button>{% endif %}
+  </div>
+  <div class="radar-stage">
+    {% for key, label, m in panels %}
+    <div class="panel" role="tabpanel" id="p-{{ key }}" aria-labelledby="t-{{ key }}"{% if not loop.first %} hidden{% endif %}>
+      <img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+      <p class="panel-cap">{{ m.caption }}{% if m.end %} · {{ m.start|clock }} to {{ m.end|clock }}{% endif %} · {{ m.credit }}</p>
+    </div>
+    {% endfor %}
+    {% if live_radar %}
+    <div class="panel live" role="tabpanel" id="p-live" aria-labelledby="t-live"{% if panels %} hidden{% endif %} data-lat="{{ settings.reader.location.lat }}" data-lon="{{ settings.reader.location.lon }}" data-frames='{{ (wl.radar.rainviewer or {})|tojson }}'>
+      <div class="live-map"></div>
+      <div class="live-bar"><button type="button" class="tab" data-play aria-pressed="true">Pause</button><span class="meta" data-live-time>Tap to load the live radar</span></div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="dbz"><span class="dbz-bar" aria-hidden="true"></span><span class="dbz-labels"><span>Light</span><span>Moderate</span><span>Heavy</span><span>Hail</span></span><span class="meta">Radar reflectivity, 5 to 70 dBZ</span></div>
+</figure>
+{% endif %}

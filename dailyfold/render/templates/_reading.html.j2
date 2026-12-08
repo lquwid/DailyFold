@@ -1,0 +1,21 @@
+<div id="reading" class="reading" popover aria-label="Reading options">
+  <p class="label">Reading options</p>
+  {% if not fragment %}
+  <div class="opt"><span>Theme</span>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Day</button><button type="button" data-theme-set="dark" aria-pressed="false">Night</button>
+    </div>
+  </div>
+  {% endif %}
+  <div class="opt"><span>Text size</span>
+    <div class="seg" role="group" aria-label="Text size">
+      <button type="button" data-scale="-1" aria-label="Smaller text">A−</button><button type="button" data-scale="0">Reset</button><button type="button" data-scale="1" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+  <div class="opt"><span>Keep screen on</span><button type="button" class="switch" data-wake aria-pressed="false" aria-label="Keep screen on"><span></span></button></div>
+  <div class="opt" data-needs-fullscreen hidden><span>Full screen</span><button type="button" class="btn" data-fullscreen>Enter</button></div>
+  <div class="opt" data-needs-install hidden><span>Install as an app</span><button type="button" class="btn" data-install>Install</button></div>
+  <p class="meta reading-note" data-wake-note hidden>This browser won't keep the screen on.</p>
+  <button type="button" class="btn ghost" popovertarget="reading" popovertargetaction="hide">Done</button>
+</div>
+<button type="button" class="resume" data-resume hidden>Resume where you left off</button>

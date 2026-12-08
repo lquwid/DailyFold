@@ -1,0 +1,37 @@
+{
+ "lead_section": "weather_local",
+ "lead_headline": "Josephine spins by offshore; frost follows by Saturday",
+ "lead_deck": "A windy, dry Thursday for Boston while gales and 15-foot seas churn the waters to the southeast.",
+ "lead_body": "Subtropical Storm Josephine is racing northeast about 195 miles south-southeast of Nantucket, close enough to send gusty north winds and big surf to the coast but too far away to rain on Boston. Behind it, high pressure brings a chilly, sunny Friday near 53, frosty starts on Saturday and Sunday, and a mild Monday in the mid-60s.",
+ "briefs": [
+  {
+   "section": "weather_world",
+   "text": "Typhoon Champi, still at 132 mph, is due to rake northeast Taiwan on Friday and Saturday with up to 35 inches of rain."
+  },
+  {
+   "section": "weather_world",
+   "text": "WMO expects El Niño to peak in December, with Pacific warmth forecast beyond any event on record."
+  },
+  {
+   "section": "science",
+   "text": "Japan's MMX is on its way to Phobos to bring back the first samples from the Mars system."
+  },
+  {
+   "section": "science",
+   "text": "A machine-learning tool sharpens forecasts three to five weeks out, the range that has long defeated forecasters."
+  },
+  {
+   "section": "lesson",
+   "text": "Why forecasts fade: chaos, Lyapunov exponents and the two-week wall, in 20 minutes."
+  },
+  {
+   "section": "ai",
+   "text": "Claude Duet, Anthropic's new background agent, reaches Android and iOS as a research preview for Pro and Max."
+  },
+  {
+   "section": "ai",
+   "text": "Today's build: a Claude Code mod that makes you, not auto mode, approve changes to its own rules."
+  }
+ ],
+ "editor_note": "Welcome to the first Daily Fold. Tap More or Less under any story and tomorrow's desks will take the hint; the lesson's worked example rewards a pencil."
+}

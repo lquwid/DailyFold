@@ -1,0 +1,158 @@
+{
+ "headline": "A round trip to a Martian moon begins, and AI moves into the forecast office and the math department",
+ "lead": {
+  "kicker": "Space",
+  "headline": "Japan's MMX lifts off to bring home a piece of Phobos",
+  "deck": "The H3 launch starts the first round trip to the Mars system, with arrival at Mars expected next summer.",
+  "summary": "JAXA's Martian Moons eXploration spacecraft launched on an H3 rocket from the Tanegashima Space Center at 4:41 a.m. Japan time on Oct. 20 (3:41 p.m. Eastern on Oct. 19). MMX aims to be the first spacecraft to orbit Phobos, the first to collect samples from its surface and the first to return to Earth from the Mars system. ESA's project scientist expects it to reach Mars next summer.",
+  "why_it_matters": "How Mars got its two small moons is still an open question, and grains in a laboratory on Earth can answer questions that cameras in orbit cannot.",
+  "details": "MMX is led by JAXA with NASA, the French space agency CNES, Germany's DLR and ESA. Europe supplied the spacecraft's deep-space communication equipment and will track it through ESA's Estrack ground stations, and European scientists on the science team will plan observations and study the returned samples.",
+  "sources": [
+   {
+    "name": "ESA",
+    "url": "https://www.esa.int/ESA_Multimedia/Images/2026/10/MMX_lifts_off_to_Mars_s_moon_Phobos"
+   },
+   {
+    "name": "ESA launch preview",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_moon_lander_set_to_launch_on_19_October"
+   }
+  ],
+  "image_url": "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2026/10/mmx_lifts_off_to_mars_s_moon_phobos/27583877-2-eng-GB/MMX_lifts_off_to_Mars_s_moon_Phobos_card_full.gif",
+  "is_update": false
+ },
+ "stories": [
+  {
+   "kicker": "Forecasting",
+   "headline": "Machine learning stretches useful forecasts to five weeks out",
+   "deck": "A new tool sharpens both physics-based and AI weather models in the gap between next week and next season.",
+   "summary": "A study by H. Guan and colleagues in *Nature* describes a machine-learning tool that improves forecasts of precipitation, temperature and pressure three to five weeks ahead, the subseasonal range where forecasts have long struggled. Rather than replacing existing models, it refines the output of both physics-based and AI-based systems, and it gives earlier warning of extreme heat, cold, rainfall and flooding.",
+   "why_it_matters": "Weeks three to five are the planning horizon for farmers, power grids and emergency managers, and it's the range where the ensemble fan on today's weather page spreads widest.",
+   "details": "Next week's weather depends mostly on the atmosphere's current state, and next season's leans on slow drivers such as El Niño. In between, the memory of today's weather has faded while the slow signals are still faint. Today's lesson explains why.\n\nThe paper is \"Advancing subseasonal forecasting with machine learning,\" *Nature* 658, 951–957 (2026). Nature's research briefing also points to earlier machine-learning work on the problem, including a 2019 study of subseasonal forecasts for the western United States.",
+   "sources": [
+    {
+     "name": "Nature research briefing",
+     "url": "https://www.nature.com/articles/d41586-026-03077-0"
+    },
+    {
+     "name": "Guan et al., Nature",
+     "url": "https://www.nature.com/articles/s41586-026-11126-x"
+    }
+   ],
+   "image_url": null,
+   "is_update": false
+  },
+  {
+   "kicker": "Mathematics",
+   "headline": "Mathematicians reckon with AI that solves open problems",
+   "deck": "OpenAI's results on hundreds of open problems have leading researchers asking where people fit in.",
+   "summary": "Earlier this month OpenAI published 722 papers on 372 open problems, produced largely by an unreleased model, and the shock is still sinking in. \"All the avenues of research I had are now gone,\" Fields medalist Hugo Duminil-Copin told the French Mathematical Society, while Stéphane Mallat argued that mathematics \"is a way of thinking clearly\" and will still need people. The Simons Foundation has announced a $15 million program, co-funded by OpenAI and Anthropic, to vet AI-produced results and set standards for using them.",
+   "why_it_matters": "If machines can grind through open problems, the scarce human skills become choosing the questions and understanding the answers.",
+   "details": "A new arXiv essay, \"Will AI kill us all—or just make mathematicians obsolete?\", argues that however impressive these results are, they don't show that AI can invent new concepts and theories, and that mathematics' creative core lies in conceptual discovery and understanding. The debate is running on Terence Tao's blog too, in guest posts such as Rikab Gambhir's \"Why are we even doing all this?\" and Tristan Buckmaster's \"Mathematics is a subject for the young.\"",
+   "sources": [
+    {
+     "name": "Phys.org (AFP)",
+     "url": "https://phys.org/news/2026-10-ai-math-unsolvable.html"
+    },
+    {
+     "name": "The Conversation via Phys.org",
+     "url": "https://phys.org/news/2026-10-mathocalypse-openai-latest-results-dump.html"
+    },
+    {
+     "name": "arXiv essay",
+     "url": "https://arxiv.org/abs/2610.29713"
+    },
+    {
+     "name": "Terence Tao's blog",
+     "url": "https://terrytao.wordpress.com/2026/10/21/mathematics-is-a-subject-for-the-young/"
+    }
+   ],
+   "image_url": "https://scx1.b-cdn.net/csz/news/800a/2026/advances-in-ai-have-se.jpg",
+   "is_update": false
+  },
+  {
+   "kicker": "Geology",
+   "headline": "A buried North Sea crater is confirmed as an asteroid strike",
+   "deck": "Shocked quartz from an oil well settles a two-decade argument over the Silverpit Crater.",
+   "summary": "Researchers led by Uisdean Nicholson of Heriot-Watt University report in *Nature Communications* that the Silverpit Crater, buried 700 meters beneath the seabed about 80 miles off Yorkshire, was blasted out by a 160-meter asteroid 43 to 46 million years ago. The proof is shocked quartz and feldspar from an oil well at the depth of the crater floor, backed by new seismic imaging and impact simulations.",
+   "why_it_matters": "Confirmed impact craters are rare, and the simulations suggest this one threw up a curtain of rock and water 1.5 kilometers high and a tsunami more than 100 meters tall.",
+   "details": "Silverpit is about 3 kilometers across, ringed by a 20-kilometer zone of circular faults, and the asteroid came in from the west at a shallow angle. Shocked minerals form only under the extreme pressures of a hypervelocity impact, which is why the team treats them as decisive.",
+   "sources": [
+    {
+     "name": "ScienceDaily",
+     "url": "https://www.sciencedaily.com/releases/2026/10/261020085727.htm"
+    },
+    {
+     "name": "Nature Communications",
+     "url": "https://doi.org/10.1038/s41467-025-63985-z"
+    }
+   ],
+   "image_url": null,
+   "is_update": false
+  },
+  {
+   "kicker": "Microscopy",
+   "headline": "Nikon Small World winners light up the inside of cells",
+   "deck": "This year's photographs and time-lapse films catch neurons, mitochondria and a parasite's nest in the act.",
+   "summary": "Quanta Magazine gathered highlights from the 2026 Nikon Small World competitions. Kaelin Wulf and Rachel Flannery of the Allen Institute imaged neurons in expanded mouse brain tissue with a home-built light-sheet microscope, and Patrick Hickey filmed mitochondria and chloroplasts streaming through turtle vine leaf cells, \"rivers of electricity flowing within the cells,\" as he put it.",
+   "why_it_matters": "Modern microscopes film living cells gently enough to show processes, not just structures, such as the actin \"comet tails\" Andrew Moore of HHMI caught pushing mitochondria into place during cell division.",
+   "details": "Other honorees include beating heart-muscle cells flashing with calcium (Yasaman Maaref, Simon Fraser University) and a nest of *Trypanosoma cruzi*, the parasite behind Chagas disease, inside a host cell (Richard Atherton, London School of Hygiene and Tropical Medicine).",
+   "sources": [
+    {
+     "name": "Quanta Magazine",
+     "url": "https://www.quantamagazine.org/see-inside-cells-like-never-before-in-these-vivid-microscopic-images-20261021/"
+    }
+   ],
+   "image_url": "https://www.quantamagazine.org/wp-content/uploads/2056/10/ImageGallerySmallWorld-crKaelinWulfAndMsRachelFlannery_AllenInstitute_DepartmentOfNeuralDynamics-Default.webp",
+   "is_update": false
+  },
+  {
+   "kicker": "Climate history",
+   "headline": "Cave records show monsoons failing in both hemispheres in warm times",
+   "deck": "A 450,000-year rainfall record from Amazon stalagmites breaks the usual north–south seesaw.",
+   "summary": "Stalagmites from the Amazon Basin, combined with existing Asian cave records, trace the global monsoon over 450,000 years. It usually seesaws, strengthening in one hemisphere while weakening in the other, but during intervals of warmth and warming climate, monsoons in both hemispheres failed for millennia, according to the work summarized in *Nature*.",
+   "why_it_matters": "Billions of people depend on monsoon rain, and the record suggests warming can weaken both halves of the system at once rather than moving rain from one to the other.",
+   "details": "",
+   "sources": [
+    {
+     "name": "Nature",
+     "url": "https://www.nature.com/articles/d41586-026-03285-8"
+    }
+   ],
+   "image_url": null,
+   "is_update": false
+  },
+  {
+   "kicker": "Physics",
+   "headline": "Light holds its shape in a lattice drawn with lasers",
+   "deck": "Physicists in Zagreb show discrete one-dimensional solitons in warm rubidium vapor for the first time.",
+   "summary": "Researchers from the Institute of Physics in Zagreb and the University of Zagreb used lasers to write a photonic lattice into a tunable, warm rubidium vapor, then showed that light traveling through it can form discrete one-dimensional solitons: beams that keep their shape instead of spreading out.",
+   "why_it_matters": "Solitons turn up in water waves, optical fibers and ultracold atoms; a lattice made of light that can be retuned gives physicists a tabletop way to study them.",
+   "details": "",
+   "sources": [
+    {
+     "name": "Phys.org",
+     "url": "https://phys.org/news/2026-10-laser-lattice-reveals-discrete-solitons.html"
+    }
+   ],
+   "image_url": "https://scx1.b-cdn.net/csz/news/800a/2026/discrete-optical-solit.jpg",
+   "is_update": false
+  }
+ ],
+ "numbers": [
+  {
+   "value": "160 m",
+   "label": "width of the Silverpit asteroid",
+   "context": "Enough, simulations suggest, to raise a North Sea tsunami more than 100 meters high."
+  },
+  {
+   "value": "450,000",
+   "label": "years of monsoon history in Amazon stalagmites",
+   "context": "Long enough to catch several warm intervals in which monsoons failed in both hemispheres."
+  },
+  {
+   "value": "722",
+   "label": "AI-assisted papers on 372 open problems",
+   "context": "The batch OpenAI published this month, produced largely by an unreleased model."
+  }
+ ]
+}

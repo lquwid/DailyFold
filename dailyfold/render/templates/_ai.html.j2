@@ -1,0 +1,79 @@
+{% from "_macros.html.j2" import sources, sec_head, digest_note, feedback, checklist with context %}
+{% set A = sections.ai %}
+<section class="sec wrap" id="ai" data-line="purple" aria-labelledby="h-ai">
+  {{ sec_head('ai', 'What changed, what it means for the devices you own, and one thing to build') }}
+  {{ digest_note(A) }}
+  <div class="ai-top">
+    <h3 class="headline l">{{ A.headline }}</h3>
+    {% if A.deck %}<p class="deck">{{ A.deck }}</p>{% endif %}
+  </div>
+  <div class="ai-news">
+    {% for n in A.news %}
+    <article class="news-item" id="ai-{{ loop.index }}">
+      <p class="kicker">{{ n.kicker }}</p>
+      <h4 class="headline m">{{ n.headline }}</h4>
+      <div class="body">{{ n.summary|md }}</div>
+      {% if n.for_you %}<p class="for-you"><b>For you</b> {{ n.for_you|mdi }}</p>{% endif %}
+      {% if n.try_it %}<p class="try"><b>Try it</b> {{ n.try_it|mdi }}</p>{% endif %}
+      {{ sources(n.sources) }}
+      {{ feedback('ai-' ~ loop.index) }}
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if A.build %}{% set B = A.build %}
+  <article class="build" id="build" aria-labelledby="h-build">
+    <p class="build-label">Today's build</p>
+    <h3 class="headline l" id="h-build">{{ B.title }}</h3>
+    <p class="deck">{{ B.tagline }}</p>
+    <p class="chips"><span class="chip">{{ B.difficulty|capitalize }}</span><span class="chip">About {{ B.minutes }} minutes</span><span class="chip">{{ B.cost }}</span></p>
+    <div class="pair">
+      <div><p class="label">Why now</p><div class="body">{{ B.why_now|md }}</div></div>
+      <div><p class="label">What you'll have</p><div class="body">{{ B.outcome|md }}</div></div>
+    </div>
+    <div class="uses">
+      <p class="label">Built from what you own</p>
+      <p class="chips">{% for u in B.uses %}<span class="chip own">{{ u }}</span>{% endfor %}</p>
+      {% if B.optional_upgrades %}<p class="label">Optional upgrades</p><p class="chips">{% for u in B.optional_upgrades %}<span class="chip">{{ u }}</span>{% endfor %}</p>{% endif %}
+    </div>
+    {% if B.flow %}
+    <div class="flow-wrap"><p class="label">How it fits together</p>
+      <ol class="flow">{% for f in B.flow %}<li class="node">{{ f }}</li>{% endfor %}</ol>
+    </div>
+    {% endif %}
+    <ol class="build-steps">
+      {% for st in B.steps %}
+      <li class="bstep">
+        <label class="bstep-head"><input type="checkbox" id="build-{{ loop.index }}" data-persist="build-{{ loop.index }}"><span class="bstep-title">{{ st.title }}</span><span class="meta">{{ st.minutes }} min</span></label>
+        <div class="body">{{ st.body|md }}</div>
+        {% if st.code %}<div class="code"><span class="code-lang">{{ st.code_lang or 'code' }}</span><pre data-copy><code>{{ st.code }}</code></pre></div>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="pair">
+      <div><p class="label">Check that it works</p>{{ checklist(B.verify, 'verify') }}</div>
+      <div><p class="label">In your day</p><div class="body">{{ B.daily_use|md }}</div></div>
+    </div>
+    <div class="pair">
+      <div><p class="label">Risks and how to handle them</p><ul class="plain">{% for r in B.risks %}<li>{{ r|mdi }}</li>{% endfor %}</ul></div>
+      <div><p class="label">Take it further</p><ul class="plain">{% for r in B.next_level %}<li>{{ r|mdi }}</li>{% endfor %}</ul></div>
+    </div>
+    {{ feedback('build') }}
+  </article>
+  {% endif %}
+
+  {% if A.quick_wins %}
+  <div class="wins">
+    <h3 class="label">Quick wins</h3>
+    <div class="wins-grid">
+      {% for q in A.quick_wins %}<div class="win"><p class="kicker">{{ q.where }}</p><h4 class="headline s">{{ q.title }}</h4><p>{{ q.how|mdi }}</p></div>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if A.watchlist %}
+  <div class="watch">
+    <h3 class="label">Watchlist</h3>
+    <ul class="plain">{% for x in A.watchlist %}<li>{{ x|mdi }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</section>

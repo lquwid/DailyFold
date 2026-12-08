@@ -1,0 +1,43 @@
+{% set lead_key = front.lead_section or 'weather_local' %}
+{% set lead = SECTIONS.get(lead_key) %}
+{% if lead_key == 'weather_local' %}{% set lead_media = media('satellite') or media('radar_local') %}
+{% elif lead_key == 'weather_world' %}{% set lead_media = media('earth') %}
+{% elif lead_key == 'science' and sections.science and sections.science.lead.image_key %}{% set lead_media = media(sections.science.lead.image_key) %}
+{% else %}{% set lead_media = None %}{% endif %}
+<section class="front wrap" id="front" aria-label="Front page">
+  <div class="front-grid">
+    <article class="lead" data-line="{{ lead.line if lead else 'blue' }}">
+      <p class="kicker">{{ lead.label if lead else '' }}</p>
+      <h2 class="headline xl">{{ front.lead_headline }}</h2>
+      {% if front.lead_deck %}<p class="deck">{{ front.lead_deck }}</p>{% endif %}
+      {% if lead_media %}
+      <figure class="lead-media">
+        <img src="{{ lead_media.url }}" alt="{{ lead_media.caption }}"{% if lead_media.width %} width="{{ lead_media.width }}" height="{{ lead_media.height }}"{% endif %} decoding="async">
+        <figcaption>{{ lead_media.caption }}{% if lead_media.end %}, through {{ lead_media.end|clock }}{% endif %} · {{ lead_media.credit }}</figcaption>
+      </figure>
+      {% endif %}
+      <div class="body dropcap">{{ front.lead_body|md }}</div>
+      {% if lead %}<a class="jump" href="#{{ lead.anchor }}">Continue to {{ lead.label }} <span aria-hidden="true">→</span></a>{% endif %}
+    </article>
+    <aside class="briefs" aria-labelledby="h-brief">
+      <h2 class="label" id="h-brief">Today in brief</h2>
+      <ol>
+        {% for b in front.briefs %}{% set m = SECTIONS.get(b.section) %}
+        <li data-line="{{ m.line if m else 'blue' }}"><a href="#{{ m.anchor if m else 'top' }}"><span class="brief-sec">{{ m.label if m else '' }}</span>{{ b.text|mdi }}</a></li>
+        {% endfor %}
+      </ol>
+      {% if front.editor_note %}<p class="editor-note">{{ front.editor_note|mdi }}</p>{% endif %}
+    </aside>
+  </div>
+  <div class="teasers">
+    {% if sections.science %}{% set sci = sections.science.lead %}
+    <a class="teaser" href="#science" data-line="red"><p class="kicker">Science · {{ sci.kicker }}</p><h3 class="headline s">{{ sci.headline }}</h3><p>{{ sci.deck }}</p></a>
+    {% endif %}
+    {% if sections.lesson %}{% set les = sections.lesson %}
+    <a class="teaser" href="#lesson" data-line="orange"><p class="kicker">Lesson · {{ les.minutes }} min</p><h3 class="headline s">{{ les.title }}</h3><p>{{ (les.hook|mdi|striptags)|truncate(150) }}</p></a>
+    {% endif %}
+    {% if sections.ai and sections.ai.build %}{% set b = sections.ai.build %}
+    <a class="teaser" href="#build" data-line="purple"><p class="kicker">Today's build · {{ b.minutes }} min</p><h3 class="headline s">{{ b.title }}</h3><p>{{ b.tagline }}</p></a>
+    {% endif %}
+  </div>
+</section>

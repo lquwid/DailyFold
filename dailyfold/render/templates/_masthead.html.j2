@@ -1,0 +1,32 @@
+<header class="masthead wrap" id="top">
+  <div class="mast-top">
+    <span>{{ date_long }}</span>
+    <span class="mast-edition">{{ settings.reader.location.name }} edition</span>
+    <span>Vol. {{ volume }} · No. {{ number }}</span>
+  </div>
+  <div class="mast-row">
+    {% if wl.present %}
+    <a class="ear ear-left" href="#weather" aria-label="Weather now">
+      {{ icon(wl.current.icon, 'm') }}
+      <span class="ear-temp">{{ wl.current.temp }}°</span>
+      <span class="ear-text">{{ wl.current.text or 'Now' }}<br>High {{ wl.highlights.high }}° · Low {{ wl.highlights.low }}°</span>
+    </a>
+    {% else %}<span class="ear"></span>{% endif %}
+    <h1 class="mast-title">{{ settings.edition.title }}</h1>
+    {% if sections.lesson %}
+    <a class="ear ear-right" href="#lesson" aria-label="Today's lesson">
+      <span class="ear-label">Today's lesson · {{ sections.lesson.minutes }} min</span>
+      <span class="ear-text strong">{{ sections.lesson.title }}</span>
+    </a>
+    {% else %}<span class="ear"></span>{% endif %}
+  </div>
+  <div class="mast-rule"></div>
+  <p class="mast-motto">{{ settings.edition.motto }}</p>
+  <nav class="tline" aria-label="Sections">
+    <ol>
+      {% for n in nav %}
+      <li data-line="{{ n.line }}"><a href="#{{ n.anchor }}"><span class="stop"></span><span class="tl-label">{{ n.label }}</span><span class="tl-mins">{{ n.minutes }} min</span></a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+</header>

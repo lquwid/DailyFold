@@ -1,0 +1,14 @@
+{
+ "feeds": 38,
+ "added": 57,
+ "by_section": {
+  "science": 10,
+  "weather_world": 40,
+  "ai": 7
+ },
+ "errors": {},
+ "search": {
+  "skipped": "search.provider is none"
+ },
+ "feedback_pulled": 0
+}

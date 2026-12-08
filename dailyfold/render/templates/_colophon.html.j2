@@ -1,0 +1,21 @@
+{% set collect = stats.get('collect') or {} %}
+{% set usage = stats.get('usage') or {} %}
+<footer class="colophon wrap">
+  <div class="colophon-grid">
+    <div>
+      <p class="label">How this edition was made</p>
+      <p>Collected at {{ ap_time(collected) }} from {{ collect.get('feeds', 0) }} news feeds and a dozen public data services.
+      {% if collect.get('added') is not none %}{{ collect.get('added') }} new articles joined the backlog{% if stats.get('store') %} of {{ '{:,}'.format(stats.store['items']) }}{% endif %}.{% endif %}
+      Each desk read its candidates, researched with live web search, then wrote to a fixed format.
+      {% if usage.get('calls') %}{{ usage.calls }} model calls, {{ usage.web_searches }} searches, about ${{ '%.2f'|format(usage.cost_usd) }}.{% endif %}</p>
+      {% if stats.get('desks') %}
+      <ul class="desks">{% for d in stats.desks %}<li><span>{{ d.desk|replace('_', ' ') }}</span><span class="meta">{{ d.status }}</span></li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <div>
+      <p class="label">Data</p>
+      <p>Forecasts, alerts, observations and forecast discussions: NOAA National Weather Service. Radar loops: NWS RIDGE. Satellite imagery: NOAA/NESDIS STAR, GOES-19. Tropical cyclones: National Hurricane Center. Models and air quality: Open-Meteo, with ECMWF and NOAA data. Tides: NOAA CO-OPS. Disaster alerts: GDACS. Natural events: NASA EONET. Global temperature: ERA5 via Climate Reanalyzer. Sea ice: NSIDC. World map: Natural Earth.</p>
+    </div>
+  </div>
+  <p class="meta colophon-line">{{ settings.edition.title }} · {{ date_long }} · Vol. {{ volume }}, No. {{ number }} · Model: {{ meta.get('model', '') }} · Built {{ ap_time(generated) }}{% if mode == 'site' %} · <a href="{{ home }}archive/">Past editions</a>{% endif %}</p>
+</footer>
