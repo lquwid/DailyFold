@@ -69,10 +69,11 @@ def apply_preset(raw: dict, preset: str | None = None) -> dict:
 
 
 # ---- the estimate ------------------------------------------------------------------------
-# Rough token sizes, tuned to how the desks behave. Replace with real numbers after a few
-# editions: `dailyfold cost` prints what past editions actually cost next to the estimate.
-_CONTEXT = {"weather_local": 12_000, "weather_world": 10_000, "science": 15_000, "ai": 15_000,
-            "lesson": 8_000, "front": 25_000}
+# Context tokens per desk: measured with count_tokens on a live collection (Dec. 2026, full
+# candidate lists, compact JSON) plus about 15% headroom. `dailyfold cost` prints what past
+# editions actually cost next to the estimate; retune these if the two drift apart.
+_CONTEXT = {"weather_local": 10_500, "weather_world": 10_500, "science": 6_500, "ai": 8_000,
+            "lesson": 2_500, "front": 2_500}
 _WRITE_OUT = {"weather_local": 3_000, "weather_world": 3_500, "science": 5_000, "ai": 7_000,
               "lesson": 7_000, "front": 1_500}
 _PER_SEARCH, _PER_FETCH, _NOTES = 6_000, 10_000, 2_500
@@ -109,15 +110,19 @@ def desk_costs(settings, desk: str) -> tuple[float, float]:
 RESEARCH_PRIORITY = ["ai", "science", "lesson", "weather_world", "weather_local"]
 
 
-def plan(settings) -> tuple[dict[str, str], float]:
-    """What each desk will do under llm.budget_usd if real costs match the estimates, and the total.
+def plan(settings, desks: list[str] | None = None, cap: float | None = None,
+         scale: float = 1.0) -> tuple[dict[str, str], float]:
+    """What each desk will do under the cap if real costs are `scale` times the estimates.
 
     Writing every section is reserved first (the latest desks lose it first if even that
     doesn't fit); research then goes to desks in RESEARCH_PRIORITY order while money is left.
-    The editor follows this plan and re-checks the real spend before each step."""
-    desks = [k for k in ORDER if settings.desk(k).enabled]
-    costs = {k: desk_costs(settings, k) for k in desks}
-    cap, spent, out = settings.llm.budget_usd, 0.0, {}
+    The editor re-plans before each desk with the desks still to run, the money really left,
+    and `scale` set to how far real costs have run from the estimates so far, so a dear
+    morning drops low-priority research instead of the AI desk's or the front page."""
+    desks = [k for k in (desks or ORDER) if settings.desk(k).enabled]
+    costs = {k: tuple(c * scale for c in desk_costs(settings, k)) for k in desks}
+    cap = settings.llm.budget_usd if cap is None else cap
+    spent, out = 0.0, {}
     for k in desks:
         if spent + costs[k][0] <= cap:
             out[k], spent = "write", spent + costs[k][0]

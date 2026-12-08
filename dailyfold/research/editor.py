@@ -39,7 +39,8 @@ def load_prompts(root: Path, desk: str, fill: dict[str, str]) -> tuple[str, str]
 
 
 def user_prompt(context: dict, task: str, notes: str = "") -> str:
-    parts = [f"<context>\n{json.dumps(context, ensure_ascii=False, indent=1, default=str)}\n</context>"]
+    # Compact JSON: indentation is about 15% of the context's tokens and helps the model not at all.
+    parts = [f"<context>\n{json.dumps(context, ensure_ascii=False, separators=(',', ':'), default=str)}\n</context>"]
     if notes:
         parts.append(f"<research_notes>\n{notes}\n</research_notes>")
     parts.append(task)
@@ -53,17 +54,23 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
             "date": inp.day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
     total = Usage()
     report = []
-    cap = s.llm.budget_usd
-    steps, _ = plan(s)
-    desks = list(steps)
-    costs = {key: desk_costs(s, key) for key in desks}
+    # The cap only governs a paid provider; fixtures and digests cost nothing.
+    cap = s.llm.budget_usd if provider.name == "anthropic" else float("inf")
+    desks = list(plan(s, cap=cap)[0])
+    estimates = {key: desk_costs(s, key) for key in desks}
+    estimated_so_far = 0.0  # what the estimates said the paid steps run so far would cost
     for i, key in enumerate(desks):
         cfg = s.desk(key)
         started, usage, notes, status = time.time(), Usage(), "", "ok"
-        # The plan reserves writing for every desk and hands research out by priority. Real
-        # costs drift from the estimates, so re-check the actual spend before each step.
+        # Re-plan with the money really left and the estimates scaled by how far real costs
+        # have run from them so far: writing for every remaining desk stays reserved, and
+        # research still goes by priority, including to desks that come later.
+        scale = min(max(total.cost_usd / estimated_so_far, 0.5), 3.0) if estimated_so_far else 1.0
+        steps, _ = plan(s, desks=desks[i:], cap=cap - total.cost_usd, scale=scale)
+        costs = {k: (w * scale, r * scale) for k, (w, r) in estimates.items()}
         write_cost, research_cost = costs[key]
         reserve = sum(costs[k][0] for k in desks[i:] if steps[k] != "digest")
+        reserve += sum(costs[k][1] for k in desks[i + 1:] if steps[k] == "research + write")
         try:
             if steps[key] == "digest" or total.cost_usd + write_cost > cap:
                 raise BudgetReached(f"budget reached (${total.cost_usd:.2f} of ${cap:.2f})")
@@ -77,6 +84,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                     notes, status = saved.read_text(encoding="utf-8"), "ok (reused today's research notes)"
                 elif steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
                     log.info("desk %s: researching", key)
+                    estimated_so_far += estimates[key][1]
                     notes = provider.research(key, research_system, user_prompt(context, RESEARCH_TASK),
                                               max_searches=cfg.max_searches, max_fetches=cfg.max_fetches,
                                               effort=effort, model=cfg.model, usage=usage,
@@ -87,6 +95,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                 else:
                     status = "ok (research skipped to stay under the cap)"
             log.info("desk %s: writing", key)
+            estimated_so_far += estimates[key][0]
             result = provider.write(key, write_system, user_prompt(context, WRITE_TASK, notes),
                                     SECTION_MODELS[key], effort=effort, model=cfg.model,
                                     max_tokens=cfg.max_tokens, usage=usage)
