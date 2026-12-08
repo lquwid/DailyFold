@@ -5,8 +5,8 @@ Choose six or seven stories a curious, numerate reader would most want to know a
 
 ## Write
 Write the science page.
-- lead: the most significant story, with a fuller `details` field that explains the idea, not just the result.
-- stories: four to six more, varied across fields.
+- lead: the most significant story whose primary source you read, with a fuller `details` field that explains the idea, not just the result.
+- stories: four to six more, varied across fields. Any story you could not read beyond its feed summary becomes a brief (see the house style): summary only, with the other text fields empty. Put briefs after the full stories.
 - why_it_matters names what changes and for whom. Avoid "this could lead to new technologies".
 - numbers: two or three striking figures from today's stories, each with one sentence of context.
 - Keep claims at the strength the source makes them: preprints are preprints, mouse studies are mouse studies.

@@ -32,7 +32,7 @@ concurrency:
 jobs:
   edition:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -44,6 +44,9 @@ jobs:
       NTFY_FEEDBACK_TOPIC: ${{ secrets.NTFY_FEEDBACK_TOPIC }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
       BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+      # Research runs on the owner's Claude subscription when this secret exists (made with
+      # `claude setup-token`); without it, research is bought through the API as before.
+      HAS_SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -65,6 +68,50 @@ jobs:
           key: edition-cache-${{ github.run_id }}
           restore-keys: edition-cache-
 
+      - name: Collect and write research briefs
+        id: prep
+        env:
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          flags="--today"
+          if [ "$REBUILD" != "true" ]; then flags="$flags --if-missing"; fi
+          echo "briefs=$(python -m dailyfold -v prep $flags)" >> "$GITHUB_OUTPUT"
+
+      # Claude Code reads the full articles for every section on the subscription's usage, not
+      # the API's. Each desk's notes are saved where the build step looks for them; a desk that
+      # fails here (usage limit, timeout) is simply researched through the API under the $1 cap.
+      - name: Research on the Claude subscription
+        if: steps.prep.outputs.briefs != '' && env.HAS_SUBSCRIPTION == 'true'
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          BRIEFS: ${{ steps.prep.outputs.briefs }}
+        run: |
+          # With an API key in sight Claude Code bills the API instead of the subscription.
+          unset ANTHROPIC_API_KEY
+          npm install -g @anthropic-ai/claude-code >/dev/null
+          notes="$(dirname "$BRIEFS")/notes"
+          mkdir -p "$notes"
+          cd "$RUNNER_TEMP"   # away from the repository, so its CLAUDE.md isn't loaded
+          for brief in "$BRIEFS"/*.md; do
+            [ -e "$brief" ] || continue
+            desk=$(basename "$brief" .md)
+            (
+              if timeout 1200 claude -p --model sonnet --permission-mode dontAsk \
+                   --allowedTools "WebSearch,WebFetch" --output-format text \
+                   < "$brief" > "$notes/$desk.tmp" 2> "$RUNNER_TEMP/$desk.log" \
+                 && [ "$(wc -c < "$notes/$desk.tmp")" -gt 1500 ]; then
+                mv "$notes/$desk.tmp" "$notes/$desk.notes.md"
+                echo "$desk: researched on the subscription ($(wc -w < "$notes/$desk.notes.md") words)"
+              else
+                echo "$desk: subscription research failed; the API will research it"
+                head -c 2000 "$notes/$desk.tmp" "$RUNNER_TEMP/$desk.log" 2>/dev/null
+                rm -f "$notes/$desk.tmp"
+              fi
+            ) &
+          done
+          wait
+
       - name: Build the edition
         env:
           REBUILD: ${{ inputs.rebuild }}
@@ -73,9 +120,9 @@ jobs:
           opts="-v"
           if [ -n "$PRESET" ] && [ "$PRESET" != "config" ]; then opts="$opts --preset $PRESET"; fi
           if [ "$REBUILD" = "true" ]; then
-            python -m dailyfold $opts run --today --no-notify
+            python -m dailyfold $opts run --today --no-collect --no-notify
           else
-            python -m dailyfold $opts run --today --if-missing --no-notify
+            python -m dailyfold $opts run --today --if-missing --no-collect --no-notify
           fi
 
       - name: Keep the backlog and the edition

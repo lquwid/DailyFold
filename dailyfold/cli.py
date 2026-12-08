@@ -7,6 +7,7 @@ import http.server
 import json
 import logging
 import socket
+import sys
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -14,7 +15,7 @@ from .config import load_settings
 from .costs import BLURBS, ORDER, PRESETS, actual, estimate, plan
 from .deliver.notify import notify_edition, send_test
 from .net import Net
-from .pipeline import collect_day, edition_date, is_due, render, run
+from .pipeline import collect_day, edition_date, is_due, prepare, render, run
 from .store import Store
 
 SAMPLE_DATE = date(2026, 10, 22)
@@ -37,6 +38,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-notify", action="store_true", help="Don't send the phone notification")
     p.add_argument("--bundle", action="store_true", help="Also write a single-file HTML edition to dist/")
     p.add_argument("--fragment", action="store_true", help="Also write a fragment for hosts that add their own <html>")
+
+    r = sub.add_parser("prep", help="Collect the day and write research briefs for Claude Code (no API spend)")
+    r.add_argument("--date", type=date.fromisoformat, help="Edition date (default: the next morning's paper)")
+    r.add_argument("--today", action="store_true", help="Prepare today's paper even after the evening cutoff")
+    r.add_argument("--if-missing", action="store_true", help="Do nothing if the edition already exists")
+    r.add_argument("--no-collect", action="store_true", help="Reuse the day's saved collector output")
 
     c = sub.add_parser("collect", help="Gather today's feeds, weather and media without writing an edition")
     c.add_argument("--date", type=date.fromisoformat, help="Edition date (default: the next morning's paper)")
@@ -79,6 +86,18 @@ def main(argv: list[str] | None = None) -> int:
         result = run(settings, day=args.date, provider_name=args.provider, collect=not args.no_collect,
                      notify=not args.no_notify, bundle=args.bundle, fragment=args.fragment)
         _report(result)
+        return 0
+
+    if args.command == "prep":
+        now_local = datetime.now(ZoneInfo(settings.edition.timezone))
+        day = args.date or (now_local.date() if args.today else edition_date(settings, now_local))
+        if args.if_missing and (settings.editions_dir / f"{day}.json").exists():
+            print(f"the {day} edition already exists; skipping", file=sys.stderr)
+            return 0
+        briefs = prepare(settings, day=day, collect=not args.no_collect)
+        names = sorted(p.stem for p in briefs.glob("*.md"))
+        print(f"briefs for {day}: {', '.join(names) or 'none needed'}", file=sys.stderr)
+        print(briefs)  # the only line on stdout, for the workflow
         return 0
 
     if args.command == "collect":
@@ -160,6 +179,9 @@ def _cost(args, current) -> None:
         for desk, step in steps.items():
             print(f"  {desk:<14} {step}")
         print(f"  {'expected':<14} ${spent:.2f}   (if the cap runs out anyway, the rest become digests)")
+        _, writing = plan(current, prepaid=set(ORDER))
+        print(f"With research done by Claude Code on your subscription (CLAUDE_CODE_OAUTH_TOKEN set), the API\n"
+              f"only writes: about ${writing:.2f} per issue, and every section gets full research.")
     past = actual(current.editions_dir)
     if past:
         print("\nWhat recent researched issues actually cost:")

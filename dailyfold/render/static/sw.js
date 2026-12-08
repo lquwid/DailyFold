@@ -1,6 +1,6 @@
 /* The Daily Fold service worker: the latest edition and its pictures stay readable offline. */
 const VERSION = "df-__BUILD__";
-const SHELL = ["./", "./assets/fold.css", "./assets/fold.js", "./manifest.webmanifest", "./assets/icons/icon-192.png"];
+const SHELL = ["./", "./assets/fold.css?v=__ASSETV__", "./assets/fold.js?v=__ASSETV__", "./manifest.webmanifest", "./assets/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

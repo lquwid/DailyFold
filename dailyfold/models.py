@@ -51,6 +51,15 @@ class Hazard(BaseModel):
     detail: str
 
 
+class FrontStep(BaseModel):
+    when: str = Field(description="When it reaches or passed Boston, e.g. 'Monday evening', 'Thursday night into Friday'.")
+    feature: Literal["cold front", "warm front", "stationary front", "occluded front", "low", "high", "trough"]
+    status: Literal["passed", "now", "coming"] = Field(description="Relative to the morning the paper is read.")
+    name: str = Field(description="Under 8 words, e.g. 'Cold front off the Great Lakes', 'Coastal low off the Carolinas'.")
+    where_now: str = Field(description="Where it is at press time and how it is moving, e.g. 'Over central New York, heading east at 30 mph'. Empty if it has not formed yet.")
+    effect: str = Field(description="1-2 sentences: what changes in Boston as it arrives and passes (wind shift, temperature, dew point, clouds, rain or snow), with times.")
+
+
 class LocalWeather(BaseModel):
     headline: str
     deck: str
@@ -61,7 +70,7 @@ class LocalWeather(BaseModel):
     confidence: Literal["low", "moderate", "high"]
     confidence_reason: str = Field(description="One sentence grounded in the ensemble spread and the discussion.")
     plan: list[str] = Field(description="3-5 practical bullets: commute, what to wear, umbrella, best outdoor window.")
-    week_ahead: str = Field(description="2-3 sentences.")
+    fronts: list[FrontStep] = Field(description="The weather map's story in order: the 2-5 fronts, lows and highs that passed Boston yesterday or will pass it in the next five days.")
     weekend: str = Field(description="One sentence.")
     glossary: list[Term] = Field(description="1-3 terms used above that a smart non-meteorologist may not know.")
     sources: list[Source]

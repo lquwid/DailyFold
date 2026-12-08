@@ -1,5 +1,17 @@
-{% from "_macros.html.j2" import sources, sec_head, digest_note, glossary, checklist with context %}
+{% from "_macros.html.j2" import sources, sec_head, digest_note, glossary, checklist, feedback with context %}
 {% set w = sections.weather_local %}
+{% macro front_symbol(kind) -%}
+<svg class="fsym" viewBox="0 0 48 16" width="48" height="16">
+{%- if kind == 'cold front' -%}<path class="fs-cold" d="M2 12H46"/><path class="fs-cold-f" d="M6 12l5-8 5 8zM20 12l5-8 5 8zM34 12l5-8 5 8z"/>
+{%- elif kind == 'warm front' -%}<path class="fs-warm" d="M2 12H46"/><path class="fs-warm-f" d="M6 12a5 5 0 0 1 10 0zM20 12a5 5 0 0 1 10 0zM34 12a5 5 0 0 1 10 0z"/>
+{%- elif kind == 'occluded front' -%}<path class="fs-occl" d="M2 12H46"/><path class="fs-occl-f" d="M5 12l5-8 5 8zM19 12a5 5 0 0 1 10 0zM33 12l5-8 5 8z"/>
+{%- elif kind == 'stationary front' -%}<path class="fs-warm" d="M2 9H24"/><path class="fs-cold" d="M24 9H46"/><path class="fs-warm-f" d="M8 9a5 5 0 0 1 10 0z"/><path class="fs-cold-f" d="M30 9l5 6 5-6z"/>
+{%- elif kind == 'trough' -%}<path class="fs-trough" d="M2 9H46"/>
+{%- elif kind == 'high' -%}<text class="fs-h" x="24" y="14">H</text>
+{%- else -%}<text class="fs-l" x="24" y="14">L</text>
+{%- endif -%}
+</svg>
+{%- endmacro %}
 {% set c = wl.current %}
 <section class="sec wrap" id="weather" data-line="blue" aria-labelledby="h-weather">
   {{ sec_head('weather_local', 'NWS ' ~ (wl.office or '') ~ ' forecast updated ' ~ ap_time(wl.forecast_updated) ~ ' · Logan observation ' ~ ap_time(c.time)) }}
@@ -66,6 +78,45 @@
 
   {% include "_radar.html.j2" %}
 
+  {% set map_panels = [] %}
+  {% for key, label in [('fronts_now', 'Now'), ('fronts_day1', 'Tomorrow'), ('fronts_day2', 'Day 2'), ('fronts_day3', 'Day 3')] %}
+  {% set m = media(key) %}{% if m %}{% set _ = map_panels.append((key, label, m)) %}{% endif %}
+  {% endfor %}
+  {% if w.fronts or map_panels %}
+  <div class="mapstory{% if not map_panels %} no-maps{% endif %}">
+    <h3 class="label">The weather map, step by step</h3>
+    {% if w.fronts %}
+    <ol class="fronts">
+      {% for f in w.fronts %}
+      <li class="fr fr-{{ f.status }}">
+        <span class="fr-sym" aria-hidden="true">{{ front_symbol(f.feature) }}</span>
+        <div class="fr-text">
+          <p class="fr-when">{{ f.when }} · {{ {'passed': 'passed', 'now': 'now', 'coming': 'ahead'}[f.status] }}</p>
+          <p class="fr-name"><b>{{ f.name }}</b> <span class="fr-kind">{{ f.feature }}</span></p>
+          {% if f.where_now %}<p class="fr-where">{{ f.where_now|mdi }}</p>{% endif %}
+          <p class="fr-effect">{{ f.effect|mdi }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% if map_panels %}
+    <figure class="frontmaps">
+      <div class="tabs" role="tablist" data-tabs>
+        {% for key, label, m in map_panels %}<button type="button" class="tab" role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+      </div>
+      {% for key, label, m in map_panels %}
+      <div class="panel" role="tabpanel" id="p-{{ key }}" aria-labelledby="t-{{ key }}"{% if not loop.first %} hidden{% endif %}>
+        <img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="lazy" decoding="async">
+        <p class="panel-cap">{{ m.caption }} · {{ m.credit }}</p>
+      </div>
+      {% endfor %}
+      <p class="legend"><span class="fr-key">{{ front_symbol('cold front') }}</span>Cold front <span class="fr-key">{{ front_symbol('warm front') }}</span>Warm front <span class="fr-key">{{ front_symbol('occluded front') }}</span>Occluded <span class="fr-key">{{ front_symbol('stationary front') }}</span>Stationary · Boston sits near the top right</p>
+    </figure>
+    {% endif %}
+  </div>
+  {% endif %}
+
   {% if w.forecaster_notes %}
   <div class="notes">
     <h3 class="label">From the forecasters, translated</h3>
@@ -84,16 +135,16 @@
         {{ icon(d.icon, 's', d.text) }}
         <span class="wk-pop">{% if d.rain %}{{ d.rain }}%{% endif %}</span>
         <span class="wk-lo">{{ d.low }}°</span>
-        <span class="track"><span class="range" style="left: {{ d.left }}%; width: {{ d.width }}%; background: {{ d.grad }}"></span>{% if d.normal_at is defined %}<span class="normal" style="left: {{ d.normal_at }}%"></span>{% endif %}</span>
+        <span class="track">{% if d.ens_left is defined %}<span class="spread" style="left: {{ d.ens_left }}%; width: {{ d.ens_width }}%" title="Models: {{ d.ens_low }}° to {{ d.ens_high }}°"></span>{% endif %}<span class="range" style="left: {{ d.left }}%; width: {{ d.width }}%; background: {{ d.grad }}"></span>{% if d.normal_at is defined %}<span class="normal" style="left: {{ d.normal_at }}%"></span>{% endif %}</span>
         <span class="wk-hi">{{ d.high }}°</span>
       </div>
       {% endfor %}
-      <p class="meta">Each bar runs from the overnight low to the daytime high; the tick marks today's normal high. NWS numbers where NWS has them.</p>
+      <p class="meta">Each bar runs from the overnight low to the daytime high; the tick marks today's normal high.{% if wl.week[0].ens_left is defined %} The pale band behind it is where the middle 80% of the model runs ({{ wl.ensemble.model or 'ensemble' }}) put the day: a wide band means an unsettled forecast.{% endif %} NWS numbers where NWS has them.</p>
     </div>
     {% endif %}
     <div class="outlook">
-      <h3 class="label">The week ahead</h3>
-      <div class="body">{{ w.week_ahead|md }}</div>
+      {% if w.week_ahead and not w.fronts %}<h3 class="label">The week ahead</h3>
+      <div class="body">{{ w.week_ahead|md }}</div>{% endif %}
       {% if w.weekend %}<p class="weekend"><b>Weekend</b> {{ w.weekend|mdi }}</p>{% endif %}
       <div class="confidence conf-{{ w.confidence }}">
         <p class="label">Forecast confidence</p>
@@ -102,14 +153,6 @@
       </div>
     </div>
   </div>
-
-  {% if wl.ensemble_svg %}
-  <figure class="fig">
-    <figcaption class="fig-head"><span class="fig-title">How sure are the models?</span><span class="meta">{{ wl.ensemble.model }}</span></figcaption>
-    <div class="scroll-x">{{ wl.ensemble_svg }}</div>
-    <p class="legend"><span class="lg lg-band-hi"></span>Daily highs, middle 80% of members <span class="lg lg-band-lo"></span>Overnight lows <span class="lg lg-official"></span>NWS official high <span class="lg lg-normal"></span>Normal</p>
-  </figure>
-  {% endif %}
 
   {% if w.plan %}
   <div class="plan">
@@ -157,4 +200,5 @@
   {% endif %}
   {{ glossary(w.glossary) }}
   {{ sources(w.sources) }}
+  {{ feedback('weather', votes=False) }}
 </section>

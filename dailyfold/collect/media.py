@@ -43,6 +43,11 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     site = (local or {}).get("radar_site", "")
     grab("radar_local", radar.get("loop_local"), "radar-local.gif", f"{site} base reflectivity, last two hours", "NOAA/NWS")
     grab("radar_region", radar.get("loop_region"), "radar-region.gif", "Northeast radar mosaic", "NOAA/NWS")
+    fronts = radar.get("fronts") or {}
+    grab("fronts_now", fronts.get("now"), "fronts-now.gif", "Surface analysis: fronts and pressure now", "NOAA/NWS Weather Prediction Center")
+    for i in (1, 2, 3):
+        grab(f"fronts_day{i}", fronts.get(f"day{i}"), f"fronts-day{i}.gif",
+             f"Forecast fronts and precipitation, day {i}", "NOAA/NWS Weather Prediction Center")
     if radar.get("satellite_dir"):
         try:
             loop = satellite_loop(net, radar["satellite_dir"], media_dir / "satellite.webp")

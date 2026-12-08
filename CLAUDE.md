@@ -11,6 +11,10 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
   the owner's local `.env`, which is gitignored. If a change seems to need a secret in a file, stop and ask.
 - **The paper runs only on demand.** `.github/workflows/daily.yml` has `workflow_dispatch` and no
   `schedule:`. Don't add a schedule unless the owner asks for one in so many words.
+- **Research runs on the owner's Claude subscription first.** The workflow's `prep` step writes a
+  brief per desk, Claude Code (signed in with the `CLAUDE_CODE_OAUTH_TOKEN` secret, never an API key)
+  answers each with notes, and the API only writes. Keep `ANTHROPIC_API_KEY` out of that step, or it
+  bills the API.
 - **Spending is capped at $1 per issue** (`llm.budget_usd` in `config.yaml`) with the `lean` preset.
   Don't raise the cap, switch to a pricier preset or model, or raise research limits unless asked.
   When asked, report the new cost (see Check your work).
@@ -32,6 +36,7 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
 | Section structure (fields the model must fill) | `dailyfold/models.py`, then the matching `dailyfold/render/templates/_<section>.html.j2` and `dailyfold/research/fallbacks.py` |
 | Look and layout | `dailyfold/render/static/fold.css`, templates in `dailyfold/render/templates/` |
 | How a run works | `dailyfold/pipeline.py`; desks and the budget in `dailyfold/research/editor.py` |
+| Research on the owner's Claude subscription | `.github/workflows/daily.yml` (the Claude Code step); briefs from `prep`, `write_briefs` in `dailyfold/research/editor.py` |
 
 Sections (desks): `weather_local`, `weather_world`, `science`, `ai`, `lesson`, `front`.
 
@@ -56,12 +61,16 @@ fixtures in `fixtures/2026-10-22/` so `sample` still passes. There are no unit t
 
 ## Handing off
 
-Push to a branch and open a pull request that says, in plain words:
+Push to a branch, open a pull request, then **merge it into `main` yourself** (squash merge through
+the GitHub API) as soon as `python -m dailyfold cost` and `python -m dailyfold sample` pass. The
+owner never merges pull requests; this standing instruction is their permission to merge your own.
+Don't merge if a check fails or if the change needs something only the owner can do first (say so
+instead). The pull request says, in plain words:
 - what changed for the reader,
 - the cost per issue before and after, from `python -m dailyfold cost`,
 - anything the owner must do outside the repo (a new secret, a setting on GitHub).
 
-The owner merges it in the GitHub app and then starts a run (Actions → Daily edition → Run
-workflow). Runs must use `main`: only `main` may deploy to the site. If a push that changes
-`.github/workflows/` is refused for lack of permission, say so in the pull request and give the
-exact edit, so the owner can make it on github.com.
+After merging, tell the owner the same things in chat, and that they can start a run
+(Actions → Daily edition → Run workflow). Runs must use `main`: only `main` may deploy to the
+site. If a push that changes `.github/workflows/` is refused for lack of permission, say so in
+the pull request and give the exact edit, so the owner can make it on github.com.

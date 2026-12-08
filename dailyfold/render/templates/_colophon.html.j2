@@ -1,5 +1,15 @@
 {% set collect = stats.get('collect') or {} %}
 {% set usage = stats.get('usage') or {} %}
+<section class="notes-out wrap" id="notes" data-notes-panel hidden aria-labelledby="h-notes">
+  <h2 class="label" id="h-notes">Your notes for the editor</h2>
+  <p class="meta">Saved on this phone. Send them to a Claude Code session on this repository and it will have each article's section, headline and sources to work from.</p>
+  <ol class="notes-list" data-notes-list></ol>
+  <div class="fb-actions">
+    <button type="button" class="fb-btn" data-notes-send>Send all to Claude</button>
+    <button type="button" class="fb-btn" data-notes-clear>Clear notes</button>
+    <span class="fb-status" aria-live="polite" data-notes-status></span>
+  </div>
+</section>
 <footer class="colophon wrap">
   <div class="colophon-grid">
     <div>

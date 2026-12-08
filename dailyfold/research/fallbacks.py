@@ -40,7 +40,7 @@ def weather_local(inp: EditionInputs) -> LocalWeather | None:
                  for a in nws.get("alerts", [])],
         forecaster_notes=truncate(key["text"], 1500) if key else "",
         confidence="moderate", confidence_reason="Digest edition: no model review today.",
-        plan=[], week_ahead=" ".join(f"{p['name']}: {p['short']}." for p in periods[3:9]), weekend="",
+        plan=[], fronts=[], weekend="",
         glossary=[], sources=[Source(name="NWS Boston/Norton", url=(nws.get("discussion") or {}).get("url") or "https://www.weather.gov/box/")],
     )
 

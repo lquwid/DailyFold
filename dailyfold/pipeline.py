@@ -24,7 +24,7 @@ from .deliver.notify import feedback_url, notify_edition, pull_feedback
 from .net import Net
 from .render.build import Renderer
 from .research.context import EditionInputs
-from .research.editor import run_desks
+from .research.editor import run_desks, write_briefs
 from .research.providers import make_provider
 from .store import Store
 from .textutil import iso, utcnow
@@ -65,26 +65,11 @@ def run(settings: Settings, *, day: date | None = None, provider_name: str | Non
         if raw_from:
             _restore_raw(raw_from, raw_dir, media_dir)
             collect = False
-        if collect:
-            local, world, media, report = collect_day(settings, store, net, day, now_local)
-        else:
-            local, world, media, report = (_load(raw_dir / f"{n}.json") for n in ("weather_local", "weather_world", "media", "collect"))
-            report = report or {}
-            media = media or {}
-        collected_at = datetime.fromisoformat(local["collected_at"]).astimezone(tz) if local else now_local
-
-        if local:
-            local["verification"] = _scorecard(settings, store, local, day)
-        candidates = {
-            section: store.candidates(section, now=collected_at, hours=hours, half_life=half_life,
-                                      limit=settings.desk(section).candidates,
-                                      interests=settings.reader.interests.get(section, []))
-            for section, (hours, half_life) in WINDOWS.items()
-        }
+        inputs, media, report = _inputs(settings, store, net, day, now_local, collect)
+        local, world, collected_at = inputs.local, inputs.world, inputs.now
         provider = make_provider(settings, provider_name, day)
         log.info("writing with %s (%s)", provider.name, provider.model)
-        inputs = EditionInputs(settings=settings, store=store, day=day, now=collected_at, local=local,
-                               world=world, candidates=candidates)
+        candidates = inputs.candidates
         desks = run_desks(inputs, provider, notes_dir=raw_dir / "notes")
         media.update(localize_images(net, inputs.sections, media_dir, collected_at))
 
@@ -115,6 +100,48 @@ def run(settings: Settings, *, day: date | None = None, provider_name: str | Non
         store.prune(keep_days=60)
         _prune_raw(settings, keep_days=7)
         return {"date": day.isoformat(), "usage": desks["usage"], "desks": desks["desks"], "outputs": outputs}
+    finally:
+        store.close()
+        net.close()
+
+
+def _inputs(settings: Settings, store: Store, net: Net, day: date, now_local: datetime,
+            collect: bool) -> tuple[EditionInputs, dict, dict]:
+    """Collect (or load the day's saved collection) and assemble what the desks work from."""
+    tz = ZoneInfo(settings.edition.timezone)
+    raw_dir = settings.raw_dir(day)
+    if collect:
+        local, world, media, report = collect_day(settings, store, net, day, now_local)
+    else:
+        local, world, media, report = (_load(raw_dir / f"{n}.json") for n in ("weather_local", "weather_world", "media", "collect"))
+        report = report or {}
+        media = media or {}
+    collected_at = datetime.fromisoformat(local["collected_at"]).astimezone(tz) if local else now_local
+    if local:
+        local["verification"] = _scorecard(settings, store, local, day)
+    candidates = {
+        section: store.candidates(section, now=collected_at, hours=hours, half_life=half_life,
+                                  limit=settings.desk(section).candidates,
+                                  interests=settings.reader.interests.get(section, []))
+        for section, (hours, half_life) in WINDOWS.items()
+    }
+    inputs = EditionInputs(settings=settings, store=store, day=day, now=collected_at, local=local,
+                           world=world, candidates=candidates)
+    return inputs, media, report
+
+
+def prepare(settings: Settings, *, day: date, collect: bool = True) -> Path:
+    """Collect the day, then write one research brief per desk for an outside researcher.
+
+    The briefs go to data/raw/<day>/briefs/<desk>.md. A researcher (the workflow runs Claude Code
+    on the owner's subscription) answers each with notes saved as data/raw/<day>/notes/<desk>.notes.md;
+    `run --no-collect` then reuses those notes and pays only for the writing."""
+    tz = ZoneInfo(settings.edition.timezone)
+    store = Store(settings.db_path)
+    net = Net(settings.user_agent())
+    try:
+        inputs, _, _ = _inputs(settings, store, net, day, datetime.now(tz), collect)
+        return write_briefs(inputs, settings.raw_dir(day))
     finally:
         store.close()
         net.close()

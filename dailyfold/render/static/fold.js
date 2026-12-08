@@ -190,9 +190,11 @@
     box.addEventListener("change", () => store.set(key, box.checked));
   });
   const feedbackUrl = paper.dataset.feedback;
-  function send(ref, value) {
+  function send(ref, value, text) {
     if (!feedbackUrl) return;
-    fetch(feedbackUrl, { method: "POST", body: JSON.stringify({ edition, ref, value, at: new Date().toISOString() }) }).catch(() => {});
+    const body = { edition, ref, value, at: new Date().toISOString() };
+    if (text) body.text = text;
+    fetch(feedbackUrl, { method: "POST", body: JSON.stringify(body) }).catch(() => {});
   }
   document.querySelectorAll("[data-fb]").forEach((b) => {
     const key = "fb:" + edition + ":" + b.dataset.fb;
@@ -203,6 +205,147 @@
       send(b.dataset.fb, b.dataset.value);
     });
   });
+  /* ---- notes for the editor: typed or spoken under each article, saved on the phone and
+     sent to a Claude Code session as a ready-made request with the article's context ---- */
+  const PROMPTS = { front: "prompts/front.md", weather: "prompts/weather_local.md", world: "prompts/weather_world.md",
+                    science: "prompts/science.md", lesson: "prompts/lesson.md", ai: "prompts/ai.md" };
+  const clean = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+  function noteContext(box) {
+    const section = box.closest("section[id]");
+    const article = box.closest("article");
+    const scope = article || section || box;
+    return {
+      section: clean(section && section.querySelector(".sec-title")) || (section ? section.id : ""),
+      sectionId: section ? section.id : "",
+      headline: article ? clean(article.querySelector(".headline")) : "",
+      kicker: article ? clean(article.querySelector(".kicker")) : "",
+      sources: [...scope.querySelectorAll(":scope .sources a")].slice(0, 3).map((a) => a.href),
+      link: location.origin + location.pathname + "#" + (article && article.id ? article.id : (section ? section.id : "")),
+    };
+  }
+  const allNotes = () => {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("df:note:")) { const n = JSON.parse(localStorage.getItem(k)); if (n && n.text) out.push(n); }
+      }
+    } catch { /* storage unavailable */ }
+    return out.sort((a, b) => (a.edition + a.order).localeCompare(b.edition + b.order));
+  };
+  function describe(n) {
+    const lines = [`Section: ${n.section}${PROMPTS[n.sectionId] ? ` (${PROMPTS[n.sectionId]})` : ""}`];
+    if (n.headline) lines.push(`Article: "${n.headline}"${n.kicker ? ` [${n.kicker}]` : ""}`);
+    const vote = store.get("fb:" + n.edition + ":" + n.ref, null);
+    if (vote) lines.push(`Reaction: ${vote === "more" ? "more like this" : "less of this"}`);
+    if (n.sources && n.sources.length) lines.push(`Sources: ${n.sources.join(" ")}`);
+    lines.push(`Page: ${n.link}`);
+    lines.push(`Note: ${n.text}`);
+    return lines.join("\n");
+  }
+  function request(list) {
+    const editions = [...new Set(list.map((n) => n.edition))].join(", ");
+    return `Reader feedback on The Daily Fold (edition ${editions}). Please change the paper's prompts, templates or code so future editions reflect it, and explain what you changed.\n\n`
+      + list.map(describe).join("\n\n");
+  }
+  async function deliver(text, status) {
+    try {
+      if (navigator.share) { await navigator.share({ title: "Daily Fold feedback", text }); status.textContent = "Shared"; return; }
+    } catch (err) { if (err && err.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied: paste it into Claude"; }
+    catch { window.prompt("Copy this and paste it into Claude:", text); }
+  }
+  const panel = document.querySelector("[data-notes-panel]");
+  function refreshPanel() {
+    if (!panel) return;
+    const list = allNotes();
+    panel.hidden = list.length === 0;
+    const ol = panel.querySelector("[data-notes-list]");
+    ol.replaceChildren(...list.map((n) => {
+      const li = document.createElement("li");
+      const b = document.createElement("b");
+      b.textContent = n.headline || n.section;
+      const meta = document.createElement("span");
+      meta.className = "meta";
+      meta.textContent = n.headline ? ` ${n.section} · ${n.edition}` : ` ${n.edition}`;
+      const p = document.createElement("p");
+      p.textContent = n.text;
+      li.append(b, meta, p);
+      return li;
+    }));
+  }
+  if (panel) {
+    const status = panel.querySelector("[data-notes-status]");
+    panel.querySelector("[data-notes-send]").addEventListener("click", () => deliver(request(allNotes()), status));
+    panel.querySelector("[data-notes-clear]").addEventListener("click", () => {
+      if (!window.confirm("Clear every saved note on this phone?")) return;
+      allNotes().forEach((n) => { try { localStorage.removeItem("df:note:" + n.edition + ":" + n.ref); } catch { /* ignore */ } });
+      document.querySelectorAll("[data-note]").forEach((t) => { t.value = ""; t.dispatchEvent(new Event("input")); });
+      refreshPanel();
+    });
+  }
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let order = 0;
+  document.querySelectorAll("[data-fb-box]").forEach((box) => {
+    const ref = box.dataset.fbBox;
+    const key = "note:" + edition + ":" + ref;
+    const area = box.querySelector("[data-note]");
+    const actions = box.querySelector(".fb-actions");
+    const save = box.querySelector("[data-note-save]");
+    const sendBtn = box.querySelector("[data-note-send]");
+    const status = box.querySelector(".fb-status");
+    const mic = box.querySelector("[data-mic]");
+    const myOrder = String(order += 1).padStart(3, "0");
+    const grow = () => { area.style.height = "auto"; area.style.height = area.scrollHeight + 2 + "px"; };
+    const saved = store.get(key, null);
+    if (saved && saved.text) { area.value = saved.text; actions.hidden = false; sendBtn.hidden = false; status.textContent = "Saved"; }
+    area.addEventListener("input", () => {
+      grow();
+      const current = (store.get(key, null) || {}).text || "";
+      actions.hidden = !area.value.trim() && !current;
+      if (area.value.trim() !== current) status.textContent = "";
+    });
+    area.addEventListener("focus", grow);
+    save.addEventListener("click", () => {
+      const text = area.value.trim();
+      if (!text) { try { localStorage.removeItem("df:" + key); } catch { /* ignore */ } status.textContent = "Removed"; sendBtn.hidden = true; refreshPanel(); return; }
+      store.set(key, { ref, edition, order: myOrder, text, at: new Date().toISOString(), ...noteContext(box) });
+      status.textContent = "Saved";
+      sendBtn.hidden = false;
+      send(ref, "note", text);
+      refreshPanel();
+    });
+    sendBtn.addEventListener("click", () => {
+      const n = store.get(key, null);
+      if (n) deliver(request([n]), status);
+    });
+    if (Speech && mic) {
+      mic.hidden = false;
+      let rec = null;
+      mic.addEventListener("click", () => {
+        if (rec) { rec.stop(); return; }
+        rec = new Speech();
+        rec.lang = document.documentElement.lang || "en-US";
+        rec.interimResults = true;
+        rec.continuous = true;
+        const before = area.value.trim();
+        rec.onresult = (ev) => {
+          const said = [...ev.results].map((r) => r[0].transcript).join(" ").trim();
+          area.value = (before ? before + " " : "") + said;
+          area.dispatchEvent(new Event("input"));
+        };
+        const end = () => { rec = null; mic.setAttribute("aria-pressed", "false"); status.textContent = area.value.trim() ? "Tap Save note to keep it" : ""; };
+        rec.onend = end;
+        rec.onerror = (ev) => { status.textContent = ev.error === "not-allowed" ? "Microphone blocked: use the keyboard's mic" : ""; end(); };
+        mic.setAttribute("aria-pressed", "true");
+        status.textContent = "Listening… tap the mic to stop";
+        actions.hidden = false;
+        rec.start();
+      });
+    }
+  });
+  refreshPanel();
+
   document.querySelectorAll("[data-done]").forEach((b) => {
     const key = "done:" + edition + ":" + b.dataset.done;
     const mark = (on) => { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Lesson complete" : "Mark lesson complete"; };
