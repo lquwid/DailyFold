@@ -6,12 +6,17 @@ import logging
 import time
 from pathlib import Path
 
+from ..costs import desk_costs, plan
 from ..models import SECTION_MODELS
 from .context import BUILDERS, EditionInputs
 from .fallbacks import FALLBACKS
 from .providers import Provider, Usage
 
 log = logging.getLogger(__name__)
+
+
+class BudgetReached(Exception):
+    """The per-issue cap leaves too little to write this desk; use its digest."""
 
 ORDER = ["weather_local", "weather_world", "science", "ai", "lesson", "front"]
 
@@ -49,22 +54,30 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
             "date": inp.day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
     total = Usage()
     report = []
-    for key in ORDER:
+    cap = s.llm.budget_usd
+    steps, _ = plan(s)
+    desks = list(steps)
+    costs = {key: desk_costs(s, key) for key in desks}
+    for i, key in enumerate(desks):
         cfg = s.desk(key)
-        if not cfg.enabled:
-            continue
         started, usage, notes, status = time.time(), Usage(), "", "ok"
+        # The plan reserves writing for every desk and hands research out by priority. Real
+        # costs drift from the estimates, so re-check the actual spend before each step.
+        write_cost, research_cost = costs[key]
+        reserve = sum(costs[k][0] for k in desks[i:] if steps[k] != "digest")
         try:
+            if steps[key] == "digest" or total.cost_usd + write_cost > cap:
+                raise BudgetReached(f"budget reached (${total.cost_usd:.2f} of ${cap:.2f})")
             context = BUILDERS[key](inp)
             research_system, write_system = load_prompts(s.root, key, fill)
             effort = cfg.effort or s.llm.effort
             if cfg.research and provider.can_research:
-                if total.cost_usd < s.llm.budget_usd:
+                if steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
                     notes = provider.research(key, research_system, user_prompt(context, RESEARCH_TASK),
                                               max_searches=cfg.max_searches, max_fetches=cfg.max_fetches,
                                               effort=effort, model=cfg.model, usage=usage)
                 else:
-                    status = "ok (research skipped: budget reached)"
+                    status = "ok (research skipped to stay under the cap)"
             result = provider.write(key, write_system, user_prompt(context, WRITE_TASK, notes),
                                     SECTION_MODELS[key], effort=effort, model=cfg.model,
                                     max_tokens=cfg.max_tokens, usage=usage)

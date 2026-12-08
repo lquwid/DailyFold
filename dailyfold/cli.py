@@ -11,7 +11,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from .config import load_settings
-from .costs import BLURBS, ORDER, PRESETS, actual, estimate
+from .costs import BLURBS, ORDER, PRESETS, actual, estimate, plan
 from .net import Net
 from .pipeline import collect_day, edition_date, is_due, render, run
 from .store import Store
@@ -122,7 +122,13 @@ def _cost(args, current) -> None:
         print(f"  {name:<10}" + "".join(f"{est.get(d, 0):>10.2f}" for d in desks) + f"{total:>9.2f}{total * 30:>9.0f}{mark}")
     print("\n  " + "\n  ".join(f"{k:<9} {v}" for k, v in BLURBS.items()))
     cap = current.llm.budget_usd
-    print(f"\nYour cap: ${cap:.2f} per issue (llm.budget_usd). Desks after the cap is reached fall back to digests.")
+    print(f"\nYour cap: ${cap:.2f} per issue (llm.budget_usd), with preset {current.llm.preset}.")
+    if current.llm.provider == "anthropic":
+        steps, spent = plan(current)
+        print("Writing every section is reserved first; research goes to AI, science, lesson, world, local in that order.")
+        for desk, step in steps.items():
+            print(f"  {desk:<14} {step}")
+        print(f"  {'expected':<14} ${spent:.2f}   (if the cap runs out anyway, the rest become digests)")
     past = actual(current.editions_dir)
     if past:
         print("\nWhat recent researched issues actually cost:")

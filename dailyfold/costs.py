@@ -62,6 +62,9 @@ def apply_preset(raw: dict, preset: str | None = None) -> dict:
     merged.setdefault("llm", {})["preset"] = name
     if preset:  # a preset chosen on the command line beats the file's model and limits too
         merged = _merge(merged, PRESETS[name])
+        cap = (raw.get("llm") or {}).get("budget_usd")
+        if cap is not None:  # ...but never a spending cap you set yourself
+            merged["llm"]["budget_usd"] = min(float(cap), merged["llm"].get("budget_usd", cap))
     return merged
 
 
@@ -90,6 +93,43 @@ def estimate_desk(desk: str, model: str, effort: str, searches: int, fetches: in
     write_in = context + (_NOTES if research else 0) + 2_000
     cost += write_in * p_in / 1e6 + (_WRITE_OUT.get(desk, 3_000) + 2 * think) * p_out / 1e6
     return cost
+
+
+def desk_costs(settings, desk: str) -> tuple[float, float]:
+    """(cost to write the desk without research, extra cost if it researches first)."""
+    if settings.llm.provider != "anthropic":
+        return 0.0, 0.0
+    d = settings.desk(desk)
+    args = (desk, d.model or settings.llm.model, d.effort or settings.llm.effort, d.max_searches, d.max_fetches)
+    write = estimate_desk(*args, research=False)
+    return write, (estimate_desk(*args, research=True) - write) if d.research else 0.0
+
+
+# When the cap can't pay for every desk's research, these get it first.
+RESEARCH_PRIORITY = ["ai", "science", "lesson", "weather_world", "weather_local"]
+
+
+def plan(settings) -> tuple[dict[str, str], float]:
+    """What each desk will do under llm.budget_usd if real costs match the estimates, and the total.
+
+    Writing every section is reserved first (the latest desks lose it first if even that
+    doesn't fit); research then goes to desks in RESEARCH_PRIORITY order while money is left.
+    The editor follows this plan and re-checks the real spend before each step."""
+    desks = [k for k in ORDER if settings.desk(k).enabled]
+    costs = {k: desk_costs(settings, k) for k in desks}
+    cap, spent, out = settings.llm.budget_usd, 0.0, {}
+    for k in desks:
+        if spent + costs[k][0] <= cap:
+            out[k], spent = "write", spent + costs[k][0]
+        else:
+            out[k] = "digest"
+    for k in sorted(desks, key=lambda d: RESEARCH_PRIORITY.index(d) if d in RESEARCH_PRIORITY else 99):
+        if out[k] == "write" and costs[k][1]:
+            if spent + costs[k][1] <= cap:
+                out[k], spent = "research + write", spent + costs[k][1]
+            else:
+                out[k] = "write only"
+    return {k: out[k] for k in desks}, spent
 
 
 def estimate(settings) -> dict[str, float]:

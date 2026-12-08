@@ -90,7 +90,7 @@ reader:
 #   deluxe    ~$6.60  Opus at high effort, deep research
 # Try one for a single run with:  python -m dailyfold --preset lean run
 llm:
-  preset: standard
+  preset: lean
   provider: anthropic        # anthropic | fixtures | none (digest only) | custom (wire your own)
   fallbacks: true            # server-side refusal fallback ("default" routing)
   web_search_tool: web_search_20260209
@@ -100,7 +100,8 @@ llm:
   # Anything below overrides the preset:
   # model: claude-opus-5-5
   # effort: medium           # low | medium | high
-  # budget_usd: 1.50         # per-issue cap: once spent, remaining desks fall back to digests
+  budget_usd: 1.00           # hard per-issue cap. Writing every section is reserved first;
+                             # research uses what is left; past the cap, sections become digests
 
 # One desk per section. The preset sets each desk's research limits; override one here, e.g.
 #   ai: {max_searches: 10, max_fetches: 10, model: claude-opus-5-5}

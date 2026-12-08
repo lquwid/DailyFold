@@ -65,8 +65,11 @@ The estimates are rough; after a few real issues the same command also shows wha
 | `deluxe` | $6.60 | Opus at high effort, deep research |
 
 Try a preset for one run with `python -m dailyfold --preset lean run`. Anything set in `config.yaml`
-(a model, an effort, one desk's `max_searches`) overrides the preset. `llm.budget_usd` is a per-issue
-cap: once it's spent, the remaining desks are built from their sources.
+(a model, an effort, one desk's `max_searches`) overrides the preset. `llm.budget_usd` is a firm
+per-issue cap that a preset never raises. Writing every section is reserved first; research then
+goes to AI, science, the lesson, world weather and local weather, in that order, while money is left.
+Before each step the real spend is checked, and a section that no longer fits becomes a digest.
+`python -m dailyfold cost` shows what your cap buys.
 
 ## Placeholders to fill
 
