@@ -111,16 +111,19 @@ RESEARCH_PRIORITY = ["ai", "science", "lesson", "weather_world", "weather_local"
 
 
 def plan(settings, desks: list[str] | None = None, cap: float | None = None,
-         scale: float = 1.0) -> tuple[dict[str, str], float]:
+         scale: float = 1.0, prepaid: set[str] | frozenset[str] = frozenset()) -> tuple[dict[str, str], float]:
     """What each desk will do under the cap if real costs are `scale` times the estimates.
 
     Writing every section is reserved first (the latest desks lose it first if even that
     doesn't fit); research then goes to desks in RESEARCH_PRIORITY order while money is left.
     The editor re-plans before each desk with the desks still to run, the money really left,
     and `scale` set to how far real costs have run from the estimates so far, so a dear
-    morning drops low-priority research instead of the AI desk's or the front page."""
+    morning drops low-priority research instead of the AI desk's or the front page.
+    Desks in `prepaid` already have today's research notes (bought earlier, or written by
+    Claude Code on the owner's subscription), so their research costs nothing here."""
     desks = [k for k in (desks or ORDER) if settings.desk(k).enabled]
     costs = {k: tuple(c * scale for c in desk_costs(settings, k)) for k in desks}
+    costs.update({k: (costs[k][0], 0.0) for k in prepaid if k in costs})
     cap = settings.llm.budget_usd if cap is None else cap
     spent, out = 0.0, {}
     for k in desks:

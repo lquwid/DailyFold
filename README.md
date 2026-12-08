@@ -79,6 +79,31 @@ limits hold across resumed turns and the call stops once it has used its share o
 can be overshot by at most the call in flight. Research notes are saved as soon as they arrive and
 reused by any later run for the same day, so a retry or rebuild only pays for the writing.
 
+## Research on your Claude subscription
+
+The API is pay-per-use and capped at $1 an issue, which only buys a couple of article reads per
+section. So the workflow does the research with Claude Code signed in to your Claude plan instead:
+
+1. `python -m dailyfold prep --today` collects the day and writes one research brief per section
+   to `data/raw/<day>/briefs/` (no API spend).
+2. Claude Code answers each brief with web search and web fetch and no per-story limit, reading
+   the full articles and their primary sources. The notes go to `data/raw/<day>/notes/`.
+3. `python -m dailyfold run --today --no-collect` finds the notes and pays the API only for the
+   writing (about $0.30 to $0.50), still under the $1 cap.
+
+Set it up once: on any computer with Claude Code, run `claude setup-token`, sign in, and save the
+token it prints as a repository secret named `CLAUDE_CODE_OAUTH_TOKEN` (Settings → Secrets and
+variables → Actions). Without the secret, the workflow researches through the API as before. Any
+section whose subscription research fails (a usage limit, a timeout) falls back to the API too.
+
+The research counts against the same usage limits as your chats (a five-hour and a weekly limit)
+and uses Sonnet to stretch them. Anthropic's rules: Claude Code's
+[GitHub Actions](https://code.claude.com/docs/en/github-actions) and
+[authentication](https://code.claude.com/docs/en/authentication) docs describe this setup; plan
+limits assume "ordinary, individual usage" ([legal and compliance](https://code.claude.com/docs/en/legal-and-compliance));
+see also the [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) and
+[using Claude Code with Pro or Max](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan).
+
 ## From your phone
 
 - **Read:** the morning ntfy ping opens the paper; it is sent only after the site is live.
@@ -111,6 +136,7 @@ reused by any later run for the same day, so a retry or rebuild only pays for th
 | --- | --- |
 | `run [--date D \| --today] [--provider anthropic\|fixtures\|none] [--if-due \| --if-missing] [--no-notify] [--bundle] [--fragment]` | Build an edition end to end |
 | `collect [--date D]` | Gather feeds, weather and media only |
+| `prep [--date D \| --today] [--if-missing] [--no-collect]` | Collect, then write research briefs for Claude Code |
 | `sample [--live]` | Rebuild the bundled sample edition into `.sample/` |
 | `render` | Re-render the site from saved editions |
 | `serve [--port N] [--sample]` | Serve `site/` (or the sample) on your network |

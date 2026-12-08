@@ -57,7 +57,12 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
     # The cap only governs a paid provider; fixtures and digests cost nothing.
     cap = s.llm.budget_usd if provider.name == "anthropic" else float("inf")
     desks = list(plan(s, cap=cap)[0])
+    saved_notes = {key: notes_dir / f"{key}.notes.md" for key in desks} if notes_dir else {}
+    # Desks whose research is already on disk (an earlier run today, or Claude Code working on
+    # the owner's subscription before this run) only need writing.
+    prepaid = {key for key, path in saved_notes.items() if path.is_file() and path.stat().st_size}
     estimates = {key: desk_costs(s, key) for key in desks}
+    estimates.update({key: (estimates[key][0], 0.0) for key in prepaid})
     estimated_so_far = 0.0  # what the estimates said the paid steps run so far would cost
     for i, key in enumerate(desks):
         cfg = s.desk(key)
@@ -66,7 +71,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
         # have run from them so far: writing for every remaining desk stays reserved, and
         # research still goes by priority, including to desks that come later.
         scale = min(max(total.cost_usd / estimated_so_far, 0.5), 3.0) if estimated_so_far else 1.0
-        steps, _ = plan(s, desks=desks[i:], cap=cap - total.cost_usd, scale=scale)
+        steps, _ = plan(s, desks=desks[i:], cap=cap - total.cost_usd, scale=scale, prepaid=prepaid)
         costs = {k: (w * scale, r * scale) for k, (w, r) in estimates.items()}
         write_cost, research_cost = costs[key]
         reserve = sum(costs[k][0] for k in desks[i:] if steps[k] != "digest")
@@ -77,12 +82,13 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
             context = BUILDERS[key](inp)
             research_system, write_system = load_prompts(s.root, key, fill)
             effort = cfg.effort or s.llm.effort
-            saved = notes_dir / f"{key}.notes.md" if notes_dir else None
-            if cfg.research and provider.can_research:
-                if saved and saved.exists() and saved.stat().st_size:
-                    # An earlier run today already paid for this research; don't buy it twice.
-                    notes, status = saved.read_text(encoding="utf-8"), "ok (reused today's research notes)"
-                elif steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
+            saved = saved_notes.get(key)
+            if key in prepaid:
+                # Today's research is already done; don't buy it twice. Used even by desks
+                # the preset doesn't research, since it costs nothing more than the writing.
+                notes, status = saved.read_text(encoding="utf-8"), "ok (used today's saved research notes)"
+            elif cfg.research and provider.can_research:
+                if steps[key] == "research + write" and total.cost_usd + reserve + research_cost <= cap:
                     log.info("desk %s: researching", key)
                     estimated_so_far += estimates[key][1]
                     notes = provider.research(key, research_system, user_prompt(context, RESEARCH_TASK),
@@ -114,3 +120,45 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
                        **usage.as_dict()})
         log.info("desk %-13s %s (%.1fs, $%.3f)", key, status, time.time() - started, usage.cost_usd)
     return {"usage": total.as_dict(), "desks": report}
+
+
+# Desks an outside researcher can work for; the front page is written from the other sections.
+BRIEF_DESKS = ["weather_local", "weather_world", "science", "ai", "lesson"]
+
+BRIEF_HOW = """# How to work today
+You are doing this desk's research as Claude Code, with web search and web fetch. There is no
+per-story limit on searching or fetching today, so do the research properly: for every story you
+pick, open the article itself and the primary source behind it (the paper, preprint, agency page,
+release notes or documentation), and note what it actually says. Drop a story rather than pass on
+a guess. Don't edit files or run commands.
+
+Reply with the notes only, as markdown: no preamble, no sign-off. Your reply is saved as-is and
+handed to the writer, who has the same context below and can cite only URLs that appear in the
+context or in your notes."""
+
+
+def write_briefs(inp: EditionInputs, raw_dir: Path) -> Path:
+    """One self-contained research brief per desk: instructions, today's context and the task."""
+    s = inp.settings
+    loc = s.reader.location
+    fill = {"title": s.edition.title, "place": f"{loc.name}, {loc.region}", "timezone": s.edition.timezone,
+            "date": inp.day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
+    out = raw_dir / "briefs"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.md"):
+        old.unlink()
+    for key in BRIEF_DESKS:
+        if not s.desk(key).enabled:
+            continue
+        if (raw_dir / "notes" / f"{key}.notes.md").is_file():
+            log.info("desk %s already has today's notes; no brief", key)
+            continue
+        try:
+            context = BUILDERS[key](inp)
+        except Exception as exc:
+            log.warning("no brief for %s: %s", key, exc)
+            continue
+        research_system, _ = load_prompts(s.root, key, fill)
+        (out / f"{key}.md").write_text(
+            f"{research_system}\n\n{BRIEF_HOW}\n\n{user_prompt(context, RESEARCH_TASK)}\n", encoding="utf-8")
+    return out
