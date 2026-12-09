@@ -15,8 +15,10 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
   brief per desk, Claude Code (signed in with the `CLAUDE_CODE_OAUTH_TOKEN` secret, never an API key)
   answers each with notes, and the API only writes. Keep `ANTHROPIC_API_KEY` out of that step, or it
   bills the API.
-- **Spending is capped at $1 per issue** (`llm.budget_usd` in `config.yaml`) with the `standard` preset.
-  Don't raise the cap, switch to a pricier preset or model, or raise research limits unless asked.
+- **Spending is capped.** There are three options (presets in `dailyfold/costs.py`): `free` ($0),
+  `standard` (in use, about $0.50, at most $0.60) and `plus` (about $1, at most $1). `llm.budget_usd`
+  in `config.yaml` ($1) is a ceiling over all of them. Don't raise a cap or the ceiling, switch to a
+  pricier option or model, or add API research unless asked.
   When asked, report the new cost (see Check your work).
 - **Don't commit `data/`.** The workflow commits each day's paper and backlog there. `site/`, `dist/`,
   `.sample/`, `data/raw/` and `.env` are build output or private and are gitignored.
@@ -29,7 +31,7 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
 | To change | Edit |
 |---|---|
 | Reader's interests, cities, lesson level, tech owned | `config.yaml` → `reader:` |
-| Cost: preset, per-issue cap | `config.yaml` → `llm:` (`preset`, `budget_usd`); presets are defined in `dailyfold/costs.py` |
+| Cost: which option, the ceiling | `config.yaml` → `llm:` (`preset`, `budget_usd`); the options are defined in `dailyfold/costs.py` |
 | One section's research depth, model, effort | `config.yaml` → `desks:`, e.g. `ai: {max_searches: 4}` |
 | News sources | `config.yaml` → `feeds:` (`enabled: false` mutes one) |
 | Tone, and what each section covers | `prompts/editorial.md` (all desks), `prompts/<section>.md` (`## Research` and `## Write` parts) |

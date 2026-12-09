@@ -12,7 +12,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from .config import load_settings
-from .costs import BLURBS, ORDER, PRESETS, actual, estimate, plan
+from .costs import BLURBS, ORDER, PRESETS, actual, desk_costs, plan
 from .deliver.notify import notify_edition, send_test
 from .net import Net
 from .pipeline import collect_day, edition_date, is_due, prepare, render, run
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         briefs = prepare(settings, day=day, collect=not args.no_collect)
         names = sorted(p.stem for p in briefs.glob("*.md"))
         print(f"briefs for {day}: {', '.join(names) or 'none needed'}", file=sys.stderr)
-        print(briefs)  # the only line on stdout, for the workflow
+        print(briefs if names else "")  # the only line on stdout, for the workflow: empty means no research
         return 0
 
     if args.command == "collect":
@@ -162,33 +162,39 @@ def main(argv: list[str] | None = None) -> int:
 
 def _cost(args, current) -> None:
     desks = ORDER
-    print("Estimated cost per issue (USD). Rough: real runs vary with how much each desk reads.\n")
-    print(f"  {'preset':<10}" + "".join(f"{d.replace('weather_', 'wx_'):>10}" for d in desks) + f"{'issue':>9}{'month':>9}")
+    print("Estimated API cost per issue (USD), with research done on your Claude subscription so the API\n"
+          "only writes. Rough and on the high side: compare with real issues at the bottom.\n")
+    print(f"  {'option':<10}" + "".join(f"{d.replace('weather_', 'wx_'):>10}" for d in desks)
+          + f"{'issue':>9}{'month':>9}{'cap':>8}")
     for name in PRESETS:
         s = load_settings(args.config, name)
-        est = estimate(s)
+        steps, _ = plan(s, prepaid=set(ORDER))
+        est = {d: desk_costs(s, d)[0] if steps.get(d, "").endswith("write") else 0.0 for d in desks}
         total = sum(est.values())
         mark = " <- yours" if name == current.llm.preset else ""
-        print(f"  {name:<10}" + "".join(f"{est.get(d, 0):>10.2f}" for d in desks) + f"{total:>9.2f}{total * 30:>9.0f}{mark}")
+        print(f"  {name:<10}" + "".join(f"{est.get(d, 0):>10.2f}" for d in desks)
+              + f"{total:>9.2f}{total * 30:>9.0f}{s.llm.budget_usd:>8.2f}{mark}")
     print("\n  " + "\n  ".join(f"{k:<9} {v}" for k, v in BLURBS.items()))
     cap = current.llm.budget_usd
-    print(f"\nYour cap: ${cap:.2f} per issue (llm.budget_usd), with preset {current.llm.preset}.")
+    print(f"\nYou use {current.llm.preset}, capped at ${cap:.2f} per issue.")
     if current.llm.provider == "anthropic":
-        steps, spent = plan(current)
-        print("Writing every section is reserved first; research goes to AI, science, lesson, world, local in that order.")
-        for desk, step in steps.items():
-            print(f"  {desk:<14} {step}")
-        print(f"  {'expected':<14} ${spent:.2f}   (if the cap runs out anyway, the rest become digests)")
         _, writing = plan(current, prepaid=set(ORDER))
-        print(f"With research done by Claude Code on your subscription (CLAUDE_CODE_OAUTH_TOKEN set), the API\n"
-              f"only writes: about ${writing:.2f} per issue, and every section gets full research.")
+        print(f"Normal run: Claude Code researches every section on your subscription; the API writes, about ${writing:.2f}.")
+        steps, spent = plan(current)
+        if any(step == "research + write" for step in steps.values()):
+            print("If subscription research fails, the API researches with what the cap leaves after writing:")
+            for desk, step in steps.items():
+                print(f"  {desk:<14} {step}")
+            print(f"  {'expected':<14} ${spent:.2f}   (if the cap runs out anyway, the rest become digests)")
+        else:
+            print("A section whose subscription research fails is written from its feed summaries, as short briefs.")
     past = actual(current.editions_dir)
     if past:
-        print("\nWhat recent researched issues actually cost:")
+        print("\nWhat recent issues actually cost:")
         for row in past:
             parts = "  ".join(f"{d}: ${c:.2f}" for d, c in row["desks"].items())
             print(f"  {row['date']}  ${row['total']:.2f}  ({row['model']})  {parts}")
-    print("\nChange it: set llm.preset in config.yaml, or try one run with  python -m dailyfold --preset lean run")
+    print("\nChange it: set llm.preset in config.yaml, or pick an option when you start the workflow.")
 
 
 def _report(result: dict) -> None:

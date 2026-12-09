@@ -13,36 +13,39 @@ from .research.providers import WEB_SEARCH_USD, price
 
 ORDER = ["weather_local", "weather_world", "science", "ai", "lesson", "front"]
 
-# (max_searches, max_fetches, candidates) per desk; 0 searches and fetches means no research.
-_LEAN = {"weather_local": (0, 0, 0), "weather_world": (1, 1, 12), "science": (2, 2, 20),
-         "ai": (2, 2, 20), "lesson": (1, 1, 0)}
-_STANDARD = {"weather_local": (1, 1, 0), "weather_world": (3, 2, 18), "science": (4, 3, 30),
-             "ai": (4, 4, 30), "lesson": (2, 2, 0)}
-_DELUXE = {"weather_local": (3, 3, 0), "weather_world": (6, 4, 25), "science": (6, 8, 40),
-           "ai": (8, 8, 40), "lesson": (4, 4, 0)}
+# Research runs on the owner's Claude subscription (Claude Code in the workflow), so in every
+# option the API only writes. A section whose subscription research failed is written from its
+# feed summaries and data, as short briefs. To let the API research instead, raise the cap and
+# give that desk limits in config.yaml, e.g.  desks: {ai: {research: true, max_searches: 4, max_fetches: 4}}
+# Candidate stories each desk chooses from:
+_CANDIDATES = {"weather_world": 18, "science": 30, "ai": 30}
 
 
-def _desks(limits: dict, **extra: dict) -> dict:
-    out = {}
-    for desk, (searches, fetches, candidates) in limits.items():
-        out[desk] = {"research": bool(searches or fetches), "max_searches": searches, "max_fetches": fetches,
-                     **({"candidates": candidates} if candidates else {}), **extra.get(desk, {})}
-    out["front"] = {"research": False, "effort": "medium", "max_tokens": 8000}
+def _desks(**extra: dict) -> dict:
+    out = {desk: {"research": False, "max_searches": 0, "max_fetches": 0,
+                  **({"candidates": _CANDIDATES[desk]} if desk in _CANDIDATES else {}), **extra.get(desk, {})}
+           for desk in ["weather_local", "weather_world", "science", "ai", "lesson"]}
+    out["front"] = {"research": False, "effort": "medium", "max_tokens": 8000, **extra.get("front", {})}
     return out
 
 
+# The extra 50 cents in `plus` buys a better writer where judgment matters most: Opus at high
+# effort for the science and AI stories (reading the notes right, picking what matters), the
+# lesson (rigor and clear explanation) and the front page (choosing the lead, tying sections
+# together). The two weather sections are mostly data, so they stay on Sonnet.
+_OPUS = {"model": "claude-opus-5-5", "effort": "high"}
 PRESETS: dict[str, dict] = {
-    "digest": {"llm": {"provider": "none", "budget_usd": 0.0}},
-    "lean": {"llm": {"model": "claude-sonnet-5-5", "effort": "medium", "budget_usd": 1.50}, "desks": _desks(_LEAN)},
-    "standard": {"llm": {"model": "claude-sonnet-5-5", "effort": "medium", "budget_usd": 2.50},
-                 "desks": _desks(_STANDARD, ai={"effort": "high"})},
-    "deluxe": {"llm": {"model": "claude-opus-5-5", "effort": "high", "budget_usd": 7.50}, "desks": _desks(_DELUXE)},
+    "free": {"llm": {"provider": "none", "budget_usd": 0.0}},
+    "standard": {"llm": {"model": "claude-sonnet-5-5", "effort": "medium", "budget_usd": 0.60},
+                 "desks": _desks(ai={"effort": "high"})},
+    "plus": {"llm": {"model": "claude-sonnet-5-5", "effort": "medium", "budget_usd": 1.00},
+             "desks": _desks(science=_OPUS, ai=_OPUS, lesson=_OPUS,
+                             front={**_OPUS, "max_tokens": 12000})},
 }
 BLURBS = {
-    "digest": "No Claude: sections are assembled straight from their sources.",
-    "lean": "Sonnet, light research. Good stories, shorter lesson research, simpler builds.",
-    "standard": "Sonnet, solid research; the AI desk thinks harder. The recommended default.",
-    "deluxe": "Opus at high effort with deep research. The best paper, at several times the price.",
+    "free": "No API: every section is assembled straight from its sources and data.",
+    "standard": "Sonnet writes every section from the subscription's research; the AI desk thinks harder.",
+    "plus": "Opus at high effort writes science, AI, the lesson and the front page; Sonnet does weather.",
 }
 
 
@@ -62,9 +65,12 @@ def apply_preset(raw: dict, preset: str | None = None) -> dict:
     merged.setdefault("llm", {})["preset"] = name
     if preset:  # a preset chosen on the command line beats the file's model and limits too
         merged = _merge(merged, PRESETS[name])
-        cap = (raw.get("llm") or {}).get("budget_usd")
-        if cap is not None:  # ...but never a spending cap you set yourself
-            merged["llm"]["budget_usd"] = min(float(cap), merged["llm"].get("budget_usd", cap))
+    # Each preset spends at most its own cap; llm.budget_usd in config.yaml is a ceiling over all
+    # of them, so it can lower a preset's cap but never raise it.
+    own = PRESETS[name]["llm"].get("budget_usd")
+    ceiling = (raw.get("llm") or {}).get("budget_usd")
+    if own is not None:
+        merged["llm"]["budget_usd"] = own if ceiling is None else min(float(ceiling), own)
     return merged
 
 

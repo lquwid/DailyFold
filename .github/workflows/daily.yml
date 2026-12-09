@@ -15,9 +15,9 @@ on:
         type: boolean
         default: false
       preset:
-        description: "Cost preset for this run (config = what config.yaml says)"
+        description: "Option for this run: free ($0), standard (~50c), plus (~$1); config = config.yaml's"
         type: choice
-        options: [config, digest, lean, standard]
+        options: [config, free, standard, plus]
         default: config
 
 permissions:
@@ -72,14 +72,17 @@ jobs:
         id: prep
         env:
           REBUILD: ${{ inputs.rebuild }}
+          PRESET: ${{ inputs.preset }}
         run: |
+          opts="-v"
+          if [ -n "$PRESET" ] && [ "$PRESET" != "config" ]; then opts="$opts --preset $PRESET"; fi
           flags="--today"
           if [ "$REBUILD" != "true" ]; then flags="$flags --if-missing"; fi
-          echo "briefs=$(python -m dailyfold -v prep $flags)" >> "$GITHUB_OUTPUT"
+          echo "briefs=$(python -m dailyfold $opts prep $flags)" >> "$GITHUB_OUTPUT"
 
       # Claude Code reads the full articles for every section on the subscription's usage, not
       # the API's. Each desk's notes are saved where the build step looks for them; a desk that
-      # fails here (usage limit, timeout) is simply researched through the API under the $1 cap.
+      # fails here (usage limit, timeout) is researched through the API if the cap has room.
       - name: Research on the Claude subscription
         if: steps.prep.outputs.briefs != '' && env.HAS_SUBSCRIPTION == 'true'
         continue-on-error: true
