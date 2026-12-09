@@ -154,6 +154,9 @@ def write_briefs(inp: EditionInputs, raw_dir: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.md"):
         old.unlink()
+    if s.llm.provider != "anthropic":  # the free option writes nothing, so research would go unused
+        log.info("llm.provider is %s; no research briefs", s.llm.provider)
+        return out
     for key in BRIEF_DESKS:
         if not s.desk(key).enabled:
             continue

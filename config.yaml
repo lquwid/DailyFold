@@ -82,19 +82,18 @@ reader:
       take under two hours, run on hardware already owned, and keep personal data local
       where possible.
 
-# How much Claude does, and so what an issue costs. Research runs first on your Claude
-# subscription (Claude Code, the CLAUDE_CODE_OAUTH_TOKEN secret), so the API normally only writes:
-# about $0.50 an issue with any Sonnet preset. The preset's research limits below only matter
-# when subscription research fails and the API researches instead, under the cap.
-# Full API prices per issue (`python -m dailyfold cost` prints the current estimates):
-#   digest    $0      no Claude: sections straight from their sources
-#   lean      ~$1.10  Sonnet, light research; no research for local weather
-#   standard  ~$1.75  Sonnet, solid research; AI desk thinks harder (in use, capped at $1 below)
-#   deluxe    ~$6.25  Opus at high effort, deep research
-# Try one for a single run with:  python -m dailyfold --preset lean run
+# How much Claude does, and so what an issue costs. Three options:
+#   free      $0      no API: every section straight from its sources and data
+#   standard  ~$0.50  Sonnet writes every section (spends at most $0.60)
+#   plus      ~$1.00  Opus writes science, AI, the lesson and the front page; Sonnet does weather
+#                     (spends at most $1.00)
+# Research runs on your Claude subscription in every paid option (Claude Code, the
+# CLAUDE_CODE_OAUTH_TOKEN secret), so the API only writes. `python -m dailyfold cost` prints the
+# current estimates. Pick one for a single run when you start the workflow, or with
+#   python -m dailyfold --preset plus run
 llm:
   preset: standard
-  provider: anthropic        # anthropic | fixtures | none (digest only) | custom (wire your own)
+  provider: anthropic        # anthropic | fixtures | none (the free option) | custom (wire your own)
   fallbacks: true            # server-side refusal fallback ("default" routing)
   web_search_tool: web_search_20260318
   web_fetch_tool: web_fetch_20260318
@@ -103,8 +102,9 @@ llm:
   # Anything below overrides the preset:
   # model: claude-opus-5-5
   # effort: medium           # low | medium | high
-  budget_usd: 1.00           # hard per-issue cap. Writing every section is reserved first;
-                             # research uses what is left; past the cap, sections become digests
+  budget_usd: 1.00           # ceiling over every option: an option spends at most its own cap
+                             # or this, whichever is lower. Writing every section is reserved
+                             # first; past the cap, sections become digests
 
 # One desk per section. The preset sets each desk's research limits; override one here, e.g.
 #   ai: {max_searches: 10, max_fetches: 10, model: claude-opus-5-5}

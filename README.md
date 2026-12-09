@@ -59,45 +59,47 @@ The sample keeps its own backlog in `.sample/`, so it never appears in (or skews
 
 ## Costs
 
-Pick a preset with `llm.preset` in `config.yaml`, and run `python -m dailyfold cost` to compare them.
-The estimates are rough; after a few real issues the same command also shows what yours actually cost.
+There are three options. Pick one with `llm.preset` in `config.yaml`, or for a single run when you
+start the workflow. In both paid options Claude Code researches every section on your Claude
+subscription (below) and the API only writes.
 
-| Preset | About per issue | What you get |
-| --- | --- | --- |
-| `digest` | $0 | No Claude: sections straight from their sources |
-| `lean` | $1.10 | Sonnet, light research |
-| `standard` (in use, capped at $1) | $1.75 | Sonnet, solid research; the AI desk thinks harder |
-| `deluxe` | $6.25 | Opus at high effort, deep research |
+| Option | About per issue | Spends at most | What you get |
+| --- | --- | --- | --- |
+| `free` | $0 | $0 | No API: every section straight from its sources and data |
+| `standard` (in use) | $0.50 | $0.60 | Sonnet writes every section; the AI section thinks harder |
+| `plus` | $1.00 | $1.00 | Opus at high effort writes science, AI, the lesson and the front page |
 
-These are full API prices. With research on your Claude subscription (below), the API only writes,
-about $0.50 an issue with `standard`, and the cap never bites unless that research fails.
+What the extra 50 cents in `plus` buys: with the research already paid for by your subscription,
+the money goes where a better writer changes the paper most. Science and AI turn long notes into a
+few stories and must get the details right; the lesson needs rigor and clear explanation; the front
+page picks the lead and ties the sections together. The weather sections are mostly data, so they
+stay on Sonnet.
 
-Try a preset for one run with `python -m dailyfold --preset lean run`. Anything set in `config.yaml`
-(a model, an effort, one desk's `max_searches`) overrides the preset. `llm.budget_usd` is a firm
-per-issue cap that a preset never raises. Writing every section is reserved first; research then
-goes to AI, science, the lesson, world weather and local weather, in that order, while money is left.
-Before each step the real spend is checked, and a section that no longer fits becomes a digest.
-`python -m dailyfold cost` shows what your cap buys. Within one research call, the search and fetch
-limits hold across resumed turns and the call stops once it has used its share of the cap, so the cap
-can be overshot by at most the call in flight. Research notes are saved as soon as they arrive and
-reused by any later run for the same day, so a retry or rebuild only pays for the writing.
+`python -m dailyfold cost` shows the estimates (rough, and on the high side) and, after a few real
+issues, what yours actually cost. `llm.budget_usd` in `config.yaml` ($1) is a ceiling over every
+option: it can lower an option's cap but never raise it. Writing every section is reserved first;
+before each section the real spend is checked, and one that no longer fits becomes a digest. A
+section whose subscription research failed is written from its feed summaries, as short briefs. To
+let the API research it instead, raise the cap and give that desk limits, e.g.
+`desks: {ai: {research: true, max_searches: 4, max_fetches: 4}}`. Research notes are saved and reused
+by any later run for the same day, so a retry or rebuild only pays for the writing.
 
 ## Research on your Claude subscription
 
-The API is pay-per-use and capped at $1 an issue, which only buys a couple of article reads per
-section. So the workflow does the research with Claude Code signed in to your Claude plan instead:
+Research through the API costs extra for every article read, so the workflow does the research with
+Claude Code signed in to your Claude plan instead:
 
 1. `python -m dailyfold prep --today` collects the day and writes one research brief per section
    to `data/raw/<day>/briefs/` (no API spend).
 2. Claude Code answers each brief with web search and web fetch and no per-story limit, reading
    the full articles and their primary sources. The notes go to `data/raw/<day>/notes/`.
 3. `python -m dailyfold run --today --no-collect` finds the notes and pays the API only for the
-   writing (about $0.30 to $0.50), still under the $1 cap.
+   writing.
 
 Set it up once: on any computer with Claude Code, run `claude setup-token`, sign in, and save the
 token it prints as a repository secret named `CLAUDE_CODE_OAUTH_TOKEN` (Settings → Secrets and
-variables → Actions). Without the secret, the workflow researches through the API as before. Any
-section whose subscription research fails (a usage limit, a timeout) falls back to the API too.
+variables → Actions). Without the secret, or when a section's research fails (a usage limit, a
+timeout), that section is written from its feed summaries. The `free` option skips this step.
 
 The research counts against the same usage limits as your chats (a five-hour and a weekly limit)
 and uses Sonnet to stretch them. Anthropic's rules: Claude Code's
@@ -112,8 +114,8 @@ see also the [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) an
 - **Read:** the morning ntfy ping opens the paper; it is sent only after the site is live.
 - **Build now:** in the GitHub app, open the repository → **Actions** → **Daily edition** → **Run workflow**.
   A manual run builds *today's* paper and skips if it already exists, unless you tick **rebuild**
-  (which pays for the writing again, but reuses the day's research). You can also pick a cheaper preset
-  for that run. The ping arrives when it's done (about 10 minutes).
+  (which pays for the writing again, but reuses the day's research). You can also pick an option (free,
+  standard, plus) for that run. The ping arrives when it's done (about 10 minutes).
 - **One-tap button (optional):** create a fine-grained GitHub token limited to this repository with
   *Actions: read and write*, and make a home-screen shortcut (for example with the *HTTP Shortcuts* app)
   that sends `POST https://api.github.com/repos/<you>/DailyFold/actions/workflows/daily.yml/dispatches`
