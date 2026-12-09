@@ -15,7 +15,7 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
   brief per desk, Claude Code (signed in with the `CLAUDE_CODE_OAUTH_TOKEN` secret, never an API key)
   answers each with notes, and the API only writes. Keep `ANTHROPIC_API_KEY` out of that step, or it
   bills the API.
-- **Spending is capped at $1 per issue** (`llm.budget_usd` in `config.yaml`) with the `lean` preset.
+- **Spending is capped at $1 per issue** (`llm.budget_usd` in `config.yaml`) with the `standard` preset.
   Don't raise the cap, switch to a pricier preset or model, or raise research limits unless asked.
   When asked, report the new cost (see Check your work).
 - **Don't commit `data/`.** The workflow commits each day's paper and backlog there. `site/`, `dist/`,

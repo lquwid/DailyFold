@@ -65,9 +65,12 @@ The estimates are rough; after a few real issues the same command also shows wha
 | Preset | About per issue | What you get |
 | --- | --- | --- |
 | `digest` | $0 | No Claude: sections straight from their sources |
-| `lean` (in use, capped at $1) | $1.30 | Sonnet, light research |
-| `standard` | $2.00 | Sonnet, solid research; the AI desk thinks harder |
-| `deluxe` | $6.60 | Opus at high effort, deep research |
+| `lean` | $1.10 | Sonnet, light research |
+| `standard` (in use, capped at $1) | $1.75 | Sonnet, solid research; the AI desk thinks harder |
+| `deluxe` | $6.25 | Opus at high effort, deep research |
+
+These are full API prices. With research on your Claude subscription (below), the API only writes,
+about $0.50 an issue with `standard`, and the cap never bites unless that research fails.
 
 Try a preset for one run with `python -m dailyfold --preset lean run`. Anything set in `config.yaml`
 (a model, an effort, one desk's `max_searches`) overrides the preset. `llm.budget_usd` is a firm
