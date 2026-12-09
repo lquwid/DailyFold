@@ -121,7 +121,9 @@
     }
     const lat = Number(panel.dataset.lat), lon = Number(panel.dataset.lon);
     const dark = doc.dataset.theme === "dark" || (!doc.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-    const map = L.map(panel.querySelector(".live-map"), { zoomControl: false, attributionControl: true }).setView([lat, lon], 7);
+    // Open on the whole Northeast, a little west of home, where the weather comes from, so the
+    // first view shows rain or snow on its way even when it's dry overhead. Pinch to zoom in.
+    const map = L.map(panel.querySelector(".live-map"), { zoomControl: false, attributionControl: true }).setView([lat - 1, lon - 4], 5);
     // Esri's gray canvas needs no key (CARTO's basemaps began requiring one). Place names sit in
     // their own pane above the radar. If Esri's tiles fail, fall back to OpenStreetMap's.
     const esri = (name) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark ? "Dark" : "Light"}_Gray_${name}/MapServer/tile/{z}/{y}/{x}`;

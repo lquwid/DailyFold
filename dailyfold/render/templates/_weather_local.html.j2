@@ -82,9 +82,14 @@
   {% for key, label in [('fronts_now', 'Now'), ('fronts_day1', 'Tomorrow'), ('fronts_day2', 'Day 2'), ('fronts_day3', 'Day 3')] %}
   {% set m = media(key) %}{% if m %}{% set _ = map_panels.append((key, label, m)) %}{% endif %}
   {% endfor %}
-  {% if w.fronts or map_panels %}
-  <div class="mapstory{% if not map_panels %} no-maps{% endif %}">
+  {% set close_panels = [] %}
+  {% for key, label in [('fronts_close_now', 'Now'), ('fronts_close_h24', '+24 h'), ('fronts_close_h48', '+48 h'), ('fronts_close_h72', '+72 h')] %}
+  {% set m = media(key) %}{% if m %}{% set _ = close_panels.append((key, label, m)) %}{% endif %}
+  {% endfor %}
+  {% if w.fronts or map_panels or close_panels %}
+  <div class="mapstory{% if not (map_panels or close_panels) %} no-maps{% endif %}">
     <h3 class="label">The weather map, step by step</h3>
+    <div class="mapleft">
     {% if w.fronts %}
     <ol class="fronts">
       {% for f in w.fronts %}
@@ -100,20 +105,31 @@
       {% endfor %}
     </ol>
     {% endif %}
-    {% if map_panels %}
+    {% if w.map_outlook %}
+    <div class="map-outlook">
+      <h4 class="label">What the maps say next</h4>
+      <p>{{ w.map_outlook|mdi }}</p>
+      {% if wl.national and wl.national.short_range %}<p class="meta">Read with WPC's <a href="{{ wl.national.short_range.url }}" target="_blank" rel="noopener">short-range</a>{% if wl.national.extended %} and <a href="{{ wl.national.extended.url }}" target="_blank" rel="noopener">extended</a>{% endif %} forecast discussions</p>{% endif %}
+    </div>
+    {% endif %}
+    </div>
+    {% if map_panels or close_panels %}<div class="mapcol">
+    {% for title, note, panels in [('The Northeast, close up', 'Great Lakes to the Maritimes · red arrows show where each low is heading', close_panels), ('The whole country', 'Forecast maps also shade where rain and snow fall', map_panels)] if panels %}
     <figure class="frontmaps">
+      <figcaption class="fig-head"><span class="fig-title">{{ title }}</span><span class="meta">{{ note }}</span></figcaption>
       <div class="tabs" role="tablist" data-tabs>
-        {% for key, label, m in map_panels %}<button type="button" class="tab" role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+        {% for key, label, m in panels %}<button type="button" class="tab" role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
       </div>
-      {% for key, label, m in map_panels %}
+      {% for key, label, m in panels %}
       <div class="panel" role="tabpanel" id="p-{{ key }}" aria-labelledby="t-{{ key }}"{% if not loop.first %} hidden{% endif %}>
-        <img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="lazy" decoding="async">
-        <p class="panel-cap">{{ m.caption }} · {{ m.credit }}</p>
+        <a href="{{ m.url }}" target="_blank" rel="noopener"><img src="{{ m.url }}" alt="{{ m.caption }}"{% if m.width %} width="{{ m.width }}" height="{{ m.height }}"{% endif %} loading="lazy" decoding="async"></a>
+        <p class="panel-cap">{{ m.caption }} · {{ m.credit }} · tap to open full size</p>
       </div>
       {% endfor %}
-      <p class="legend"><span class="fr-key">{{ front_symbol('cold front') }}</span>Cold front <span class="fr-key">{{ front_symbol('warm front') }}</span>Warm front <span class="fr-key">{{ front_symbol('occluded front') }}</span>Occluded <span class="fr-key">{{ front_symbol('stationary front') }}</span>Stationary · Boston sits near the top right</p>
+      {% if loop.last %}<p class="legend"><span class="fr-key">{{ front_symbol('cold front') }}</span>Cold front <span class="fr-key">{{ front_symbol('warm front') }}</span>Warm front <span class="fr-key">{{ front_symbol('occluded front') }}</span>Occluded <span class="fr-key">{{ front_symbol('stationary front') }}</span>Stationary</p>{% endif %}
     </figure>
-    {% endif %}
+    {% endfor %}
+    </div>{% endif %}
   </div>
   {% endif %}
 

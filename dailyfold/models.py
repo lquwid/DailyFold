@@ -71,6 +71,8 @@ class LocalWeather(BaseModel):
     confidence_reason: str = Field(description="One sentence grounded in the ensemble spread and the discussion.")
     plan: list[str] = Field(description="3-5 practical bullets: commute, what to wear, umbrella, best outdoor window.")
     fronts: list[FrontStep] = Field(description="The weather map's story in order: the 2-5 fronts, lows and highs that passed Boston yesterday or will pass it in the next five days.")
+    map_outlook: str = Field(description="2-4 sentences reading the close-up forecast maps forward: what they predict "
+                             "for Boston over the next 72 hours, with times, amounts and the forecasters' confidence.")
     weekend: str = Field(description="One sentence.")
     glossary: list[Term] = Field(description="1-3 terms used above that a smart non-meteorologist may not know.")
     sources: list[Source]

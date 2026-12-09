@@ -25,13 +25,16 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     media_dir.mkdir(parents=True, exist_ok=True)
     media: dict[str, dict] = {}
 
-    def grab(key: str, url: str | None, filename: str, caption: str, credit: str) -> None:
+    def grab(key: str, url: str | None, filename: str, caption: str, credit: str,
+             crop: list[float] | None = None) -> None:
         if not url:
             return
         try:
             body = net.content(url)
             if len(body) < 2000:
                 raise ValueError(f"only {len(body)} bytes")
+            if crop:
+                body = crop_image(body, crop)
             (media_dir / filename).write_bytes(body)
             width, height = Image.open(io.BytesIO(body)).size
             media[key] = {"file": filename, "source_url": url, "caption": caption, "credit": credit,
@@ -48,6 +51,14 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     for i in (1, 2, 3):
         grab(f"fronts_day{i}", fronts.get(f"day{i}"), f"fronts-day{i}.gif",
              f"Forecast fronts and precipitation, day {i}", "NOAA/NWS Weather Prediction Center")
+    close = radar.get("fronts_close") or {}
+    for step, label in (("now", "now"), ("h24", "24 hours ahead"), ("h48", "48 hours ahead"), ("h72", "72 hours ahead")):
+        part = close.get(step) or {}
+        who = "Weather Prediction Center" if step == "now" else "Ocean Prediction Center"
+        grab(f"fronts_close_{step}", part.get("url"), f"fronts-close-{step}.png",
+             "Surface analysis, close-up: fronts and pressure now" if step == "now"
+             else f"Surface forecast, close-up: fronts, pressure and storm tracks {label}",
+             f"NOAA/NWS {who}", crop=part.get("crop"))
     if radar.get("satellite_dir"):
         try:
             loop = satellite_loop(net, radar["satellite_dir"], media_dir / "satellite.webp")
@@ -67,6 +78,98 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
         grab(f"cone_{storm['id']}", storm.get("cone_image"), f"cone-{storm['id']}.png",
              f"{storm['type']} {storm['name']}: five-day forecast cone", "NOAA/NHC")
     return media
+
+
+def crop_image(body: bytes, box: list[float]) -> bytes:
+    """Cut a fixed-projection map down to the part around the reader: `box` is [left, top, right,
+    bottom] as fractions of the image. Saved as PNG, which keeps a map's flat colors small."""
+    image = Image.open(io.BytesIO(body))
+    w, h = image.size
+    left, top, right, bottom = (round(f * n) for f, n in zip(box, (w, h, w, h)))
+    part = image.crop((left, top, right, bottom))
+    if part.width > 1400:
+        part = part.convert("RGB")
+        part.thumbnail((1400, 1400))
+    out = io.BytesIO()
+    part.save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+# ---- a satellite picture of any storm, anywhere -------------------------------------------
+# NASA GIBS serves every geostationary satellite's latest images as plain WMS maps, so each storm
+# the paper mentions gets its own picture, cut around its center. GeoColor where GOES sees the
+# storm (true color by day, infrared by night), infrared from Himawari over Asia and the west
+# Pacific, and the day's VIIRS true-color pass where no geostationary layer reaches (Europe,
+# Africa, the Indian Ocean) or near the poles.
+GIBS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
+
+
+def _satellite_for(lat: float, lon: float) -> tuple[str, str] | None:
+    """The geostationary GIBS layer that sees a point, with its credit; None where none does."""
+    if abs(lat) > 75:
+        return None
+    if -110 <= lon <= -15:
+        return "GOES-East_ABI_GeoColor", "NOAA GOES-19 via NASA GIBS"
+    if lon < -110 or lon >= 175:
+        return "GOES-West_ABI_GeoColor", "NOAA GOES-18 via NASA GIBS"
+    if lon >= 80:
+        return "Himawari_AHI_Band13_Clean_Infrared", "JMA Himawari (infrared) via NASA GIBS"
+    return None
+
+
+def _mostly_empty(image: Image.Image) -> bool:
+    """True for a frame that isn't processed yet: black but for the coastlines drawn over it."""
+    small = image.convert("L").resize((90, 68))
+    return sum(small.histogram()[41:]) < 0.08 * 90 * 68
+
+
+def storm_snapshot(net: Net, lat: float, lon: float, now: datetime, out_path: Path,
+                   span: float = 14.0) -> dict | None:
+    """A satellite picture about `span` degrees of latitude tall, centered on the storm and marked
+    with a small ring. Tries the latest images first, then a little older, then yesterday's pass."""
+    import math
+    from PIL import ImageDraw
+    width, height = 900, 675
+    half_lat = span / 2
+    half_lon = half_lat * width / height / max(math.cos(math.radians(lat)), 0.35)
+    south, north = max(lat - half_lat, -90), min(lat + half_lat, 90)
+    west, east = lon - half_lon, lon + half_lon
+    if west < -180:
+        west, east = -180, -180 + 2 * half_lon
+    if east > 180:
+        west, east = 180 - 2 * half_lon, 180
+    geo = _satellite_for(lat, lon)
+    tries: list = []
+    if geo:  # GIBS posts geostationary frames an hour or two after they are taken
+        base = (now.astimezone(timezone.utc) - timedelta(minutes=60)).replace(second=0, microsecond=0)
+        base -= timedelta(minutes=base.minute % 10)
+        tries = [(*geo, base - timedelta(minutes=m)) for m in (0, 40, 80, 140)]
+    day = now.astimezone(timezone.utc).date()
+    tries += [("VIIRS_NOAA20_CorrectedReflectance_TrueColor", "NOAA-20 VIIRS via NASA GIBS", day - timedelta(days=d))
+              for d in (0, 1)]
+    for name, who, when in tries:
+        stamp = when.strftime("%Y-%m-%dT%H:%M:%SZ") if isinstance(when, datetime) else when.isoformat()
+        url = (f"{GIBS}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg"
+               f"&WIDTH={width}&HEIGHT={height}&LAYERS={name},Coastlines_15m&TIME={stamp}"
+               f"&BBOX={south:.2f},{west:.2f},{north:.2f},{east:.2f}")
+        try:
+            image = Image.open(io.BytesIO(net.content(url))).convert("RGB")
+        except Exception as exc:
+            log.info("satellite snapshot %s failed: %s", name, exc)
+            continue
+        if _mostly_empty(image):
+            continue
+        x = (lon - west) / (east - west) * width
+        y = (north - lat) / (north - south) * height
+        draw = ImageDraw.Draw(image)
+        for r, color in ((19, (0, 0, 0)), (17, (255, 214, 0))):
+            draw.ellipse((x - r, y - r, x + r, y + r), outline=color, width=3)
+        image.save(out_path, "JPEG", quality=78, optimize=True, progressive=True)
+        label = (f"{when:%I:%M %p}".lstrip("0") + f" UTC, {when:%b} {when.day}" if isinstance(when, datetime)
+                 else f"the {when:%b} {when.day} pass")
+        return {"file": out_path.name, "source_url": url, "credit": who, "taken": label,
+                "width": width, "height": height}
+    return None
 
 
 def satellite_loop(net: Net, directory: str, out_path: Path, frames: int = 14, step: int = 2) -> dict | None:

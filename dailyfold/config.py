@@ -25,6 +25,10 @@ class Location(BaseModel):
     tide_station: str | None = None
     marine_point: list[float] | None = None
     goes_sector: str = "ne"
+    # Close-up front maps: the part around this place of WPC's large North America analysis and of
+    # OPC's Atlantic forecast maps, as fractions of each image: [left, top, right, bottom].
+    analysis_crop: list[float] | None = None
+    forecast_crop: list[float] | None = None
     normals: dict[int, list[float]] = Field(default_factory=dict)
 
 

@@ -205,7 +205,7 @@ class Renderer:
         return {
             "present": bool(local), "place": local.get("place"), "office": local.get("office"),
             "current": current, "dayparts": dayparts, "periods": periods, "alerts": nws.get("alerts") or [],
-            "discussion": nws.get("discussion") or {}, "forecast_updated": self.local_dt(nws.get("updated")),
+            "discussion": nws.get("discussion") or {}, "national": local.get("national") or {}, "forecast_updated": self.local_dt(nws.get("updated")),
             "highlights": local.get("highlights") or {}, "normals": local.get("normals"),
             "hourly_svg": Markup(charts.hourly_chart(model.get("hourly", []), now_local)),
             "week": charts.week(periods, model.get("daily", []), day, local.get("normals"),

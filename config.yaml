@@ -26,6 +26,11 @@ reader:
     tide_station: "8443970"  # Boston Harbor
     marine_point: [42.35, -70.85]   # Boston Harbor approaches, for waves and water temperature
     goes_sector: ne          # GOES-19 Northeast sector
+    # Close-up front maps, as fractions of the source image [left, top, right, bottom]:
+    # WPC's large North America analysis (Great Lakes to the Maritimes, Ohio Valley to Labrador)
+    # and OPC's Atlantic 24/48/72-hour forecasts (the western Atlantic and the East Coast).
+    analysis_crop: [0.51, 0.27, 0.86, 0.62]
+    forecast_crop: [0.0, 0.0, 0.55, 0.80]
     # Approximate 1991-2020 Logan normals by month: [mean high, mean low] in °F. Edit freely.
     normals:
       1: [37, 23]

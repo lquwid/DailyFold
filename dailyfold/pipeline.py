@@ -15,7 +15,7 @@ from PIL import Image
 
 from . import __version__
 from .collect.feeds import collect_feeds
-from .collect.media import fetch_media, shrink_animation
+from .collect.media import fetch_media, shrink_animation, storm_snapshot
 from .collect.search import collect_search
 from .collect.weather_local import collect_local
 from .collect.weather_world import collect_world
@@ -187,6 +187,8 @@ def compact_local(local: dict | None, now_local: datetime) -> dict | None:
     discussion = (out.get("nws") or {}).get("discussion")
     if discussion:
         discussion.pop("text", None)
+    for national in (out.get("national") or {}).values():
+        national.pop("text", None)
     return out
 
 
@@ -194,6 +196,22 @@ def localize_images(net: Net, sections: dict, media_dir: Path, now: datetime) ->
     """Copy story images into the edition, resized for the screen, so pages work offline.
     Animations stay animated, as a lighter WebP. A copy already on disk is reused."""
     media = {}
+    for event in (sections.get("weather_world") or {}).get("events") or []:
+        lat, lon = event.get("lat"), event.get("lon")
+        if lat is None or lon is None:
+            continue
+        key = "sat-" + hashlib.sha1(f"{lat:.1f},{lon:.1f},{now:%Y%m%d%H}".encode()).hexdigest()[:10]
+        saved = media_dir / f"{key}.jpg"
+        try:  # a rebuild within the hour reuses the picture it already took
+            shot = ({"file": saved.name, "width": 900, "height": 675, "credit": "NASA GIBS", "taken": ""}
+                    if saved.exists() else storm_snapshot(net, lat, lon, now, saved))
+        except Exception as exc:
+            log.info("satellite picture skipped (%s, %s): %s", lat, lon, exc)
+            continue
+        if shot:
+            media[key] = {**shot, "caption": f"{event.get('headline') or 'The storm'}, seen from space"
+                          + (f" at {shot['taken']}" if shot.get("taken") else ""), "fetched_at": iso(now)}
+            event["image_key"] = key
     science = sections.get("science") or {}
     for story in [science.get("lead")] + list(science.get("stories") or []):
         url = (story or {}).get("image_url")

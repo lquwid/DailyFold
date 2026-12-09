@@ -7,10 +7,33 @@ from __future__ import annotations
 
 from ..models import (AIDesk, AINews, Brief, DayPart, FrontPage, Hazard, LocalWeather, Science,
                       Source, Story, WorldEvent, WorldWeather)
-from ..textutil import truncate
+from ..store import SAME_STORY, _story_words
+from ..textutil import truncate, weighted_overlap
 from .context import EditionInputs
 
 NWS_LEVEL = {"Extreme": "warning", "Severe": "warning", "Moderate": "watch", "Minor": "advisory"}
+
+
+def distinct(items: list[dict], limit: int, pool: list[set[str]] | None = None) -> list[dict]:
+    """The first `limit` items that each tell a different story. The store already groups most
+    retellings; this catches the rest, so a digest never runs the same news twice. `pool` is a
+    few days of the section's items, so rare words can be told from common ones."""
+    words = [_story_words(f"{i['title']} {i.get('summary') or ''}") for i in items]
+    pool = (pool or []) + words
+    picked: list[int] = []
+    for n, mine in enumerate(words):
+        if all(weighted_overlap(mine, words[k], pool) < SAME_STORY for k in picked):
+            picked.append(n)
+        if len(picked) == limit:
+            break
+    return [items[n] for n in picked]
+
+
+def _pool(inp: EditionInputs, section: str) -> list[set[str]]:
+    try:
+        return inp.store.word_sets(section)
+    except Exception:  # no store (tests, odd setups): judge from the candidates alone
+        return []
 
 
 def _story(item: dict) -> Story:
@@ -40,7 +63,7 @@ def weather_local(inp: EditionInputs) -> LocalWeather | None:
                  for a in nws.get("alerts", [])],
         forecaster_notes=truncate(key["text"], 1500) if key else "",
         confidence="moderate", confidence_reason="Digest edition: no model review today.",
-        plan=[], fronts=[], weekend="",
+        plan=[], fronts=[], map_outlook="", weekend="",
         glossary=[], sources=[Source(name="NWS Boston/Norton", url=(nws.get("discussion") or {}).get("url") or "https://www.weather.gov/box/")],
     )
 
@@ -84,6 +107,7 @@ def science(inp: EditionInputs) -> Science | None:
     items = inp.candidates.get("science") or []
     if not items:
         return None
+    items = distinct(items, 7, _pool(inp, "science"))
     return Science(headline="Today in science", lead=_story(items[0]),
                    stories=[_story(i) for i in items[1:7]], numbers=[])
 
@@ -93,7 +117,7 @@ def ai(inp: EditionInputs) -> AIDesk | None:
     if not items:
         return None
     news = [AINews(kicker=i["source"], headline=truncate(i["title"], 110), summary=truncate(i.get("summary") or "", 360),
-                   for_you="", try_it="", sources=[Source(name=i["source"], url=i["url"])]) for i in items[:6]]
+                   for_you="", try_it="", sources=[Source(name=i["source"], url=i["url"])]) for i in distinct(items, 6, _pool(inp, "ai"))]
     return AIDesk(headline="What changed in AI", deck="", news=news, build=None, quick_wins=[], watchlist=[])
 
 
