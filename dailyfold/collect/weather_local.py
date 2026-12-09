@@ -49,6 +49,7 @@ def collect_local(settings: Settings, net: Net, day: date, now: datetime) -> dic
         "air": lambda: _air(net, loc, tzname, now_local),
         "tides": lambda: _tides(net, loc, day) if loc.tide_station else None,
         "radar": lambda: _radar(net, loc),
+        "national": lambda: _national_discussions(net),
     }
     for key, step in steps.items():
         try:
@@ -286,6 +287,7 @@ def _tides(net: Net, loc: Location, day: date) -> dict:
 
 
 WPC = "https://www.wpc.ncep.noaa.gov"
+OPC = "https://ocean.weather.gov"
 
 
 def _radar(net: Net, loc: Location) -> dict:
@@ -305,7 +307,29 @@ def _radar(net: Net, loc: Location) -> dict:
             "day2": f"{WPC}/basicwx/94fndfd.gif",
             "day3": f"{WPC}/basicwx/96fndfd.gif",
         },
+        # The same story closer in: a crop of WPC's 4000-pixel analysis around the reader, and of
+        # OPC's Atlantic forecast maps, which draw the fronts and the lows' tracks a day, two and
+        # three days ahead.
+        "fronts_close": {
+            "now": {"url": f"{WPC}/sfc/lrgnamsfcwbg.gif", "crop": loc.analysis_crop},
+            "h24": {"url": f"{OPC}/shtml/A_24hrsfc.gif", "crop": loc.forecast_crop},
+            "h48": {"url": f"{OPC}/shtml/A_48hrsfc.gif", "crop": loc.forecast_crop},
+            "h72": {"url": f"{OPC}/shtml/A_72hrsfc.gif", "crop": loc.forecast_crop},
+        } if loc.analysis_crop and loc.forecast_crop else {},
     }
+
+
+def _national_discussions(net: Net) -> dict:
+    """WPC's own words on the maps: the short-range (days 1-3) and extended (days 3-7) discussions,
+    which say where each front and low is going and when."""
+    out = {}
+    for key, code, page in (("short_range", "SPD", "pmdspd"), ("extended", "EPD", "pmdepd")):
+        listing = net.json(f"{NWS}/products/types/PMD/locations/{code}", headers={"Accept": "application/ld+json"})
+        product = net.json(listing["@graph"][0]["@id"], headers={"Accept": "application/ld+json"})
+        out[key] = {"issued": product.get("issuanceTime"),
+                    "url": f"{WPC}/discussions/hpcdiscussions.php?disc={page}",
+                    "text": truncate(product.get("productText") or "", 7000)}
+    return out
 
 
 # ---- derived facts ---------------------------------------------------------------------

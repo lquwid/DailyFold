@@ -34,6 +34,13 @@
         <h4 class="headline s">{{ ev.headline }}</h4>
         <div class="body">{{ ev.summary|md }}</div>
         {% if ev.impact %}<p class="why"><b>Impact</b> {{ ev.impact|mdi }}</p>{% endif %}
+        {% set shot = media(ev.image_key) if ev.image_key else None %}
+        {% if shot %}
+        <figure class="ev-shot">
+          <img src="{{ shot.url }}" alt="Satellite view of {{ ev.region }}, centered on the storm" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+          <figcaption>{{ shot.caption }} · ring marks the center · {{ shot.credit }}</figcaption>
+        </figure>
+        {% endif %}
         {{ sources(ev.sources) }}
       </div>
     </li>

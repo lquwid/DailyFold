@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import math
 import re
 import unicodedata
 from datetime import datetime, timezone
@@ -83,6 +84,19 @@ def fingerprint(title: str) -> str:
             continue
         tokens.add(word[:-1] if len(word) > 4 and word.endswith("s") else word)
     return " ".join(sorted(tokens))
+
+
+def weighted_overlap(a: set[str], b: set[str], corpus: list[set[str]]) -> float:
+    """Cosine similarity of two word sets, each word weighted by how rare it is in `corpus`."""
+    shared = a & b
+    if not shared:
+        return 0.0
+    n = len(corpus) + 2
+    def weight(word: str) -> float:
+        return max(math.log(n / (1 + sum(1 for doc in corpus if word in doc))), 0.0)
+    w = {word: weight(word) for word in a | b}
+    norm = math.sqrt(sum(w[x] ** 2 for x in a)) * math.sqrt(sum(w[x] ** 2 for x in b))
+    return sum(w[x] ** 2 for x in shared) / norm if norm else 0.0
 
 
 def jaccard(a: set[str], b: set[str]) -> float:

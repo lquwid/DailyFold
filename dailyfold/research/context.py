@@ -58,6 +58,16 @@ def reader_card(s: Settings) -> dict:
     }
 
 
+def _maps(local: dict) -> list[str]:
+    radar = local.get("radar") or {}
+    out = []
+    if radar.get("fronts_close"):
+        out.append("Close-up of the Northeast: WPC surface analysis now, then OPC forecasts 24, 48 and 72 hours ahead")
+    if radar.get("fronts"):
+        out.append("National: WPC surface analysis now, then forecast fronts and precipitation for days 1, 2 and 3")
+    return out
+
+
 def weather_local(inp: EditionInputs) -> dict:
     local = inp.local or {}
     nws = local.get("nws") or {}
@@ -78,6 +88,9 @@ def weather_local(inp: EditionInputs) -> dict:
         "observation": nws.get("observation"),
         "forecast_discussion": {"issued": discussion.get("issued"), "url": discussion.get("url"),
                                 "sections": discussion.get("sections", [])},
+        # What the Weather Prediction Center says about the same maps the page prints.
+        "national_discussions": local.get("national"),
+        "maps_on_the_page": _maps(local),
         "hourly_model": _hourly(model, inp.now, 48, 2),
         "daily_model": _daily(model, inp.day),
         "ensemble": local.get("ensemble"),

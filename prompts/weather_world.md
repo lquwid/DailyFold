@@ -5,6 +5,6 @@ Find the three to six most consequential weather stories on Earth today: who is 
 
 ## Write
 Write the world weather page.
-- events: most consequential first. Give a latitude and longitude for each, because the page plots them on a map; use the storm center or the middle of the affected area.
+- events: most consequential first. Give a latitude and longitude for each, because the page plots them on a map and shows a satellite picture centered on that point; use the storm center (from the NHC, OPC or JTWC position) or the middle of the affected area. Every storm you mention by name in tropics or anywhere else should also be an event, so it gets its own picture.
 - tropics: one paragraph on storm systems. Cover every active tropical cyclone worldwide with intensity, location and heading. When the NHC's seasons are closed (the page then titles this part "Storm systems"), lead with the most significant ocean or winter storms, especially any that affect the reader.
 - climate_pulse: interpret the global temperature and sea-ice numbers for a general reader in three or four sentences, including what the ranking means and which baseline it uses. Don't overstate a single day.

@@ -538,7 +538,13 @@ ul.plain li { margin-bottom: 0.4rem; }
 .fs-trough { stroke: #C97A1E; stroke-dasharray: 5 4; }
 .fs-h, .fs-l { font: 800 15px/1 var(--font-sans); text-anchor: middle; }
 .fs-h { fill: #2456C9; } .fs-l { fill: #D2352B; }
+.mapleft { display: grid; gap: 1.2rem; align-content: start; }
+.map-outlook { border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+.map-outlook .label { margin: 0 0 0.35rem; }
+.map-outlook p { margin: 0 0 0.4rem; }
+.mapcol { display: grid; gap: 1.6rem; align-content: start; }
 .frontmaps { margin: 0; }
+.frontmaps .fig-head { margin-bottom: 0.4rem; }
 .frontmaps .panel { position: relative; }
 .frontmaps .panel-cap { position: static; background: none; color: var(--ink-3); padding: 0.4rem 0 0; font-weight: 500; }
 .frontmaps img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; background: #fff; }
@@ -606,6 +612,9 @@ ul.plain li { margin-bottom: 0.4rem; }
 @keyframes pulse { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(2.3); opacity: 0; } }
 .spin { animation: spin 4s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.ev-shot { margin: 0.7rem 0 0.5rem; }
+.ev-shot img { display: block; width: 100%; height: auto; border-radius: 2px; background: #000; }
+.ev-shot figcaption { font: 500 0.72rem/1.35 var(--font-sans); color: var(--ink-3); margin-top: 0.3rem; }
 .events { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 3px solid var(--ink); }
 .event { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .ev-num { width: 2rem; height: 2rem; border-radius: 50%; background: var(--sev); color: #FFFFFF; display: grid; place-items: center; font: 800 0.9rem/1 var(--font-sans); }
