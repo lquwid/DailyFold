@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import base64
 import hashlib
 import json
@@ -143,13 +145,14 @@ class Renderer:
         days_in = max(0, (day - s.edition.first_issue).days)
         nav = [{"key": k, **v, "minutes": max(1, round(_words(sections[k]) / 230))}
                for k, v in SECTIONS.items() if sections.get(k)]
+        here = self._place(local)
         return {
-            "e": e, "meta": meta, "day": day, "sections": sections, "nav": nav, "settings": s,
+            "e": e, "meta": meta, "day": day, "sections": sections, "nav": nav, "settings": s, "here": here,
             "number": days_in + 1, "volume": roman(days_in // 365 + 1),
             "date_long": f"{day:%A}, {day:%B} {day.day}, {day.year}",
             "generated": generated, "collected": collected,
             "wl": self._local_view(local, sections.get("weather_local") or {}, day, collected),
-            "ww": self._world_view(world, sections.get("weather_world") or {}, collected),
+            "ww": self._world_view(world, sections.get("weather_world") or {}, collected, here),
             "stats": meta.get("stats") or {},
         }
 
@@ -221,8 +224,23 @@ class Renderer:
             "errors": local.get("errors") or {},
         }
 
-    def _world_view(self, world: dict, sec: dict, when: datetime) -> dict:
+    def _place(self, local: dict) -> SimpleNamespace:
+        """Where this edition was made for. An edition saved with another place (an overlay issue)
+        keeps its own names and position when the site is rendered again later."""
         loc = self.s.reader.location
+        same = not local or local.get("place") in (None, loc.name)
+        names = local.get("names") or {}
+        return SimpleNamespace(
+            name=local.get("place") or loc.name,
+            lat=local.get("lat", loc.lat), lon=local.get("lon", loc.lon),
+            radar_site=local.get("radar_site") or loc.radar_site,
+            station_name=names.get("station") or (loc.station_name if same else local.get("station") or "the airport"),
+            office_name=names.get("office") or (loc.office_name if same else local.get("office") or ""),
+            tide_name=names.get("tide") or (loc.tide_name if same else "Local"),
+        )
+
+    def _world_view(self, world: dict, sec: dict, when: datetime, here: SimpleNamespace) -> dict:
+        loc = here
         cities = []
         for c in world.get("cities") or []:
             clock = ap_time(datetime.fromisoformat(c["local_time"])) if c.get("local_time") else ""

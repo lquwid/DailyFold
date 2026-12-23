@@ -40,6 +40,7 @@ def collect_local(settings: Settings, net: Net, day: date, now: datetime) -> dic
         "place": loc.name, "region": loc.region, "lat": loc.lat, "lon": loc.lon,
         "office": loc.nws_office, "radar_site": loc.radar_site, "station": loc.obs_station,
         "collected_at": iso(now), "errors": {},
+        "names": {"station": loc.station_name, "office": loc.office_name, "tide": loc.tide_name},
     }
     steps = {
         "nws": lambda: _nws(net, loc),

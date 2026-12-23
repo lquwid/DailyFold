@@ -41,7 +41,7 @@
 {% set sec = SECTIONS[key] %}
 <header class="sec-head">
   <span class="roundel" aria-hidden="true">{{ sec.letter }}</span>
-  <p class="kicker">Section {{ sec.letter }} · {{ sec.label }}{% if key == 'weather_local' %} · {{ settings.reader.location.name }}{% endif %}</p>
+  <p class="kicker">Section {{ sec.letter }} · {{ sec.label }}{% if key == 'weather_local' %} · {{ here.name }}{% endif %}</p>
   <h2 class="sec-title" id="h-{{ sec.anchor }}">{{ sec.title }}</h2>
   {% if meta_text %}<p class="sec-meta">{{ meta_text }}</p>{% endif %}
 </header>

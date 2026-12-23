@@ -19,6 +19,10 @@ on:
         type: choice
         options: [config, free, standard, plus]
         default: config
+      republish:
+        description: "Only publish the saved papers again and ping the phone (after a failed publish); builds nothing"
+        type: boolean
+        default: false
       overlay:
         description: "Overlay for this run only: a file name in overlays/ (another town, a special request); blank for none"
         type: string
@@ -151,7 +155,7 @@ jobs:
           fi
 
       - name: Render the site from every saved edition
-        if: steps.commit.outputs.built == 'true'
+        if: steps.commit.outputs.built == 'true' || inputs.republish
         run: python -m dailyfold render
 
       # Also saved when the build failed partway, so a retry reuses the research already bought.
@@ -164,15 +168,34 @@ jobs:
           key: edition-cache-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.commit.outputs.built == 'true'
+        if: steps.commit.outputs.built == 'true' || inputs.republish
         with:
           path: site
 
+      # GitHub's Pages service sometimes can't find a bundle uploaded seconds earlier ("No artifacts
+      # named github-pages were found"). The paper is already saved by then, so wait and try again.
       - id: deployment
-        if: steps.commit.outputs.built == 'true'
+        if: steps.commit.outputs.built == 'true' || inputs.republish
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Wait before trying the publish again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Stop if the site could not be published
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome != 'success'
+        run: |
+          echo "The paper is saved, but GitHub Pages refused it twice. Start the workflow again with"
+          echo "'republish' ticked to publish it and get the ping, without building or spending again."
+          exit 1
 
       # Ping the phone only once the page is live, so the tap never lands on a 404.
       - name: Notify the phone
-        if: steps.commit.outputs.built == 'true'
+        if: steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success'
         run: python -m dailyfold notify
