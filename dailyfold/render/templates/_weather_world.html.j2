@@ -21,7 +21,7 @@
   <figure class="fig map-fig">
     <figcaption class="fig-head"><span class="fig-title">Where the weather is</span><span class="meta">Numbers match the stories below · shading shows night at press time</span></figcaption>
     <div class="scroll-x map-scroll">{{ ww.map }}</div>
-    <p class="legend"><span class="lg lg-sev sev-extreme"></span>Extreme <span class="lg lg-sev sev-high"></span>High <span class="lg lg-sev sev-moderate"></span>Moderate <span class="lg lg-sev sev-low"></span>Low <span class="lg lg-home"></span>{{ settings.reader.location.name }}</p>
+    <p class="legend"><span class="lg lg-sev sev-extreme"></span>Extreme <span class="lg lg-sev sev-high"></span>High <span class="lg lg-sev sev-moderate"></span>Moderate <span class="lg lg-sev sev-low"></span>Low <span class="lg lg-home"></span>{{ here.name }}</p>
   </figure>
 
   {% if w.events %}
@@ -58,7 +58,7 @@
     {% if ww.storms or ww.ocean_storms %}
     <div class="scroll-x">
       <table class="storms">
-        <thead><tr><th>Storm</th><th>Winds</th><th>Pressure</th><th>Moving</th><th>From {{ settings.reader.location.name }}</th></tr></thead>
+        <thead><tr><th>Storm</th><th>Winds</th><th>Pressure</th><th>Moving</th><th>From {{ here.name }}</th></tr></thead>
         <tbody>
           {% for st in ww.storms %}
           <tr>

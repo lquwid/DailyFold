@@ -124,6 +124,8 @@ in the workflow's **overlay** box when you start a run, or run
   A manual run builds *today's* paper and skips if it already exists, unless you tick **rebuild**
   (which pays for the writing again, but reuses the day's research). You can also pick an option (free,
   standard, plus) for that run. The ping arrives when it's done (about 10 minutes).
+- **Publish again:** if a run saved the paper but publishing failed (no ping), run the workflow with
+  **republish** ticked. It builds and spends nothing, publishes the saved papers and sends the ping.
 - **One-tap button (optional):** create a fine-grained GitHub token limited to this repository with
   *Actions: read and write*, and make a home-screen shortcut (for example with the *HTTP Shortcuts* app)
   that sends `POST https://api.github.com/repos/<you>/DailyFold/actions/workflows/daily.yml/dispatches`
