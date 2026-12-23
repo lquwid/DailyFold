@@ -19,6 +19,10 @@ on:
         type: choice
         options: [config, free, standard, plus]
         default: config
+      overlay:
+        description: "Overlay for this run only: a file name in overlays/ (another town, a special request); blank for none"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -47,6 +51,8 @@ jobs:
       # Research runs on the owner's Claude subscription when this secret exists (made with
       # `claude setup-token`); without it, research is bought through the API as before.
       HAS_SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      # An overlay from overlays/ changes this run only (read by every dailyfold command).
+      DAILYFOLD_OVERLAY: ${{ inputs.overlay }}
     steps:
       - uses: actions/checkout@v4
 

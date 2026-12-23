@@ -26,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", help="Path to config.yaml (default: ./config.yaml)")
     parser.add_argument("-v", "--verbose", action="store_true")
     parser.add_argument("--preset", choices=list(PRESETS), help="Cost preset for this run (overrides config.yaml)")
+    parser.add_argument("--overlay", help="A file in overlays/ to lay over config.yaml for this run (another town, a special request)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("run", help="Build an edition end to end")
@@ -63,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    settings = load_settings(args.config, args.preset)
+    settings = load_settings(args.config, args.preset, args.overlay)
 
     if args.command == "cost":
         _cost(args, settings)
@@ -167,7 +168,7 @@ def _cost(args, current) -> None:
     print(f"  {'option':<10}" + "".join(f"{d.replace('weather_', 'wx_'):>10}" for d in desks)
           + f"{'issue':>9}{'month':>9}{'cap':>8}")
     for name in PRESETS:
-        s = load_settings(args.config, name)
+        s = load_settings(args.config, name, args.overlay)
         steps, _ = plan(s, prepaid=set(ORDER))
         est = {d: desk_costs(s, d)[0] if steps.get(d, "").endswith("write") else 0.0 for d in desks}
         total = sum(est.values())

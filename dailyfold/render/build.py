@@ -324,7 +324,7 @@ class Renderer:
             "name": title, "short_name": title.replace("The ", ""), "id": "./", "start_url": "./?source=app",
             "scope": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
             "orientation": "any", "background_color": "#000000", "theme_color": "#000000",
-            "description": "A researched morning paper: Boston weather, world weather, science, a daily lesson and AI.",
+            "description": "A researched morning paper: local weather, world weather, science, a daily lesson and AI.",
             "icons": [
                 {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                 {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

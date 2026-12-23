@@ -30,6 +30,22 @@ WRITE_TASK = ("Write today's section from the context and research notes. Every 
               "appear in the context or the notes.")
 
 
+def prompt_fill(s, day) -> dict[str, str]:
+    loc = s.reader.location
+    return {"title": s.edition.title, "place": f"{loc.name}, {loc.region}", "city": loc.name,
+            "station": loc.station_name, "office": loc.office_name or loc.nws_office,
+            "timezone": s.edition.timezone, "date": day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
+
+
+def context_for(inp, key: str) -> dict:
+    """A desk's context, with any one-off request from the editor for this issue."""
+    context = BUILDERS[key](inp)
+    request = inp.settings.requests.get(key)
+    if request:
+        context["editor_request"] = request
+    return context
+
+
 def load_prompts(root: Path, desk: str, fill: dict[str, str]) -> tuple[str, str]:
     """Return (research system prompt, write system prompt) for a desk."""
     folder = root / "prompts"
@@ -39,6 +55,8 @@ def load_prompts(root: Path, desk: str, fill: dict[str, str]) -> tuple[str, str]
     research = research.split("## Research", 1)[-1]
     for key, value in fill.items():
         editorial = editorial.replace("{" + key + "}", value)
+        research = research.replace("{" + key + "}", value)
+        write = write.replace("{" + key + "}", value)
     return f"{editorial}\n\n# Desk: research\n{research.strip()}", f"{editorial}\n\n# Desk: write\n{write.strip()}"
 
 
@@ -53,9 +71,7 @@ def user_prompt(context: dict, task: str, notes: str = "") -> str:
 
 def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = None) -> dict:
     s = inp.settings
-    loc = s.reader.location
-    fill = {"title": s.edition.title, "place": f"{loc.name}, {loc.region}", "timezone": s.edition.timezone,
-            "date": inp.day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
+    fill = prompt_fill(s, inp.day)
     total = Usage()
     report = []
     # The cap only governs a paid provider; fixtures and digests cost nothing.
@@ -83,7 +99,7 @@ def run_desks(inp: EditionInputs, provider: Provider, notes_dir: Path | None = N
         try:
             if steps[key] == "digest" or total.cost_usd + write_cost > cap:
                 raise BudgetReached(f"budget reached (${total.cost_usd:.2f} of ${cap:.2f})")
-            context = BUILDERS[key](inp)
+            context = context_for(inp, key)
             research_system, write_system = load_prompts(s.root, key, fill)
             effort = cfg.effort or s.llm.effort
             saved = saved_notes.get(key)
@@ -147,9 +163,7 @@ context or in your notes."""
 def write_briefs(inp: EditionInputs, raw_dir: Path) -> Path:
     """One self-contained research brief per desk: instructions, today's context and the task."""
     s = inp.settings
-    loc = s.reader.location
-    fill = {"title": s.edition.title, "place": f"{loc.name}, {loc.region}", "timezone": s.edition.timezone,
-            "date": inp.day.strftime("%A, %B %d, %Y").replace(" 0", " ")}
+    fill = prompt_fill(s, inp.day)
     out = raw_dir / "briefs"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.md"):
@@ -164,7 +178,7 @@ def write_briefs(inp: EditionInputs, raw_dir: Path) -> Path:
             log.info("desk %s already has today's notes; no brief", key)
             continue
         try:
-            context = BUILDERS[key](inp)
+            context = context_for(inp, key)
         except Exception as exc:
             log.warning("no brief for %s: %s", key, exc)
             continue

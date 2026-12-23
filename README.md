@@ -109,6 +109,14 @@ limits assume "ordinary, individual usage" ([legal and compliance](https://code.
 see also the [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) and
 [using Claude Code with Pro or Max](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan).
 
+## One-off issues: another town, a special request
+
+A file in `overlays/` changes a single run without touching `config.yaml`: a different place
+(`reader.location` replaces the whole place, with its NWS office, radar, station and tide gauge) and
+`requests`, one-off asks for any desk, such as a feature on the forecast page. Pick it by name
+in the workflow's **overlay** box when you start a run, or run
+`python -m dailyfold --overlay scotch-plains-christmas run`. The next run without it is back to normal.
+
 ## From your phone
 
 - **Read:** the morning ntfy ping opens the paper; it is sent only after the site is live.

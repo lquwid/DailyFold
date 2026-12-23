@@ -14,7 +14,7 @@
 {%- endmacro %}
 {% set c = wl.current %}
 <section class="sec wrap" id="weather" data-line="blue" aria-labelledby="h-weather">
-  {{ sec_head('weather_local', 'NWS ' ~ (wl.office or '') ~ ' forecast updated ' ~ ap_time(wl.forecast_updated) ~ ' · Logan observation ' ~ ap_time(c.time)) }}
+  {{ sec_head('weather_local', 'NWS ' ~ (wl.office or '') ~ ' forecast updated ' ~ ap_time(wl.forecast_updated) ~ ' · ' ~ settings.reader.location.station_name ~ ' observation ' ~ ap_time(c.time)) }}
   {{ digest_note(w) }}
   {% if wl.alerts %}
   <div class="alerts" role="alert">
@@ -24,7 +24,7 @@
 
   <div class="wx-hero">
     <div class="now">
-      <p class="label">Now at Logan · {{ c.station }}</p>
+      <p class="label">Now at {{ settings.reader.location.station_name }} · {{ c.station }}</p>
       <div class="now-main">
         {{ icon(c.icon, 'xl', c.text) }}
         <p class="now-temp">{{ c.temp }}<span>°F</span></p>
@@ -133,11 +133,20 @@
   </div>
   {% endif %}
 
+  {% if w.feature %}
+  <div class="feature">
+    <h3 class="label">Special</h3>
+    <h4 class="headline m">{{ w.feature.title }}</h4>
+    <div class="body columns">{{ w.feature.body|md }}</div>
+    {{ sources(w.feature.sources) }}
+  </div>
+  {% endif %}
+
   {% if w.forecaster_notes %}
   <div class="notes">
     <h3 class="label">From the forecasters, translated</h3>
     <div class="body columns">{{ w.forecaster_notes|md }}</div>
-    {% if wl.discussion.url %}<p class="meta">From the NWS Boston/Norton Area Forecast Discussion issued at {{ wl.discussion.issued|clock }} · <a href="{{ wl.discussion.url }}" target="_blank" rel="noopener">Read the original</a></p>{% endif %}
+    {% if wl.discussion.url %}<p class="meta">From the NWS {{ settings.reader.location.office_name }} Area Forecast Discussion issued at {{ wl.discussion.issued|clock }} · <a href="{{ wl.discussion.url }}" target="_blank" rel="noopener">Read the original</a></p>{% endif %}
   </div>
   {% endif %}
 
@@ -180,7 +189,7 @@
   <div class="extras">
     {% if wl.tide_svg %}
     <figure class="tile tile-wide">
-      <figcaption class="fig-head"><span class="fig-title">Boston Harbor tides</span><span class="meta">feet above mean lower low water · NOAA {{ wl.tides.station }}</span></figcaption>
+      <figcaption class="fig-head"><span class="fig-title">{{ settings.reader.location.tide_name }} tides</span><span class="meta">feet above mean lower low water · NOAA {{ wl.tides.station }}</span></figcaption>
       <div class="scroll-x">{{ wl.tide_svg }}</div>
     </figure>
     {% endif %}
@@ -212,7 +221,7 @@
   </div>
 
   {% if wl.verification %}{% set v = wl.verification %}
-  <p class="scorecard"><b>Yesterday's call</b> The paper forecast a high of {{ v.forecast_high }}°; the model analysis says Boston reached {{ v.observed_high }}°.</p>
+  <p class="scorecard"><b>Yesterday's call</b> The paper forecast a high of {{ v.forecast_high }}°; the model analysis says {{ settings.reader.location.name }} reached {{ v.observed_high }}°.</p>
   {% endif %}
   {{ glossary(w.glossary) }}
   {{ sources(w.sources) }}
