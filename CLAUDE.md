@@ -38,6 +38,7 @@ phone, through Claude Code cloud sessions. Read `README.md` for the full picture
 | Section structure (fields the model must fill) | `dailyfold/models.py`, then the matching `dailyfold/render/templates/_<section>.html.j2` and `dailyfold/research/fallbacks.py` |
 | Look and layout | `dailyfold/render/static/fold.css`, templates in `dailyfold/render/templates/` |
 | How a run works | `dailyfold/pipeline.py`; desks and the budget in `dailyfold/research/editor.py` |
+| A one-off issue (another town, a special request) | a file in `overlays/`, picked with the workflow's `overlay` input; see `overlays/scotch-plains-christmas.yaml` |
 | Research on the owner's Claude subscription | `.github/workflows/daily.yml` (the Claude Code step); briefs from `prep`, `write_briefs` in `dailyfold/research/editor.py` |
 
 Sections (desks): `weather_local`, `weather_world`, `science`, `ai`, `lesson`, `front`.

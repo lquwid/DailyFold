@@ -24,6 +24,12 @@ class Term(BaseModel):
     definition: str = Field(description="One plain sentence.")
 
 
+class Feature(BaseModel):
+    title: str
+    body: str = Field(description="3-6 short paragraphs of markdown, concrete: dates, places, numbers, who recorded them.")
+    sources: list[Source]
+
+
 class Story(BaseModel):
     kicker: str = Field(description="1-3 word label, e.g. 'Number theory'.")
     headline: str = Field(description="Under 12 words, concrete, no clickbait.")
@@ -52,12 +58,12 @@ class Hazard(BaseModel):
 
 
 class FrontStep(BaseModel):
-    when: str = Field(description="When it reaches or passed Boston, e.g. 'Monday evening', 'Thursday night into Friday'.")
+    when: str = Field(description="When it reaches or passed the reader's town, e.g. 'Monday evening', 'Thursday night into Friday'.")
     feature: Literal["cold front", "warm front", "stationary front", "occluded front", "low", "high", "trough"]
     status: Literal["passed", "now", "coming"] = Field(description="Relative to the morning the paper is read.")
     name: str = Field(description="Under 8 words, e.g. 'Cold front off the Great Lakes', 'Coastal low off the Carolinas'.")
     where_now: str = Field(description="Where it is at press time and how it is moving, e.g. 'Over central New York, heading east at 30 mph'. Empty if it has not formed yet.")
-    effect: str = Field(description="1-2 sentences: what changes in Boston as it arrives and passes (wind shift, temperature, dew point, clouds, rain or snow), with times.")
+    effect: str = Field(description="1-2 sentences: what changes in the reader's town as it arrives and passes (wind shift, temperature, dew point, clouds, rain or snow), with times.")
 
 
 class LocalWeather(BaseModel):
@@ -70,10 +76,11 @@ class LocalWeather(BaseModel):
     confidence: Literal["low", "moderate", "high"]
     confidence_reason: str = Field(description="One sentence grounded in the ensemble spread and the discussion.")
     plan: list[str] = Field(description="3-5 practical bullets: commute, what to wear, umbrella, best outdoor window.")
-    fronts: list[FrontStep] = Field(description="The weather map's story in order: the 2-5 fronts, lows and highs that passed Boston yesterday or will pass it in the next five days.")
+    fronts: list[FrontStep] = Field(description="The weather map's story in order: the 2-5 fronts, lows and highs that passed the reader's town yesterday or will pass it in the next five days.")
     map_outlook: str = Field(description="2-4 sentences reading the close-up forecast maps forward: what they predict "
-                             "for Boston over the next 72 hours, with times, amounts and the forecasters' confidence.")
+                             "for the reader's town over the next 72 hours, with times, amounts and the forecasters' confidence.")
     weekend: str = Field(description="One sentence.")
+    feature: Feature | None = Field(description="A special piece the context's editor_request asks for. Null when there is no request.")
     glossary: list[Term] = Field(description="1-3 terms used above that a smart non-meteorologist may not know.")
     sources: list[Source]
 

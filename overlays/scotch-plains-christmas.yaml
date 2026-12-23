@@ -1,0 +1,50 @@
+# One issue for Scotch Plains, New Jersey, with Christmas weather history.
+# Use it for a single run: pick it as the "overlay" when you start the workflow, or
+#   python -m dailyfold --overlay scotch-plains-christmas run
+# Anything here goes over config.yaml for that run only; reader.location replaces the whole place.
+
+reader:
+  location:
+    name: Scotch Plains
+    region: New Jersey
+    lat: 40.6551
+    lon: -74.3899
+    nws_office: OKX          # NWS New York/Upton covers Union County
+    office_name: New York/Upton
+    radar_site: KDIX         # Mount Holly / Fort Dix WSR-88D, the radar the NWS assigns this point
+    radar_region: NORTHEAST
+    obs_station: KEWR        # Newark Liberty, about 12 miles northeast
+    station_name: Newark
+    tide_station: "8531680"  # Sandy Hook
+    tide_name: Sandy Hook
+    marine_point: [40.45, -74.0]   # Lower New York Bay and Raritan Bay approaches
+    goes_sector: ne
+    analysis_crop: [0.49, 0.317, 0.84, 0.667]   # Great Lakes to the Gulf of Maine, centered a little west of New Jersey
+    forecast_crop: [0.0, 0.0, 0.55, 0.80]
+    # Approximate 1991-2020 Newark normals by month: [mean high, mean low] in °F.
+    normals:
+      1: [40, 26]
+      2: [43, 28]
+      3: [52, 35]
+      4: [64, 45]
+      5: [74, 55]
+      6: [83, 65]
+      7: [89, 71]
+      8: [87, 69]
+      9: [80, 62]
+      10: [68, 50]
+      11: [56, 40]
+      12: [45, 31]
+
+requests:
+  weather_local: >-
+    Write a feature on the history of weather on Christmas Eve and Christmas Day in and around
+    Scotch Plains: what the Newark and Central Park records say about how often there has been a
+    white Christmas, the warmest and coldest Christmas Eves and Christmas Days on record, and the
+    memorable storms of the season (for example snow, ice or wind on or around December 24-26), with
+    dates and numbers. End with how this year's forecast for December 24 and 25 compares with that
+    history. Use NWS New York/Upton climate pages, NOAA's records and established local reporting;
+    cite them. Put it in the feature field.
+  front: >-
+    This issue is for Scotch Plains, New Jersey, not Boston, and the forecast page carries a special
+    on Christmas Eve and Christmas weather history; mention it on the front page.

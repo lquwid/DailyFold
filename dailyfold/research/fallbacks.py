@@ -63,8 +63,8 @@ def weather_local(inp: EditionInputs) -> LocalWeather | None:
                  for a in nws.get("alerts", [])],
         forecaster_notes=truncate(key["text"], 1500) if key else "",
         confidence="moderate", confidence_reason="Digest edition: no model review today.",
-        plan=[], fronts=[], map_outlook="", weekend="",
-        glossary=[], sources=[Source(name="NWS Boston/Norton", url=(nws.get("discussion") or {}).get("url") or "https://www.weather.gov/box/")],
+        plan=[], fronts=[], map_outlook="", weekend="", feature=None,
+        glossary=[], sources=[Source(name=f"NWS {inp.settings.reader.location.office_name}".strip(), url=(nws.get("discussion") or {}).get("url") or f"https://www.weather.gov/{inp.settings.reader.location.nws_office.lower()}/")],
     )
 
 

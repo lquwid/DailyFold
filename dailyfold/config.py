@@ -25,6 +25,10 @@ class Location(BaseModel):
     tide_station: str | None = None
     marine_point: list[float] | None = None
     goes_sector: str = "ne"
+    # How the page names things: "Logan", "Boston/Norton", "Boston Harbor".
+    station_name: str = "the airport"
+    office_name: str = ""
+    tide_name: str = "the harbor"
     # Close-up front maps: the part around this place of WPC's large North America analysis and of
     # OPC's Atlantic forecast maps, as fractions of each image: [left, top, right, bottom].
     analysis_crop: list[float] | None = None
@@ -135,6 +139,9 @@ class Settings(BaseModel):
     search: SearchSettings = Field(default_factory=SearchSettings)
     notify: NotifySettings = Field(default_factory=NotifySettings)
     paths: PathSettings = Field(default_factory=PathSettings)
+    # One-off requests from the editor, by desk (e.g. weather_local: "add a history of ..."),
+    # usually set by an overlay for a single issue.
+    requests: dict[str, str] = Field(default_factory=dict)
 
     _root: Path = PrivateAttr(default=ROOT)
 
@@ -185,13 +192,33 @@ class Settings(BaseModel):
         return f"DailyFold/0.1 ({contact})"
 
 
-def load_settings(path: str | Path | None = None, preset: str | None = None) -> Settings:
-    """Read config.yaml over its cost preset (see costs.py); `preset` overrides the file's choice."""
+def load_settings(path: str | Path | None = None, preset: str | None = None,
+                  overlay: str | None = None) -> Settings:
+    """Read config.yaml over its cost preset (see costs.py); `preset` overrides the file's choice.
+    `overlay` names a file in overlays/ whose settings go over config.yaml for one run, such as a
+    different town or a special request; `reader.location` in an overlay replaces the whole place."""
     from .costs import apply_preset
 
     load_dotenv(ROOT / ".env", override=False)
     cfg_path = Path(path or os.environ.get("DAILYFOLD_CONFIG") or ROOT / "config.yaml")
     raw = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+    overlay = overlay or os.environ.get("DAILYFOLD_OVERLAY")
+    if overlay:
+        over_path = cfg_path.resolve().parent / "overlays" / f"{Path(overlay).stem}.yaml"
+        if not over_path.is_file():
+            raise SystemExit(f"No overlay {over_path.name} in overlays/")
+        raw = _overlay(raw, yaml.safe_load(over_path.read_text(encoding="utf-8")) or {})
     settings = Settings.model_validate(apply_preset(raw, preset or os.environ.get("DAILYFOLD_PRESET")))
     settings._root = cfg_path.resolve().parent
     return settings
+
+
+def _overlay(base: dict, over: dict, path: tuple[str, ...] = ()) -> dict:
+    out = dict(base)
+    for key, value in over.items():
+        here = (*path, key)
+        if isinstance(value, dict) and isinstance(out.get(key), dict) and here != ("reader", "location"):
+            out[key] = _overlay(out[key], value, here)
+        else:
+            out[key] = value
+    return out

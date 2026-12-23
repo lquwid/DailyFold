@@ -271,7 +271,7 @@ def tide_chart(events: list[dict], day: date, now_local: datetime) -> str:
         t += timedelta(minutes=20)
     if len(curve) < 3:
         return ""
-    out = [f'<svg class="chart chart-tide" viewBox="0 0 {W} {H}" role="img" aria-label="Tide curve, Boston Harbor">']
+    out = [f'<svg class="chart chart-tide" viewBox="0 0 {W} {H}" role="img" aria-label="Tide curve">']
     area = f"M{curve[0][0]:.1f},{B} " + " ".join(f"L{a:.1f},{b:.1f}" for a, b in curve) + f" L{curve[-1][0]:.1f},{B} Z"
     out.append(f'<path class="c-water" d="{area}"/>')
     out.append(f'<path class="c-tide draw" pathLength="1" d="M' + " L".join(f"{a:.1f},{b:.1f}" for a, b in curve) + '"/>')

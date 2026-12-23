@@ -178,6 +178,8 @@ def front(inp: EditionInputs) -> dict:
         entry = {k: sec.get(k) for k in ("headline", "deck", "summary") if sec.get(k)}
         if key == "weather_local":
             entry["hazards"] = sec.get("hazards", [])
+            if sec.get("feature"):
+                entry["special_feature"] = sec["feature"].get("title")
         if key == "science" and sec.get("lead"):
             entry["stories"] = [sec["lead"]["headline"]] + [s["headline"] for s in sec.get("stories", [])]
         if key == "lesson":

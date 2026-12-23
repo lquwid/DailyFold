@@ -26,6 +26,9 @@ reader:
     tide_station: "8443970"  # Boston Harbor
     marine_point: [42.35, -70.85]   # Boston Harbor approaches, for waves and water temperature
     goes_sector: ne          # GOES-19 Northeast sector
+    station_name: Logan      # how the page names the observation station, NWS office and tide gauge
+    office_name: Boston/Norton
+    tide_name: Boston Harbor
     # Close-up front maps, as fractions of the source image [left, top, right, bottom]:
     # WPC's large North America analysis (Great Lakes to the Maritimes, Ohio Valley to Labrador)
     # and OPC's Atlantic 24/48/72-hour forecasts (the western Atlantic and the East Coast).
