@@ -64,6 +64,7 @@ class FrontStep(BaseModel):
     name: str = Field(description="Under 8 words, e.g. 'Cold front off the Great Lakes', 'Coastal low off the Carolinas'.")
     where_now: str = Field(description="Where it is at press time and how it is moving, e.g. 'Over central New York, heading east at 30 mph'. Empty if it has not formed yet.")
     effect: str = Field(description="1-2 sentences: what changes in the reader's town as it arrives and passes (wind shift, temperature, dew point, clouds, rain or snow), with times.")
+    map: Literal["now", "24h", "48h", "72h"] | None = Field(description="The close-up map that shows it best as it reaches the reader's town: 'now' (this morning's analysis) or the 24-, 48- or 72-hour forecast. The page turns to that map as the reader scrolls to this item.")
 
 
 class LocalWeather(BaseModel):

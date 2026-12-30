@@ -29,10 +29,9 @@ reader:
     station_name: Logan      # how the page names the observation station, NWS office and tide gauge
     office_name: Boston/Norton
     tide_name: Boston Harbor
-    # Close-up front maps, as fractions of the source image [left, top, right, bottom]:
-    # WPC's large North America analysis (Great Lakes to the Maritimes, Ohio Valley to Labrador)
-    # and OPC's Atlantic 24/48/72-hour forecasts (the western Atlantic and the East Coast).
-    analysis_crop: [0.51, 0.27, 0.86, 0.62]
+    # Close-up front maps, as fractions of the source image [left, top, right, bottom]: the part of
+    # OPC's Atlantic analysis and 24/48/72-hour forecasts (one frame for all four) from the Great
+    # Lakes and the East Coast out over the western Atlantic.
     forecast_crop: [0.0, 0.0, 0.55, 0.80]
     # Approximate 1991-2020 Logan normals by month: [mean high, mean low] in °F. Edit freely.
     normals:

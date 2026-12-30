@@ -14,6 +14,8 @@ from pathlib import Path
 from PIL import Image
 
 from ..net import Net
+from ..render.worldmap import storm_box
+from ..wx import jtwc_storms
 from ..textutil import iso
 
 log = logging.getLogger(__name__)
@@ -54,11 +56,10 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     close = radar.get("fronts_close") or {}
     for step, label in (("now", "now"), ("h24", "24 hours ahead"), ("h48", "48 hours ahead"), ("h72", "72 hours ahead")):
         part = close.get(step) or {}
-        who = "Weather Prediction Center" if step == "now" else "Ocean Prediction Center"
         grab(f"fronts_close_{step}", part.get("url"), f"fronts-close-{step}.png",
              "Surface analysis, close-up: fronts and pressure now" if step == "now"
              else f"Surface forecast, close-up: fronts, pressure and storm tracks {label}",
-             f"NOAA/NWS {who}", crop=part.get("crop"))
+             "NOAA/NWS Ocean Prediction Center", crop=part.get("crop"))
     if radar.get("satellite_dir"):
         try:
             loop = satellite_loop(net, radar["satellite_dir"], media_dir / "satellite.webp")
@@ -77,7 +78,47 @@ def fetch_media(net: Net, local: dict | None, world: dict | None, media_dir: Pat
     for storm in (world or {}).get("storms") or []:
         grab(f"cone_{storm['id']}", storm.get("cone_image"), f"cone-{storm['id']}.png",
              f"{storm['type']} {storm['name']}: five-day forecast cone", "NOAA/NHC")
+    # Storms outside NHC's basins get a drawn map with their track; put a satellite picture of the
+    # same box under it, so open-ocean storms aren't a blank sea with a few dots.
+    known = {s.get("name") for s in (world or {}).get("storms") or []}
+    for storm in jtwc_storms((world or {}).get("events") or {}, known, 0.0, 0.0, now):
+        try:
+            bg = storm_background(net, storm["lat"], storm["lon"], now, media_dir / f"stormbg-{storm['id']}.jpg")
+            if bg:
+                media[f"stormbg_{storm['id']}"] = {**bg, "caption": f"{storm['name']}: satellite view of the area",
+                                                   "fetched_at": iso(now)}
+        except Exception as exc:
+            log.warning("storm background %s unavailable: %s", storm["id"], exc)
     return media
+
+
+def storm_background(net: Net, lat: float, lon: float, now: datetime, out_path: Path) -> dict | None:
+    """A satellite picture of exactly the box a storm map draws (see worldmap.storm_box): the
+    latest geostationary frame that sees it, else NASA's Blue Marble, which never fails."""
+    west, north, east, south = storm_box(lat, lon)
+    width, height = 1000, round(1000 * (north - south) / (east - west))
+    tries: list = []
+    geo = _satellite_for(lat, lon)
+    if geo:
+        base = (now.astimezone(timezone.utc) - timedelta(minutes=60)).replace(second=0, microsecond=0)
+        base -= timedelta(minutes=base.minute % 10)
+        tries = [(*geo, base - timedelta(minutes=m)) for m in (0, 40, 80, 140)]
+    tries.append(("BlueMarble_ShadedRelief_Bathymetry", "NASA Blue Marble via NASA GIBS", None))
+    for name, who, when in tries:
+        stamp = f"&TIME={when:%Y-%m-%dT%H:%M:%SZ}" if when else ""
+        url = (f"{GIBS}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg"
+               f"&WIDTH={width}&HEIGHT={height}&LAYERS={name},Coastlines_15m{stamp}"
+               f"&BBOX={south:.2f},{west:.2f},{north:.2f},{east:.2f}")
+        try:
+            image = Image.open(io.BytesIO(net.content(url))).convert("RGB")
+        except Exception as exc:
+            log.info("storm background %s failed: %s", name, exc)
+            continue
+        if when and _mostly_empty(image):
+            continue
+        image.save(out_path, "JPEG", quality=74, optimize=True, progressive=True)
+        return {"file": out_path.name, "source_url": url, "credit": who, "width": width, "height": height}
+    return None
 
 
 def crop_image(body: bytes, box: list[float]) -> bytes:

@@ -551,7 +551,14 @@ ul.plain li { margin-bottom: 0.4rem; }
 .frontmaps .legend .fr-key { display: inline-block; vertical-align: middle; margin: 0 0.25rem 0 0.6rem; }
 .frontmaps .legend .fr-key:first-child { margin-left: 0; }
 .frontmaps .legend .fsym { width: 32px; height: 11px; }
-@media (min-width: 760px) { .mapstory { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .mapstory.no-maps { grid-template-columns: 1fr; } }
+.mapwide { grid-column: 1 / -1; max-width: 900px; }
+.fr-here .fr-name b { box-shadow: inset 0 -0.35em 0 color-mix(in srgb, var(--line) 28%, transparent); }
+@media (min-width: 760px) {
+  .mapstory { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .mapstory.no-maps { grid-template-columns: 1fr; }
+  /* The close-up stays in view beside the fronts list while it is read. */
+  .mapcol.follow { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 3.8rem); align-self: start; }
+  .mapcol.follow img { max-height: calc(100vh - 11rem); width: auto; max-width: 100%; margin: 0 auto; }
+}
 @media (min-width: 600px) { .week-wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
 .feature { margin: 2rem 0; border-top: 3px double var(--ink); padding-top: 0.9rem; }
@@ -604,6 +611,12 @@ ul.plain li { margin-bottom: 0.4rem; }
 .stormmap .m-grid { stroke: var(--map-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .stormmap .m-equator { stroke-dasharray: 4 4; }
 .stormmap text { font-family: var(--font-sans); }
+/* Over a satellite picture: light lines and outlined labels that read on clouds and dark sea alike. */
+.stormmap.on-photo .m-grid { stroke: rgba(255, 255, 255, 0.35); }
+.stormmap.on-photo .s-tick { fill: #fff; paint-order: stroke; stroke: rgba(0, 0, 0, 0.7); stroke-width: 0.25px; }
+.stormmap.on-photo .m-label { fill: #fff; stroke: #000; }
+.stormmap.on-photo .s-track { stroke: #ffd600; }
+.stormmap.on-photo .s-fix { fill: #ffd600; stroke: #000; stroke-width: 0.15px; }
 .stormmap .s-tick { fill: var(--ink-3); }
 .stormmap .s-track { fill: none; stroke: var(--sev-extreme); stroke-linejoin: round; stroke-linecap: round; opacity: 0.7; }
 .stormmap .s-fix { fill: var(--paper); stroke: var(--sev-extreme); stroke-width: 1.5; vector-effect: non-scaling-stroke; }

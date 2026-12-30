@@ -132,7 +132,7 @@ class Renderer:
 
     # ---- view model --------------------------------------------------------------------
 
-    def view(self, e: dict) -> dict:
+    def view(self, e: dict, media: Callable[[str], dict | None] | None = None) -> dict:
         s = self.s
         meta = e["meta"]
         day = date.fromisoformat(meta["date"])
@@ -152,7 +152,7 @@ class Renderer:
             "date_long": f"{day:%A}, {day:%B} {day.day}, {day.year}",
             "generated": generated, "collected": collected,
             "wl": self._local_view(local, sections.get("weather_local") or {}, day, collected),
-            "ww": self._world_view(world, sections.get("weather_world") or {}, collected, here),
+            "ww": self._world_view(world, sections.get("weather_world") or {}, collected, here, media),
             "stats": meta.get("stats") or {},
         }
 
@@ -239,7 +239,8 @@ class Renderer:
             tide_name=names.get("tide") or (loc.tide_name if same else "Local"),
         )
 
-    def _world_view(self, world: dict, sec: dict, when: datetime, here: SimpleNamespace) -> dict:
+    def _world_view(self, world: dict, sec: dict, when: datetime, here: SimpleNamespace,
+                    media: Callable[[str], dict | None] | None = None) -> dict:
         loc = here
         cities = []
         for c in world.get("cities") or []:
@@ -250,10 +251,16 @@ class Renderer:
         storms = list(world.get("storms") or [])
         storms += jtwc_storms(world.get("events") or {}, {s.get("name") for s in storms}, loc.lat, loc.lon, when)
         # NHC storms come with NHC's forecast cone; everyone else gets a regional map with their track.
-        storm_maps = [{"key": s["id"], "svg": worldmap.storm_map(s),
-                       "caption": f"{s['name']}, {s['basin']}: position and recent track",
-                       "credit": f"{s.get('agency') or 'JTWC'} via NASA EONET"}
-                      for s in storms if s.get("agency") and s.get("lat") is not None]
+        storm_maps = []
+        for s in storms:
+            if not s.get("agency") or s.get("lat") is None:
+                continue
+            bg = media(f"stormbg_{s['id']}") if media else None
+            storm_maps.append({
+                "key": s["id"], "svg": worldmap.storm_map(s, bg["url"] if bg else None),
+                "caption": f"{s['name']}, {s['basin']}: position and recent track",
+                "credit": f"{s.get('agency') or 'JTWC'} via NASA EONET" + (f"; picture: {bg['credit']}" if bg else ""),
+            })
         ocean = world.get("ocean_storms") or []
         season = world.get("tropical_season")
         return {
@@ -273,11 +280,12 @@ class Renderer:
     def page(self, edition: dict, mode: str, *, asset_prefix: str = "", home: str = "",
              media_prefix: str = "media/", media_dir: Path | None = None, feedback_url: str = "") -> str:
         embed = mode in ("bundle", "fragment")
-        ctx = self.view(edition)
+        media = self._media(edition, media_prefix, media_dir, embed)
+        ctx = self.view(edition, media)
         ctx.update(
             mode=mode, fragment=mode == "fragment", inline=embed, fonts_url=FONTS, home=home,
             asset=lambda name: f"{asset_prefix}assets/{name}?v={_static_version()}",
-            media=self._media(edition, media_prefix, media_dir, embed),
+            media=media,
             css=Markup((STATIC / "fold.css").read_text(encoding="utf-8")) if embed else None,
             js=Markup((STATIC / "fold.js").read_text(encoding="utf-8")) if embed else None,
             live_radar=mode == "site", feedback_url=feedback_url, version=__version__,

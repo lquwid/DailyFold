@@ -308,15 +308,15 @@ def _radar(net: Net, loc: Location) -> dict:
             "day2": f"{WPC}/basicwx/94fndfd.gif",
             "day3": f"{WPC}/basicwx/96fndfd.gif",
         },
-        # The same story closer in: a crop of WPC's 4000-pixel analysis around the reader, and of
-        # OPC's Atlantic forecast maps, which draw the fronts and the lows' tracks a day, two and
-        # three days ahead.
+        # The same story closer in: OPC's Atlantic analysis and its 24/48/72-hour forecasts, which
+        # draw the fronts and the lows' tracks. All four share one map frame (the analysis is just
+        # twice the size), so one crop gives the same view at every step.
         "fronts_close": {
-            "now": {"url": f"{WPC}/sfc/lrgnamsfcwbg.gif", "crop": loc.analysis_crop},
+            "now": {"url": f"{OPC}/shtml/A_00hrsfc.gif", "crop": loc.forecast_crop},
             "h24": {"url": f"{OPC}/shtml/A_24hrsfc.gif", "crop": loc.forecast_crop},
             "h48": {"url": f"{OPC}/shtml/A_48hrsfc.gif", "crop": loc.forecast_crop},
             "h72": {"url": f"{OPC}/shtml/A_72hrsfc.gif", "crop": loc.forecast_crop},
-        } if loc.analysis_crop and loc.forecast_crop else {},
+        } if loc.forecast_crop else {},
     }
 
 

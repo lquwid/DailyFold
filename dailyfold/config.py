@@ -29,10 +29,10 @@ class Location(BaseModel):
     station_name: str = "the airport"
     office_name: str = ""
     tide_name: str = "the harbor"
-    # Close-up front maps: the part around this place of WPC's large North America analysis and of
-    # OPC's Atlantic forecast maps, as fractions of each image: [left, top, right, bottom].
-    analysis_crop: list[float] | None = None
+    # Close-up front maps: the part around this place of OPC's Atlantic analysis and 24/48/72-hour
+    # forecasts (one frame for all four), as fractions of the image: [left, top, right, bottom].
     forecast_crop: list[float] | None = None
+    analysis_crop: list[float] | None = None  # no longer used; old overlays may still set it
     normals: dict[int, list[float]] = Field(default_factory=dict)
 
 

@@ -62,7 +62,8 @@
    "status": "passed",
    "name": "Subtropical Storm Josephine",
    "where_now": "About 195 miles south-southeast of Nantucket, racing northeast over the Gulf Stream",
-   "effect": "Its rain shield pivots toward Cape Cod, but dry air from the north eats most of it; Boston gets a gusty north to northeast wind of 20 to 30 mph instead."
+   "effect": "Its rain shield pivots toward Cape Cod, but dry air from the north eats most of it; Boston gets a gusty north to northeast wind of 20 to 30 mph instead.",
+   "map": "now"
   },
   {
    "when": "Thursday night into Saturday",
@@ -70,7 +71,8 @@
    "status": "coming",
    "name": "High pressure from the Great Lakes",
    "where_now": "Centered over Ontario, drifting southeast",
-   "effect": "Winds ease Friday evening and skies stay clear. If the wind goes calm, the interior drops into the upper 20s to mid-30s by Saturday morning."
+   "effect": "Winds ease Friday evening and skies stay clear. If the wind goes calm, the interior drops into the upper 20s to mid-30s by Saturday morning.",
+   "map": "24h"
   },
   {
    "when": "Tuesday",
@@ -78,7 +80,8 @@
    "status": "coming",
    "name": "Cold front from southern Canada",
    "where_now": "Not yet formed: expected to drop out of Quebec early next week",
-   "effect": "It sits between two strong highs, so it may stall or slide through dry. Behind it, the middle of next week turns cooler."
+   "effect": "It sits between two strong highs, so it may stall or slide through dry. Behind it, the middle of next week turns cooler.",
+   "map": "48h"
   }
  ],
  "map_outlook": "On the 24-hour map Josephine's remnant low is well east of Nova Scotia and the high over the Great Lakes sits on top of New England, so Friday and Saturday stay dry with light wind. The 72-hour map brings the next cold front into western New York; WPC times it here late Tuesday with a band of showers.",
@@ -110,5 +113,6 @@
    "name": "NHC advisory on Josephine",
    "url": "https://www.nhc.noaa.gov/text/MIATCPAT5.shtml"
   }
- ]
+ ],
+ "feature": null
 }
