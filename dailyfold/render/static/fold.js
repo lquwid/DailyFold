@@ -301,22 +301,43 @@
     const grow = () => { area.style.height = "auto"; area.style.height = area.scrollHeight + 2 + "px"; };
     const saved = store.get(key, null);
     if (saved && saved.text) { area.value = saved.text; actions.hidden = false; sendBtn.hidden = false; status.textContent = "Saved"; }
+    // Notes save as you type (and when you leave the box or the page), so nothing typed or
+    // dictated is lost for want of a tap. The editor's feedback channel gets a note once it settles.
+    let timer = null;
+    let sent = (saved && saved.text) || "";
+    const persist = () => {
+      clearTimeout(timer);
+      timer = null;
+      const text = area.value.trim();
+      const current = (store.get(key, null) || {}).text || "";
+      if (text === current) return text;
+      if (!text) {
+        try { localStorage.removeItem("df:" + key); } catch { /* ignore */ }
+        status.textContent = current ? "Removed" : "";
+        sendBtn.hidden = true;
+      } else {
+        store.set(key, { ref, edition, order: myOrder, text, at: new Date().toISOString(), ...noteContext(box) });
+        status.textContent = "Saved";
+        sendBtn.hidden = false;
+      }
+      refreshPanel();
+      return text;
+    };
+    const settle = () => {
+      const text = persist();
+      if (text && text !== sent) { sent = text; send(ref, "note", text); }
+    };
     area.addEventListener("input", () => {
       grow();
-      const current = (store.get(key, null) || {}).text || "";
-      actions.hidden = !area.value.trim() && !current;
-      if (area.value.trim() !== current) status.textContent = "";
+      actions.hidden = !area.value.trim() && !(store.get(key, null) || {}).text;
+      clearTimeout(timer);
+      timer = setTimeout(persist, 600);
     });
     area.addEventListener("focus", grow);
-    save.addEventListener("click", () => {
-      const text = area.value.trim();
-      if (!text) { try { localStorage.removeItem("df:" + key); } catch { /* ignore */ } status.textContent = "Removed"; sendBtn.hidden = true; refreshPanel(); return; }
-      store.set(key, { ref, edition, order: myOrder, text, at: new Date().toISOString(), ...noteContext(box) });
-      status.textContent = "Saved";
-      sendBtn.hidden = false;
-      send(ref, "note", text);
-      refreshPanel();
-    });
+    area.addEventListener("blur", settle);
+    window.addEventListener("pagehide", settle);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") settle(); });
+    save.addEventListener("click", settle);
     sendBtn.addEventListener("click", () => {
       const n = store.get(key, null);
       if (n) deliver(request([n]), status);
@@ -336,7 +357,7 @@
           area.value = (before ? before + " " : "") + said;
           area.dispatchEvent(new Event("input"));
         };
-        const end = () => { rec = null; mic.setAttribute("aria-pressed", "false"); status.textContent = area.value.trim() ? "Tap Save note to keep it" : ""; };
+        const end = () => { rec = null; mic.setAttribute("aria-pressed", "false"); settle(); };
         rec.onend = end;
         rec.onerror = (ev) => { status.textContent = ev.error === "not-allowed" ? "Microphone blocked: use the keyboard's mic" : ""; end(); };
         mic.setAttribute("aria-pressed", "true");
