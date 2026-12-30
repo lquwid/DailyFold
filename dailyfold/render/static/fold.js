@@ -99,6 +99,34 @@
     if (first && first.hasAttribute("data-live")) select(first);
   });
 
+  /* ---- front maps: swipe between steps; the close-up turns to the front being read --- */
+  const stepTo = (fig, tab) => { if (tab && tab.getAttribute("aria-selected") !== "true") tab.click(); };
+  document.querySelectorAll("[data-swipe]").forEach((fig) => {
+    const tabs = [...fig.querySelectorAll("[role=tab]")];
+    let x0 = null, y0 = null;
+    fig.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    fig.addEventListener("touchend", (ev) => {
+      if (x0 === null) return;
+      const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      stepTo(fig, tabs[Math.min(tabs.length - 1, Math.max(0, i + (dx < 0 ? 1 : -1)))]);
+    });
+  });
+  const follow = document.querySelector("[data-follow]");
+  const items = [...document.querySelectorAll(".fronts [data-map]")];
+  if (follow && items.length && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((entries) => {
+      if (!window.matchMedia("(min-width: 760px)").matches) return;
+      const hit = entries.filter((en) => en.isIntersecting).map((en) => en.target)[0];
+      if (!hit) return;
+      items.forEach((li) => li.classList.toggle("fr-here", li === hit));
+      stepTo(follow, follow.querySelector(`[aria-controls="p-${hit.dataset.map}"]`));
+    }, { rootMargin: "-35% 0px -50% 0px" });
+    items.forEach((li) => seen.observe(li));
+  }
+
   function load(tag, attrs) {
     return new Promise((resolve, reject) => {
       const el = document.createElement(tag);

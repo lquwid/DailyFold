@@ -93,7 +93,8 @@
     {% if w.fronts %}
     <ol class="fronts">
       {% for f in w.fronts %}
-      <li class="fr fr-{{ f.status }}">
+      {% set step = {'now': 'now', '24h': 'h24', '48h': 'h48', '72h': 'h72'}.get(f.map) or ('h24' if f.status == 'coming' else 'now') %}
+      <li class="fr fr-{{ f.status }}" data-map="fronts_close_{{ step }}">
         <span class="fr-sym" aria-hidden="true">{{ front_symbol(f.feature) }}</span>
         <div class="fr-text">
           <p class="fr-when">{{ f.when }} · {{ {'passed': 'passed', 'now': 'now', 'coming': 'ahead'}[f.status] }}</p>
@@ -113,9 +114,12 @@
     </div>
     {% endif %}
     </div>
-    {% if map_panels or close_panels %}<div class="mapcol">
-    {% for title, note, panels in [('The Northeast, close up', 'Great Lakes to the Maritimes · red arrows show where each low is heading', close_panels), ('The whole country', 'Forecast maps also shade where rain and snow fall', map_panels)] if panels %}
-    <figure class="frontmaps">
+    {# The close-up sits beside the list and follows it (it turns to each front's map as the reader
+       scrolls); the national maps get their own full-width row below. #}
+    {% set figs = [('The Northeast, close up', 'Same view at every step · red arrows show where each low is heading', close_panels, 'mapcol follow'), ('The whole country', 'Forecast maps also shade where rain and snow fall', map_panels, 'mapcol' if not close_panels else 'mapwide')] %}
+    {% for title, note, panels, place in figs if panels %}
+    <div class="{{ place }}">
+    <figure class="frontmaps"{% if 'follow' in place %} data-follow{% endif %} data-swipe>
       <figcaption class="fig-head"><span class="fig-title">{{ title }}</span><span class="meta">{{ note }}</span></figcaption>
       <div class="tabs" role="tablist" data-tabs>
         {% for key, label, m in panels %}<button type="button" class="tab" role="tab" id="t-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
@@ -126,10 +130,10 @@
         <p class="panel-cap">{{ m.caption }} · {{ m.credit }} · tap to open full size</p>
       </div>
       {% endfor %}
-      {% if loop.last %}<p class="legend"><span class="fr-key">{{ front_symbol('cold front') }}</span>Cold front <span class="fr-key">{{ front_symbol('warm front') }}</span>Warm front <span class="fr-key">{{ front_symbol('occluded front') }}</span>Occluded <span class="fr-key">{{ front_symbol('stationary front') }}</span>Stationary</p>{% endif %}
+      {% if loop.first %}<p class="legend"><span class="fr-key">{{ front_symbol('cold front') }}</span>Cold front <span class="fr-key">{{ front_symbol('warm front') }}</span>Warm front <span class="fr-key">{{ front_symbol('occluded front') }}</span>Occluded <span class="fr-key">{{ front_symbol('stationary front') }}</span>Stationary · swipe the map to step through time</p>{% endif %}
     </figure>
+    </div>
     {% endfor %}
-    </div>{% endif %}
   </div>
   {% endif %}
 
