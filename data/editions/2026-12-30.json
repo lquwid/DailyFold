@@ -1,0 +1,4014 @@
+{
+ "meta": {
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T05:57:15+00:00",
+  "version": "0.1.0",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "stats": {
+   "collect": {
+    "feeds": 37,
+    "added": 178,
+    "by_section": {
+     "science": 90,
+     "weather_world": 18,
+     "ai": 70
+    },
+    "errors": {},
+    "search": {
+     "skipped": "search.provider is none"
+    },
+    "feedback_pulled": 0
+   },
+   "store": {
+    "items": 1867,
+    "sources": 36,
+    "clusters": 1722,
+    "featured": 99,
+    "editions": 3,
+    "lessons": 3,
+    "builds": 3
+   },
+   "desks": [
+    {
+     "desk": "weather_local",
+     "status": "ok (used today's saved research notes)",
+     "seconds": 24.9,
+     "calls": 1,
+     "input_tokens": 21244,
+     "output_tokens": 3347,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.076
+    },
+    {
+     "desk": "weather_world",
+     "status": "ok (used today's saved research notes)",
+     "seconds": 24.6,
+     "calls": 1,
+     "input_tokens": 17044,
+     "output_tokens": 3684,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.0709
+    },
+    {
+     "desk": "science",
+     "status": "ok (used today's saved research notes)",
+     "seconds": 31.7,
+     "calls": 1,
+     "input_tokens": 18958,
+     "output_tokens": 4725,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.0852
+    },
+    {
+     "desk": "ai",
+     "status": "ok (used today's saved research notes)",
+     "seconds": 59.0,
+     "calls": 1,
+     "input_tokens": 18004,
+     "output_tokens": 8649,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.1225,
+     "style": [
+      "unlock"
+     ]
+    },
+    {
+     "desk": "lesson",
+     "status": "ok (used today's saved research notes)",
+     "seconds": 37.8,
+     "calls": 1,
+     "input_tokens": 11367,
+     "output_tokens": 5484,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.0776
+    },
+    {
+     "desk": "front",
+     "status": "ok",
+     "seconds": 5.7,
+     "calls": 1,
+     "input_tokens": 4587,
+     "output_tokens": 712,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0,
+     "web_searches": 0,
+     "web_fetches": 0,
+     "cost_usd": 0.0163
+    }
+   ],
+   "usage": {
+    "calls": 6,
+    "input_tokens": 91204,
+    "output_tokens": 26601,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "web_searches": 0,
+    "web_fetches": 0,
+    "cost_usd": 0.4484
+   },
+   "candidates": {
+    "science": 30,
+    "ai": 30,
+    "weather_world": 5
+   }
+  }
+ },
+ "data": {
+  "weather_local": {
+   "place": "Boston",
+   "region": "Massachusetts",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "office": "BOX",
+   "radar_site": "KBOX",
+   "station": "KBOS",
+   "collected_at": "2026-12-30T05:49:52+00:00",
+   "errors": {},
+   "names": {
+    "station": "Logan",
+    "office": "Boston/Norton",
+    "tide": "Boston Harbor"
+   },
+   "nws": {
+    "office": "BOX",
+    "grid": [
+     71,
+     101
+    ],
+    "zone": "MAZ015",
+    "updated": "2026-12-30T03:11:10+00:00",
+    "periods": [
+     {
+      "name": "Tonight",
+      "start": "2026-12-29T22:00:00-05:00",
+      "end": "2026-12-30T06:00:00-05:00",
+      "is_day": false,
+      "temp": 31,
+      "pop": 8,
+      "wind": "3 to 7 mph",
+      "wind_dir": "W",
+      "short": "Mostly Cloudy",
+      "detail": "Mostly cloudy, with a low around 31. West wind 3 to 7 mph.",
+      "icon": "cloudy"
+     },
+     {
+      "name": "Wednesday",
+      "start": "2026-12-30T06:00:00-05:00",
+      "end": "2026-12-30T18:00:00-05:00",
+      "is_day": true,
+      "temp": 39,
+      "pop": 31,
+      "wind": "6 to 12 mph",
+      "wind_dir": "NW",
+      "short": "Scattered Snow Showers",
+      "detail": "Scattered snow showers between 7am and 1pm, then scattered rain showers between 1pm and 3pm. Partly sunny, with a high near 39. Northwest wind 6 to 12 mph, with gusts as high as 22 mph. Chance of precipitation is 30%. New snow accumulation of less than one inch possible.",
+      "icon": "snow"
+     },
+     {
+      "name": "Wednesday Night",
+      "start": "2026-12-30T18:00:00-05:00",
+      "end": "2026-12-31T06:00:00-05:00",
+      "is_day": false,
+      "temp": 27,
+      "pop": 0,
+      "wind": "8 mph",
+      "wind_dir": "NW",
+      "short": "Mostly Clear",
+      "detail": "Mostly clear, with a low around 27. Northwest wind around 8 mph.",
+      "icon": "partly-night"
+     },
+     {
+      "name": "Thursday",
+      "start": "2026-12-31T06:00:00-05:00",
+      "end": "2026-12-31T18:00:00-05:00",
+      "is_day": true,
+      "temp": 40,
+      "pop": 0,
+      "wind": "3 to 8 mph",
+      "wind_dir": "NW",
+      "short": "Sunny",
+      "detail": "Sunny, with a high near 40. Northwest wind 3 to 8 mph.",
+      "icon": "partly-day"
+     },
+     {
+      "name": "Thursday Night",
+      "start": "2026-12-31T18:00:00-05:00",
+      "end": "2027-01-01T06:00:00-05:00",
+      "is_day": false,
+      "temp": 27,
+      "pop": 0,
+      "wind": "3 mph",
+      "wind_dir": "NW",
+      "short": "Mostly Clear",
+      "detail": "Mostly clear, with a low around 27. Northwest wind around 3 mph.",
+      "icon": "partly-night"
+     },
+     {
+      "name": "New Year's Day",
+      "start": "2027-01-01T06:00:00-05:00",
+      "end": "2027-01-01T18:00:00-05:00",
+      "is_day": true,
+      "temp": 43,
+      "pop": 0,
+      "wind": "3 mph",
+      "wind_dir": "SW",
+      "short": "Mostly Sunny",
+      "detail": "Mostly sunny, with a high near 43. Southwest wind around 3 mph.",
+      "icon": "partly-day"
+     },
+     {
+      "name": "Friday Night",
+      "start": "2027-01-01T18:00:00-05:00",
+      "end": "2027-01-02T06:00:00-05:00",
+      "is_day": false,
+      "temp": 31,
+      "pop": 14,
+      "wind": "3 mph",
+      "wind_dir": "W",
+      "short": "Mostly Cloudy",
+      "detail": "Mostly cloudy, with a low around 31. West wind around 3 mph.",
+      "icon": "cloudy"
+     },
+     {
+      "name": "Saturday",
+      "start": "2027-01-02T06:00:00-05:00",
+      "end": "2027-01-02T18:00:00-05:00",
+      "is_day": true,
+      "temp": 41,
+      "pop": 27,
+      "wind": "7 mph",
+      "wind_dir": "NW",
+      "short": "Chance Rain And Snow",
+      "detail": "A chance of rain and snow. Partly sunny, with a high near 41. Northwest wind around 7 mph. Chance of precipitation is 30%.",
+      "icon": "snow"
+     },
+     {
+      "name": "Saturday Night",
+      "start": "2027-01-02T18:00:00-05:00",
+      "end": "2027-01-03T06:00:00-05:00",
+      "is_day": false,
+      "temp": 28,
+      "pop": 26,
+      "wind": "6 to 9 mph",
+      "wind_dir": "N",
+      "short": "Chance Rain And Snow",
+      "detail": "A chance of rain and snow. Mostly cloudy, with a low around 28. North wind 6 to 9 mph. Chance of precipitation is 30%.",
+      "icon": "snow"
+     },
+     {
+      "name": "Sunday",
+      "start": "2027-01-03T06:00:00-05:00",
+      "end": "2027-01-03T18:00:00-05:00",
+      "is_day": true,
+      "temp": 39,
+      "pop": 14,
+      "wind": "9 mph",
+      "wind_dir": "N",
+      "short": "Mostly Sunny",
+      "detail": "Mostly sunny, with a high near 39. North wind around 9 mph.",
+      "icon": "partly-day"
+     },
+     {
+      "name": "Sunday Night",
+      "start": "2027-01-03T18:00:00-05:00",
+      "end": "2027-01-04T06:00:00-05:00",
+      "is_day": false,
+      "temp": 26,
+      "pop": 7,
+      "wind": "8 mph",
+      "wind_dir": "N",
+      "short": "Mostly Clear",
+      "detail": "Mostly clear, with a low around 26. North wind around 8 mph.",
+      "icon": "partly-night"
+     },
+     {
+      "name": "Monday",
+      "start": "2027-01-04T06:00:00-05:00",
+      "end": "2027-01-04T18:00:00-05:00",
+      "is_day": true,
+      "temp": 39,
+      "pop": 2,
+      "wind": "3 to 7 mph",
+      "wind_dir": "N",
+      "short": "Sunny",
+      "detail": "Sunny, with a high near 39. North wind 3 to 7 mph.",
+      "icon": "partly-day"
+     },
+     {
+      "name": "Monday Night",
+      "start": "2027-01-04T18:00:00-05:00",
+      "end": "2027-01-05T06:00:00-05:00",
+      "is_day": false,
+      "temp": 28,
+      "pop": 7,
+      "wind": "5 mph",
+      "wind_dir": "N",
+      "short": "Partly Cloudy",
+      "detail": "Partly cloudy, with a low around 28. North wind around 5 mph.",
+      "icon": "partly-night"
+     },
+     {
+      "name": "Tuesday",
+      "start": "2027-01-05T06:00:00-05:00",
+      "end": "2027-01-05T18:00:00-05:00",
+      "is_day": true,
+      "temp": 43,
+      "pop": 12,
+      "wind": "6 mph",
+      "wind_dir": "NW",
+      "short": "Mostly Sunny",
+      "detail": "Mostly sunny, with a high near 43. Northwest wind around 6 mph.",
+      "icon": "partly-day"
+     }
+    ],
+    "alerts": [],
+    "observation": {
+     "time": "2026-12-30T05:05:00+00:00",
+     "text": "Clear",
+     "temp_f": 36,
+     "dewpoint_f": 27,
+     "feels_f": 29,
+     "humidity": 69,
+     "wind_mph": 8,
+     "gust_mph": null,
+     "wind_dir": "W",
+     "pressure_mb": 1007.8,
+     "pressure_in": 29.76,
+     "visibility_mi": 10.0,
+     "icon": "clear-night"
+    },
+    "discussion": {
+     "issued": "2026-12-29T23:34:00+00:00",
+     "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD",
+     "sections": [
+      {
+       "name": "What Has Changed",
+       "text": "Numerous River Flood Warnings remain in effect, including major flooding forecast along the Pawtuxet River at Cranston. Little change to the overall forecast thinking for Wednesday morning, with a period of light snow or flurries. Any accumulations would be very light and limited to less than an inch."
+      },
+      {
+       "name": "Key Messages",
+       "text": "- Many rivers remain in minor to moderate flood, with major flooding along the Pawtuxet River at Cranston. Dry/tranquil weather tonight.\n\n- Other than a period of light snow or flurries Wednesday morning, dry weather prevails, along with seasonably cold temperatures.\n\n- Next chance of meaningful precip will be around Saturday, with a chance of rain and/or snow"
+      },
+      {
+       "name": "Discussion",
+       "text": "KEY MESSAGE 1...Many rivers remain in minor to moderate flood, with major flooding along the Pawtuxet River at Cranston. Dry/tranquil weather tonight.\n\nNumerous rivers remain in flood after yesterday's heavy rainfall, with most locations receiving 1.5 to 3.0 inches, except 4 to 5 inches across Northeast MA, including Worcester county. This is in addition to the 3-5 inches of rain from the Christmas Eve storm. Thus, up to two months of rainfall in five days! Most of the rivers have crested or will within the next day or two. Thankfully, mainly dry weather prevails in the forecast, but it will take most rivers multiple days/late week before dropping below flood stage. View water.noaa.gov to see all the hydrographs for individual locations.\n\nQuiet/dry weather tonight and seasonably cold. Gusty west winds will diminish with sunset along with diurnal clouds giving way to mostly clear conditions. Lows mainly 25-30 outside of the urban areas and the coastline, where lows will fall into the low 30s. These subfreezing temps outside the urbans areas will be sufficient for any standing water from swollen rivers/stream/creeks to yield some icy spots on area roadways. Thus, heads up to morning commuters.\n\nKEY MESSAGE 2...Other than a period of light snow or flurries Wednesday morning, dry weather prevails, along with seasonably cold temperatures.\n\nStrong short wave trough rounding the base of the mid level trough over the Mid Atlc, pivots up the coastline and takes on a negative tilt as it advects across SNE Wed morning. Modest forcing for ascent accompanying this feature, however a lack of deep layer moisture. In fact, model soundings struggle to saturate the column. This also is evident in models only offering chance pops and cloud bases 3,000- 4,000 ft, which is difficult to get accumulating snow. Most of the model guid only offers a few hundreds of qpf, which seems reasonable for this type of event. Hence, only expecting a trace to a half inch in most locations. Upper end/worst case scenario would be 1-2\" (higher terrain given marginal surface temps and light snow intensity) if models underestimate deep layer moisture given trough taking on a negative tilt. However, the more likely scenario is a trace to a half inch and confined to non-paved surfaces outside the high terrain given marginal surface temps. Otherwise, light snow/flurries ending around midday followed by a dry and blustery afternoon. Seasonably cold with highs 35-40, feeling cooler with the chilly NW breeze 10-20 mph.\n\nKEY MESSAGE 3...Next chance of meaningful precip will be around Saturday, with a chance of rain and/or snow\n\nAll model guidance has a robust short wave trough in the WNW flow aloft approaching SNE Sat. The dilemma is how quickly can this positive/open tilt trough transition to a closed wave before moving offshore. Large spread remains in the 12z guidance and given still 4 days away, all of these solutions are in play. Thus, not much else to add other than a chance of rain and/or snow, with accumulations possible. Stay tuned!"
+      },
+      {
+       "name": "Aviation /00Z Wednesday Through Sunday/",
+       "text": "Forecaster Confidence Levels...\n\nLow - less than 30 percent. Moderate - 30 to 60 percent. High - greater than 60 percent.\n\n00z TAF Update:\n\nTonight: High confidence.\n\nBKN/OVC mainly VFR ceilings, with periodic MVFR ceilings possible around ORH. WNW winds around 8-12 kt with gusts in the low 20s kt range through about 04z, then gusts should ease with WNW winds around 5-10 overnight. Around 10z, may start to see very light SHSN break out near the south coast, then begin to move northward into HFD-PVD-SE MA corridor by 12z but visbys should be unrestricted.\n\nWednesday: Moderate confidence.\n\nCeilings VFR to MVFR, with periods of flurries or light snow showers between 12-17z from SW to NE. TEMPO'd in visbys down to 3-4 SM in steadier light snow showers but significant visby restriction worse than that is not expected. Snow accumulations less than 0.5 inches, and nearly all of that is on non- asphalt/non-runway surfaces. There may be bands of ocean-effect cloudiness offshore of BOS affecting Cape Cod as precip ends, and there could be lingering rain/snow showers affecting the Cape terminals into the afternoon, but should trend SCT-BKN VFR decks elsewhere. NW winds increasing 15-20 kt in the afternoon.\n\nWed night...high confidence.\n\nVFR, dry weather and NW winds easing.\n\nKBOS Terminal...Moderate confidence in TAF. Period of light snow/flurries 12z-16z Wed in marginal VFR/MVFR conditions. Given surface temps at or above freezing, along with light snow intensity, snow accumulations of 0.5 inch or less and mainly on non paved surfaces.\n\nKBDL Terminal...Moderate confidence in TAF. Period of light snow/flurries 10z-14z Wed in marginal VFR/MVFR conditions. Given light snow intensity, snow accumulations of 0.5 inch or less.\n\nOutlook /Thursday through Sunday/...\n\nThursday through Friday Night: VFR.\n\nSaturday: VFR. Chance RA, slight chance SN.\n\nSaturday Night: VFR. Breezy. Chance RA, slight chance SN.\n\nSunday: VFR. Breezy."
+      },
+      {
+       "name": "Marine",
+       "text": "Forecaster Confidence Levels...\n\nLow - less than 30 percent. Moderate - 30 to 60 percent. High - greater than 60 percent.\n\nThrough tonight...High confidence.\n\nWest winds 20-30 kt diminishing with sunset and further overnight. Dry weather and good vsby.\n\nWednesday...high confidence.\n\nDeveloping low pres tracks east of the MA waters across Georges Bank and then into the Maritimes. Light NNW winds in the morning, increase to 15-25 kt in the afternoon. Some morning snow showers/flurries may limit vsby to around 6 nm at times.\n\nWednesday night...high confidence.\n\nAs Maritime low moves farther away, NW winds slowly ease. Dry weather and good vsby for the MA/RI waters.\n\nOutlook /Thursday through Sunday/...\n\nThursday through New Years Day: Winds less than 25 kt. Seas up to 5 ft.\n\nFriday Night: Winds less than 25 kt. Areas of seas approaching 5 ft. Slight chance of rain.\n\nSaturday: Winds less than 25 kt. Seas up to 5 ft. Chance of rain.\n\nSaturday Night: Low risk for Small Craft Advisory winds with gusts up to 30 kt. Seas up to 5 ft. Chance of rain.\n\nSunday: Strong winds with local gusts up to 30 kt. Rough seas up to 8 ft. Slight chance of rain, slight chance of snow."
+      },
+      {
+       "name": "Box Watches/Warnings/Advisories",
+       "text": "CT...None. MA...None. RI...None. MARINE...Small Craft Advisory until 7 PM EST this evening for ANZ230- 231. Small Craft Advisory until 7 AM EST Wednesday for ANZ232>235- 237-251. Small Craft Advisory until 7 PM EST Wednesday for ANZ250- 254>256."
+      }
+     ]
+    }
+   },
+   "model": {
+    "current": {
+     "time": "2026-12-30T00:45",
+     "interval": 900,
+     "temperature_2m": 32.0,
+     "apparent_temperature": 25.4,
+     "relative_humidity_2m": 86,
+     "weather_code": 0,
+     "is_day": 0,
+     "wind_speed_10m": 5.3,
+     "wind_gusts_10m": 17.7,
+     "wind_direction_10m": 264,
+     "pressure_msl": 1007.6,
+     "cloud_cover": 0
+    },
+    "hourly": [
+     {
+      "time": "2026-12-29T22:00",
+      "temperature_2m": 33.1,
+      "apparent_temperature": 26.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.2,
+      "wind_gusts_10m": 15.9,
+      "wind_direction_10m": 267,
+      "cloud_cover": 1,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-29T23:00",
+      "temperature_2m": 32.3,
+      "apparent_temperature": 25.9,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.4,
+      "wind_gusts_10m": 14.5,
+      "wind_direction_10m": 241,
+      "cloud_cover": 3,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T00:00",
+      "temperature_2m": 32.1,
+      "apparent_temperature": 25.5,
+      "precipitation_probability": 1,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.1,
+      "wind_gusts_10m": 16.3,
+      "wind_direction_10m": 252,
+      "cloud_cover": 1,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T01:00",
+      "temperature_2m": 32.0,
+      "apparent_temperature": 25.6,
+      "precipitation_probability": 1,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.7,
+      "wind_gusts_10m": 19.0,
+      "wind_direction_10m": 278,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T02:00",
+      "temperature_2m": 32.0,
+      "apparent_temperature": 25.9,
+      "precipitation_probability": 1,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.3,
+      "wind_gusts_10m": 18.6,
+      "wind_direction_10m": 289,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T03:00",
+      "temperature_2m": 32.0,
+      "apparent_temperature": 25.5,
+      "precipitation_probability": 1,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.0,
+      "wind_gusts_10m": 19.9,
+      "wind_direction_10m": 299,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T04:00",
+      "temperature_2m": 32.1,
+      "apparent_temperature": 25.1,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 6.1,
+      "wind_gusts_10m": 21.9,
+      "wind_direction_10m": 310,
+      "cloud_cover": 100,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T05:00",
+      "temperature_2m": 32.0,
+      "apparent_temperature": 26.5,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 2.6,
+      "wind_gusts_10m": 15.4,
+      "wind_direction_10m": 266,
+      "cloud_cover": 100,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T06:00",
+      "temperature_2m": 32.4,
+      "apparent_temperature": 25.8,
+      "precipitation_probability": 5,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 5.5,
+      "wind_gusts_10m": 18.6,
+      "wind_direction_10m": 313,
+      "cloud_cover": 100,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T07:00",
+      "temperature_2m": 32.6,
+      "apparent_temperature": 25.2,
+      "precipitation_probability": 6,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 7.2,
+      "wind_gusts_10m": 21.3,
+      "wind_direction_10m": 308,
+      "cloud_cover": 100,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T08:00",
+      "temperature_2m": 32.4,
+      "apparent_temperature": 24.5,
+      "precipitation_probability": 6,
+      "precipitation": 0.012,
+      "weather_code": 73,
+      "wind_speed_10m": 9.1,
+      "wind_gusts_10m": 21.9,
+      "wind_direction_10m": 307,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T09:00",
+      "temperature_2m": 33.4,
+      "apparent_temperature": 25.7,
+      "precipitation_probability": 14,
+      "precipitation": 0.008,
+      "weather_code": 71,
+      "wind_speed_10m": 8.1,
+      "wind_gusts_10m": 22.4,
+      "wind_direction_10m": 306,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T10:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 25.6,
+      "precipitation_probability": 26,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 10.1,
+      "wind_gusts_10m": 22.1,
+      "wind_direction_10m": 299,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T11:00",
+      "temperature_2m": 34.3,
+      "apparent_temperature": 25.4,
+      "precipitation_probability": 18,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 11.2,
+      "wind_gusts_10m": 23.5,
+      "wind_direction_10m": 298,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T12:00",
+      "temperature_2m": 35.0,
+      "apparent_temperature": 25.8,
+      "precipitation_probability": 7,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 11.9,
+      "wind_gusts_10m": 23.5,
+      "wind_direction_10m": 299,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T13:00",
+      "temperature_2m": 35.4,
+      "apparent_temperature": 25.8,
+      "precipitation_probability": 6,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 12.5,
+      "wind_gusts_10m": 24.2,
+      "wind_direction_10m": 305,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T14:00",
+      "temperature_2m": 34.7,
+      "apparent_temperature": 24.9,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 12.9,
+      "wind_gusts_10m": 25.9,
+      "wind_direction_10m": 305,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T15:00",
+      "temperature_2m": 34.7,
+      "apparent_temperature": 25.4,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 1,
+      "wind_speed_10m": 12.0,
+      "wind_gusts_10m": 26.8,
+      "wind_direction_10m": 304,
+      "cloud_cover": 47,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T16:00",
+      "temperature_2m": 33.7,
+      "apparent_temperature": 25.8,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 1,
+      "wind_speed_10m": 8.6,
+      "wind_gusts_10m": 24.2,
+      "wind_direction_10m": 294,
+      "cloud_cover": 47,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-30T17:00",
+      "temperature_2m": 32.2,
+      "apparent_temperature": 24.7,
+      "precipitation_probability": 3,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 7.2,
+      "wind_gusts_10m": 24.2,
+      "wind_direction_10m": 290,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T18:00",
+      "temperature_2m": 32.2,
+      "apparent_temperature": 25.4,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.6,
+      "wind_gusts_10m": 22.6,
+      "wind_direction_10m": 291,
+      "cloud_cover": 1,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T19:00",
+      "temperature_2m": 32.1,
+      "apparent_temperature": 25.2,
+      "precipitation_probability": 1,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.8,
+      "wind_gusts_10m": 22.6,
+      "wind_direction_10m": 291,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T20:00",
+      "temperature_2m": 32.1,
+      "apparent_temperature": 25.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.6,
+      "wind_gusts_10m": 22.1,
+      "wind_direction_10m": 289,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T21:00",
+      "temperature_2m": 32.0,
+      "apparent_temperature": 25.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.1,
+      "wind_gusts_10m": 23.0,
+      "wind_direction_10m": 291,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T22:00",
+      "temperature_2m": 31.8,
+      "apparent_temperature": 24.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 7.0,
+      "wind_gusts_10m": 25.9,
+      "wind_direction_10m": 303,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-30T23:00",
+      "temperature_2m": 31.4,
+      "apparent_temperature": 23.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 8.2,
+      "wind_gusts_10m": 27.7,
+      "wind_direction_10m": 309,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T00:00",
+      "temperature_2m": 31.3,
+      "apparent_temperature": 22.8,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 8.5,
+      "wind_gusts_10m": 28.4,
+      "wind_direction_10m": 305,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T01:00",
+      "temperature_2m": 31.1,
+      "apparent_temperature": 23.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.5,
+      "wind_gusts_10m": 25.9,
+      "wind_direction_10m": 294,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T02:00",
+      "temperature_2m": 31.1,
+      "apparent_temperature": 23.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.0,
+      "wind_gusts_10m": 21.7,
+      "wind_direction_10m": 299,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T03:00",
+      "temperature_2m": 31.1,
+      "apparent_temperature": 24.2,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.9,
+      "wind_gusts_10m": 20.4,
+      "wind_direction_10m": 286,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T04:00",
+      "temperature_2m": 31.2,
+      "apparent_temperature": 24.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.7,
+      "wind_gusts_10m": 20.4,
+      "wind_direction_10m": 286,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T05:00",
+      "temperature_2m": 31.3,
+      "apparent_temperature": 24.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.5,
+      "wind_gusts_10m": 17.4,
+      "wind_direction_10m": 278,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T06:00",
+      "temperature_2m": 31.3,
+      "apparent_temperature": 24.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.2,
+      "wind_gusts_10m": 18.1,
+      "wind_direction_10m": 279,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T07:00",
+      "temperature_2m": 31.3,
+      "apparent_temperature": 23.8,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.5,
+      "wind_gusts_10m": 21.0,
+      "wind_direction_10m": 292,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T08:00",
+      "temperature_2m": 31.8,
+      "apparent_temperature": 23.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 8.0,
+      "wind_gusts_10m": 22.8,
+      "wind_direction_10m": 299,
+      "cloud_cover": 0,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T09:00",
+      "temperature_2m": 33.5,
+      "apparent_temperature": 24.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 9.8,
+      "wind_gusts_10m": 26.8,
+      "wind_direction_10m": 307,
+      "cloud_cover": 83,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T10:00",
+      "temperature_2m": 35.0,
+      "apparent_temperature": 25.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 10.5,
+      "wind_gusts_10m": 27.3,
+      "wind_direction_10m": 313,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T11:00",
+      "temperature_2m": 36.4,
+      "apparent_temperature": 27.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 10.6,
+      "wind_gusts_10m": 25.9,
+      "wind_direction_10m": 314,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T12:00",
+      "temperature_2m": 37.6,
+      "apparent_temperature": 28.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 10.4,
+      "wind_gusts_10m": 24.4,
+      "wind_direction_10m": 315,
+      "cloud_cover": 94,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T13:00",
+      "temperature_2m": 38.5,
+      "apparent_temperature": 29.8,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 9.8,
+      "wind_gusts_10m": 22.4,
+      "wind_direction_10m": 317,
+      "cloud_cover": 93,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T14:00",
+      "temperature_2m": 38.7,
+      "apparent_temperature": 30.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 8.8,
+      "wind_gusts_10m": 21.3,
+      "wind_direction_10m": 317,
+      "cloud_cover": 91,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T15:00",
+      "temperature_2m": 38.2,
+      "apparent_temperature": 31.4,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 5.7,
+      "wind_gusts_10m": 17.7,
+      "wind_direction_10m": 317,
+      "cloud_cover": 100,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T16:00",
+      "temperature_2m": 36.1,
+      "apparent_temperature": 30.8,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 2,
+      "wind_speed_10m": 3.2,
+      "wind_gusts_10m": 12.8,
+      "wind_direction_10m": 320,
+      "cloud_cover": 78,
+      "is_day": 1
+     },
+     {
+      "time": "2026-12-31T17:00",
+      "temperature_2m": 34.5,
+      "apparent_temperature": 27.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 2,
+      "wind_speed_10m": 5.1,
+      "wind_gusts_10m": 11.6,
+      "wind_direction_10m": 334,
+      "cloud_cover": 79,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T18:00",
+      "temperature_2m": 34.8,
+      "apparent_temperature": 27.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 6.6,
+      "wind_gusts_10m": 11.5,
+      "wind_direction_10m": 333,
+      "cloud_cover": 50,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T19:00",
+      "temperature_2m": 35.2,
+      "apparent_temperature": 26.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 7.9,
+      "wind_gusts_10m": 12.4,
+      "wind_direction_10m": 329,
+      "cloud_cover": 29,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T20:00",
+      "temperature_2m": 35.6,
+      "apparent_temperature": 26.8,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 7.8,
+      "wind_gusts_10m": 14.1,
+      "wind_direction_10m": 329,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T21:00",
+      "temperature_2m": 34.9,
+      "apparent_temperature": 26.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 7.0,
+      "wind_gusts_10m": 14.1,
+      "wind_direction_10m": 315,
+      "cloud_cover": 5,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T22:00",
+      "temperature_2m": 34.6,
+      "apparent_temperature": 26.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.7,
+      "wind_gusts_10m": 13.0,
+      "wind_direction_10m": 301,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2026-12-31T23:00",
+      "temperature_2m": 34.3,
+      "apparent_temperature": 26.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.1,
+      "wind_gusts_10m": 11.6,
+      "wind_direction_10m": 298,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T00:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.5,
+      "wind_gusts_10m": 9.8,
+      "wind_direction_10m": 301,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T01:00",
+      "temperature_2m": 34.0,
+      "apparent_temperature": 26.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.0,
+      "wind_gusts_10m": 10.3,
+      "wind_direction_10m": 301,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T02:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.2,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 6.0,
+      "wind_gusts_10m": 10.3,
+      "wind_direction_10m": 309,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T03:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.7,
+      "wind_gusts_10m": 11.0,
+      "wind_direction_10m": 312,
+      "cloud_cover": 0,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T04:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.5,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.2,
+      "wind_gusts_10m": 9.8,
+      "wind_direction_10m": 313,
+      "cloud_cover": 5,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T05:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.6,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.9,
+      "wind_gusts_10m": 6.7,
+      "wind_direction_10m": 321,
+      "cloud_cover": 5,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T06:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 2,
+      "wind_speed_10m": 4.8,
+      "wind_gusts_10m": 6.5,
+      "wind_direction_10m": 323,
+      "cloud_cover": 70,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T07:00",
+      "temperature_2m": 34.1,
+      "apparent_temperature": 26.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.6,
+      "wind_gusts_10m": 6.3,
+      "wind_direction_10m": 321,
+      "cloud_cover": 12,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T08:00",
+      "temperature_2m": 34.5,
+      "apparent_temperature": 27.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.0,
+      "wind_gusts_10m": 6.0,
+      "wind_direction_10m": 313,
+      "cloud_cover": 7,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T09:00",
+      "temperature_2m": 35.7,
+      "apparent_temperature": 29.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 3.0,
+      "wind_gusts_10m": 5.6,
+      "wind_direction_10m": 297,
+      "cloud_cover": 11,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T10:00",
+      "temperature_2m": 37.4,
+      "apparent_temperature": 30.9,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 2.0,
+      "wind_gusts_10m": 4.7,
+      "wind_direction_10m": 264,
+      "cloud_cover": 7,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T11:00",
+      "temperature_2m": 39.2,
+      "apparent_temperature": 32.4,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 2.6,
+      "wind_gusts_10m": 3.6,
+      "wind_direction_10m": 255,
+      "cloud_cover": 7,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T12:00",
+      "temperature_2m": 41.0,
+      "apparent_temperature": 34.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 2.4,
+      "wind_gusts_10m": 3.8,
+      "wind_direction_10m": 221,
+      "cloud_cover": 6,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T13:00",
+      "temperature_2m": 42.6,
+      "apparent_temperature": 36.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 2.0,
+      "wind_gusts_10m": 4.3,
+      "wind_direction_10m": 207,
+      "cloud_cover": 6,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T14:00",
+      "temperature_2m": 43.7,
+      "apparent_temperature": 37.4,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 1.4,
+      "wind_gusts_10m": 4.9,
+      "wind_direction_10m": 198,
+      "cloud_cover": 6,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T15:00",
+      "temperature_2m": 44.1,
+      "apparent_temperature": 38.1,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 0.9,
+      "wind_gusts_10m": 4.7,
+      "wind_direction_10m": 166,
+      "cloud_cover": 6,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T16:00",
+      "temperature_2m": 42.8,
+      "apparent_temperature": 36.2,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 3.0,
+      "wind_gusts_10m": 2.7,
+      "wind_direction_10m": 103,
+      "cloud_cover": 6,
+      "is_day": 1
+     },
+     {
+      "time": "2027-01-01T17:00",
+      "temperature_2m": 42.1,
+      "apparent_temperature": 35.3,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 3.9,
+      "wind_gusts_10m": 4.5,
+      "wind_direction_10m": 114,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T18:00",
+      "temperature_2m": 41.8,
+      "apparent_temperature": 35.0,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.0,
+      "wind_gusts_10m": 5.8,
+      "wind_direction_10m": 146,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T19:00",
+      "temperature_2m": 40.8,
+      "apparent_temperature": 33.7,
+      "precipitation_probability": 0,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.7,
+      "wind_gusts_10m": 7.2,
+      "wind_direction_10m": 188,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T20:00",
+      "temperature_2m": 39.3,
+      "apparent_temperature": 32.1,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 5.4,
+      "wind_gusts_10m": 8.1,
+      "wind_direction_10m": 210,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T21:00",
+      "temperature_2m": 38.4,
+      "apparent_temperature": 31.2,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.9,
+      "wind_gusts_10m": 8.5,
+      "wind_direction_10m": 227,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T22:00",
+      "temperature_2m": 37.8,
+      "apparent_temperature": 30.7,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 0,
+      "wind_speed_10m": 4.5,
+      "wind_gusts_10m": 8.9,
+      "wind_direction_10m": 237,
+      "cloud_cover": 6,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-01T23:00",
+      "temperature_2m": 37.4,
+      "apparent_temperature": 30.3,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 4.5,
+      "wind_gusts_10m": 9.8,
+      "wind_direction_10m": 233,
+      "cloud_cover": 89,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-02T00:00",
+      "temperature_2m": 36.7,
+      "apparent_temperature": 29.6,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 4.5,
+      "wind_gusts_10m": 11.0,
+      "wind_direction_10m": 243,
+      "cloud_cover": 83,
+      "is_day": 0
+     },
+     {
+      "time": "2027-01-02T01:00",
+      "temperature_2m": 36.5,
+      "apparent_temperature": 29.5,
+      "precipitation_probability": 2,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 4.2,
+      "wind_gusts_10m": 11.2,
+      "wind_direction_10m": 245,
+      "cloud_cover": 97,
+      "is_day": 0
+     }
+    ],
+    "daily": [
+     {
+      "time": "2026-12-29",
+      "weather_code": 61,
+      "temperature_2m_max": 50.7,
+      "temperature_2m_min": 32.1,
+      "precipitation_sum": 0.106,
+      "precipitation_probability_max": 83,
+      "wind_speed_10m_max": 14.7,
+      "wind_gusts_10m_max": 28.9,
+      "wind_direction_10m_dominant": 295,
+      "sunrise": "2026-12-29T07:12",
+      "sunset": "2026-12-29T16:19",
+      "daylight_duration": 32793.15,
+      "uv_index_max": 2.25
+     },
+     {
+      "time": "2026-12-30",
+      "weather_code": 73,
+      "temperature_2m_max": 35.4,
+      "temperature_2m_min": 31.3,
+      "precipitation_sum": 0.02,
+      "precipitation_probability_max": 26,
+      "wind_speed_10m_max": 12.9,
+      "wind_gusts_10m_max": 27.7,
+      "wind_direction_10m_dominant": 299,
+      "sunrise": "2026-12-30T07:13",
+      "sunset": "2026-12-30T16:20",
+      "daylight_duration": 32829.37,
+      "uv_index_max": 1.95
+     },
+     {
+      "time": "2026-12-31",
+      "weather_code": 3,
+      "temperature_2m_max": 38.7,
+      "temperature_2m_min": 31.1,
+      "precipitation_sum": 0.0,
+      "precipitation_probability_max": 0,
+      "wind_speed_10m_max": 10.6,
+      "wind_gusts_10m_max": 28.4,
+      "wind_direction_10m_dominant": 309,
+      "sunrise": "2026-12-31T07:13",
+      "sunset": "2026-12-31T16:21",
+      "daylight_duration": 32870.12,
+      "uv_index_max": 2.15
+     },
+     {
+      "time": "2027-01-01",
+      "weather_code": 3,
+      "temperature_2m_max": 44.2,
+      "temperature_2m_min": 34.0,
+      "precipitation_sum": 0.0,
+      "precipitation_probability_max": 2,
+      "wind_speed_10m_max": 6.5,
+      "wind_gusts_10m_max": 11.0,
+      "wind_direction_10m_dominant": 273,
+      "sunrise": "2027-01-01T07:13",
+      "sunset": "2027-01-01T16:22",
+      "daylight_duration": 32915.29,
+      "uv_index_max": 2.3
+     },
+     {
+      "time": "2027-01-02",
+      "weather_code": 85,
+      "temperature_2m_max": 40.0,
+      "temperature_2m_min": 34.9,
+      "precipitation_sum": 0.878,
+      "precipitation_probability_max": 20,
+      "wind_speed_10m_max": 25.0,
+      "wind_gusts_10m_max": 31.8,
+      "wind_direction_10m_dominant": 38,
+      "sunrise": "2027-01-02T07:13",
+      "sunset": "2027-01-02T16:23",
+      "daylight_duration": 32964.76,
+      "uv_index_max": 1.05
+     },
+     {
+      "time": "2027-01-03",
+      "weather_code": 85,
+      "temperature_2m_max": 37.5,
+      "temperature_2m_min": 30.1,
+      "precipitation_sum": 0.02,
+      "precipitation_probability_max": 20,
+      "wind_speed_10m_max": 26.0,
+      "wind_gusts_10m_max": 45.9,
+      "wind_direction_10m_dominant": 352,
+      "sunrise": "2027-01-03T07:13",
+      "sunset": "2027-01-03T16:23",
+      "daylight_duration": 33018.41,
+      "uv_index_max": 2.3
+     },
+     {
+      "time": "2027-01-04",
+      "weather_code": 0,
+      "temperature_2m_max": 34.1,
+      "temperature_2m_min": 28.5,
+      "precipitation_sum": 0.0,
+      "precipitation_probability_max": 5,
+      "wind_speed_10m_max": 12.8,
+      "wind_gusts_10m_max": 30.9,
+      "wind_direction_10m_dominant": 357,
+      "sunrise": "2027-01-04T07:13",
+      "sunset": "2027-01-04T16:24",
+      "daylight_duration": 33076.13,
+      "uv_index_max": 2.2
+     },
+     {
+      "time": "2027-01-05",
+      "weather_code": 3,
+      "temperature_2m_max": 36.5,
+      "temperature_2m_min": 30.5,
+      "precipitation_sum": 0.0,
+      "precipitation_probability_max": 13,
+      "wind_speed_10m_max": 8.9,
+      "wind_gusts_10m_max": 13.4,
+      "wind_direction_10m_dominant": 239,
+      "sunrise": "2027-01-05T07:13",
+      "sunset": "2027-01-05T16:25",
+      "daylight_duration": 33137.79,
+      "uv_index_max": 1.9
+     },
+     {
+      "time": "2027-01-06",
+      "weather_code": 71,
+      "temperature_2m_max": 41.4,
+      "temperature_2m_min": 36.2,
+      "precipitation_sum": 0.74,
+      "precipitation_probability_max": 15,
+      "wind_speed_10m_max": 14.8,
+      "wind_gusts_10m_max": 4.9,
+      "wind_direction_10m_dominant": 349,
+      "sunrise": "2027-01-06T07:13",
+      "sunset": "2027-01-06T16:26",
+      "daylight_duration": 33203.29,
+      "uv_index_max": 0.2
+     }
+    ],
+    "source": "Open-Meteo (best-match models)"
+   },
+   "ensemble": {
+    "model": "ECMWF IFS ensemble (51 members)",
+    "days": [
+     {
+      "date": "2026-12-30",
+      "members": 51,
+      "high_p10": 35.6,
+      "high_p50": 36.2,
+      "high_p90": 37.2,
+      "low_p10": 27.4,
+      "low_p50": 28.5,
+      "low_p90": 29.5,
+      "precip_p50": 0.0,
+      "precip_p90": 0.1,
+      "wet_chance": 20
+     },
+     {
+      "date": "2026-12-31",
+      "members": 51,
+      "high_p10": 34.8,
+      "high_p50": 36.3,
+      "high_p90": 37.4,
+      "low_p10": 24.5,
+      "low_p50": 25.2,
+      "low_p90": 26.2,
+      "precip_p50": 0.0,
+      "precip_p90": 0.0,
+      "wet_chance": 0
+     },
+     {
+      "date": "2027-01-01",
+      "members": 51,
+      "high_p10": 37.0,
+      "high_p50": 39.3,
+      "high_p90": 41.0,
+      "low_p10": 25.7,
+      "low_p50": 26.7,
+      "low_p90": 28.0,
+      "precip_p50": 0.0,
+      "precip_p90": 0.0,
+      "wet_chance": 0
+     },
+     {
+      "date": "2027-01-02",
+      "members": 51,
+      "high_p10": 34.7,
+      "high_p50": 37.3,
+      "high_p90": 40.1,
+      "low_p10": 25.8,
+      "low_p50": 28.0,
+      "low_p90": 30.9,
+      "precip_p50": 0.0,
+      "precip_p90": 0.1,
+      "wet_chance": 37
+     },
+     {
+      "date": "2027-01-03",
+      "members": 51,
+      "high_p10": 32.0,
+      "high_p50": 34.6,
+      "high_p90": 36.6,
+      "low_p10": 22.6,
+      "low_p50": 24.3,
+      "low_p90": 28.0,
+      "precip_p50": 0.0,
+      "precip_p90": 0.0,
+      "wet_chance": 4
+     },
+     {
+      "date": "2027-01-04",
+      "members": 51,
+      "high_p10": 29.2,
+      "high_p50": 32.5,
+      "high_p90": 36.6,
+      "low_p10": 18.0,
+      "low_p50": 23.2,
+      "low_p90": 27.2,
+      "precip_p50": 0.0,
+      "precip_p90": 0.0,
+      "wet_chance": 4
+     },
+     {
+      "date": "2027-01-05",
+      "members": 51,
+      "high_p10": 32.1,
+      "high_p50": 35.7,
+      "high_p90": 42.7,
+      "low_p10": 18.1,
+      "low_p50": 24.4,
+      "low_p90": 29.6,
+      "precip_p50": 0.0,
+      "precip_p90": 0.0,
+      "wet_chance": 10
+     },
+     {
+      "date": "2027-01-06",
+      "members": 51,
+      "high_p10": 35.0,
+      "high_p50": 41.1,
+      "high_p90": 46.1,
+      "low_p10": 21.6,
+      "low_p50": 27.7,
+      "low_p90": 32.1,
+      "precip_p50": 0.0,
+      "precip_p90": 0.1,
+      "wet_chance": 18
+     }
+    ]
+   },
+   "marine": {
+    "wave_ft": 3.018,
+    "period_s": 9.15,
+    "wave_dir": "E",
+    "peak_ft": 3.018,
+    "peak_time": "2026-12-30T00:00",
+    "water_f": 47,
+    "point": [
+     42.35,
+     -70.85
+    ],
+    "series": [
+     {
+      "time": "2026-12-30T00:00",
+      "ft": 3.018
+     },
+     {
+      "time": "2026-12-30T03:00",
+      "ft": 2.756
+     },
+     {
+      "time": "2026-12-30T06:00",
+      "ft": 2.69
+     },
+     {
+      "time": "2026-12-30T09:00",
+      "ft": 2.756
+     },
+     {
+      "time": "2026-12-30T12:00",
+      "ft": 2.822
+     },
+     {
+      "time": "2026-12-30T15:00",
+      "ft": 2.887
+     },
+     {
+      "time": "2026-12-30T18:00",
+      "ft": 2.822
+     },
+     {
+      "time": "2026-12-30T21:00",
+      "ft": 2.625
+     },
+     {
+      "time": "2026-12-31T00:00",
+      "ft": 2.428
+     },
+     {
+      "time": "2026-12-31T03:00",
+      "ft": 2.231
+     },
+     {
+      "time": "2026-12-31T06:00",
+      "ft": 2.1
+     },
+     {
+      "time": "2026-12-31T09:00",
+      "ft": 1.969
+     },
+     {
+      "time": "2026-12-31T12:00",
+      "ft": 1.837
+     },
+     {
+      "time": "2026-12-31T15:00",
+      "ft": 1.903
+     },
+     {
+      "time": "2026-12-31T18:00",
+      "ft": 1.903
+     },
+     {
+      "time": "2026-12-31T21:00",
+      "ft": 1.903
+     }
+    ]
+   },
+   "air": {
+    "aqi": 22,
+    "category": "Good",
+    "pm25": 6.8,
+    "ozone": 19.0,
+    "max_24h": 29,
+    "max_category": "Good"
+   },
+   "tides": {
+    "station": "8443970",
+    "datum": "MLLW",
+    "events": [
+     {
+      "time": "2026-12-29T03:03",
+      "ft": 9.9,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-29T09:06",
+      "ft": 0.2,
+      "type": "low"
+     },
+     {
+      "time": "2026-12-29T15:21",
+      "ft": 10.1,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-29T21:39",
+      "ft": -0.2,
+      "type": "low"
+     },
+     {
+      "time": "2026-12-30T04:00",
+      "ft": 9.8,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-30T10:08",
+      "ft": 0.5,
+      "type": "low"
+     },
+     {
+      "time": "2026-12-30T16:23",
+      "ft": 9.4,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-30T22:35",
+      "ft": 0.4,
+      "type": "low"
+     },
+     {
+      "time": "2026-12-31T04:58",
+      "ft": 9.6,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-31T11:11",
+      "ft": 0.7,
+      "type": "low"
+     },
+     {
+      "time": "2026-12-31T17:26",
+      "ft": 8.9,
+      "type": "high"
+     },
+     {
+      "time": "2026-12-31T23:29",
+      "ft": 0.7,
+      "type": "low"
+     }
+    ],
+    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970"
+   },
+   "radar": {
+    "rainviewer": {
+     "host": "https://tilecache.rainviewer.com",
+     "frames": [
+      {
+       "time": 1798602000,
+       "path": "/v2/radar/bebd1c087845"
+      },
+      {
+       "time": 1798602600,
+       "path": "/v2/radar/4b7291c7d956"
+      },
+      {
+       "time": 1798603200,
+       "path": "/v2/radar/0adcc6cb9bd6"
+      },
+      {
+       "time": 1798603800,
+       "path": "/v2/radar/fd6e884072cf"
+      },
+      {
+       "time": 1798604400,
+       "path": "/v2/radar/4eaee08c5aba"
+      },
+      {
+       "time": 1798605000,
+       "path": "/v2/radar/0b29559651b8"
+      },
+      {
+       "time": 1798605600,
+       "path": "/v2/radar/3e02ae8f6ef9"
+      },
+      {
+       "time": 1798606200,
+       "path": "/v2/radar/1ac8ce85e7b7"
+      },
+      {
+       "time": 1798606800,
+       "path": "/v2/radar/4b8ed89e0b9e"
+      },
+      {
+       "time": 1798607400,
+       "path": "/v2/radar/931e04c0e9e3"
+      },
+      {
+       "time": 1798608000,
+       "path": "/v2/radar/3a4b897e7e22"
+      },
+      {
+       "time": 1798608600,
+       "path": "/v2/radar/aa77685889b4"
+      },
+      {
+       "time": 1798609200,
+       "path": "/v2/radar/ac9ee1638e8e"
+      }
+     ],
+     "max_zoom": 7
+    },
+    "loop_local": "https://radar.weather.gov/ridge/standard/KBOX_loop.gif",
+    "loop_region": "https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif",
+    "satellite_dir": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ne/GEOCOLOR/",
+    "page": "https://radar.weather.gov/station/kbox/standard",
+    "fronts": {
+     "now": "https://www.wpc.ncep.noaa.gov/sfc/namussfcwbg.gif",
+     "day1": "https://www.wpc.ncep.noaa.gov/basicwx/92fndfd.gif",
+     "day2": "https://www.wpc.ncep.noaa.gov/basicwx/94fndfd.gif",
+     "day3": "https://www.wpc.ncep.noaa.gov/basicwx/96fndfd.gif"
+    },
+    "fronts_close": {
+     "now": {
+      "url": "https://www.wpc.ncep.noaa.gov/sfc/lrgnamsfcwbg.gif",
+      "crop": [
+       0.51,
+       0.27,
+       0.86,
+       0.62
+      ]
+     },
+     "h24": {
+      "url": "https://ocean.weather.gov/shtml/A_24hrsfc.gif",
+      "crop": [
+       0.0,
+       0.0,
+       0.55,
+       0.8
+      ]
+     },
+     "h48": {
+      "url": "https://ocean.weather.gov/shtml/A_48hrsfc.gif",
+      "crop": [
+       0.0,
+       0.0,
+       0.55,
+       0.8
+      ]
+     },
+     "h72": {
+      "url": "https://ocean.weather.gov/shtml/A_72hrsfc.gif",
+      "crop": [
+       0.0,
+       0.0,
+       0.55,
+       0.8
+      ]
+     }
+    }
+   },
+   "national": {
+    "short_range": {
+     "issued": "2026-12-29T20:12:00+00:00",
+     "url": "https://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdspd"
+    },
+    "extended": {
+     "issued": "2026-12-29T20:00:00+00:00",
+     "url": "https://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdepd"
+    }
+   },
+   "normals": {
+    "high": 40,
+    "low": 26,
+    "label": "1991–2020 normal"
+   },
+   "astro": {
+    "moon": {
+     "age_days": 21.1,
+     "illumination": 62,
+     "name": "Last quarter",
+     "waxing": false
+    },
+    "sunrise": "2026-12-30T07:13",
+    "sunset": "2026-12-30T16:20",
+    "daylight_s": 32829.37,
+    "daylight_change_s": 36
+   },
+   "highlights": {
+    "max_gust": {
+     "mph": 28,
+     "time": "2026-12-30T23:00"
+    },
+    "max_pop": {
+     "pct": 26,
+     "time": "2026-12-30T10:00"
+    },
+    "precip_24h": 0.02,
+    "temp_range_24h": [
+     31,
+     35
+    ],
+    "rain_window": null,
+    "dry_window": {
+     "start": "2026-12-30T16:00",
+     "end": "2026-12-30T20:00",
+     "hours": 5
+    },
+    "high": 39,
+    "day_name": "Wednesday",
+    "low": 27,
+    "high_vs_normal": -1
+   },
+   "verification": null
+  },
+  "weather_world": {
+   "collected_at": "2026-12-30T05:49:52+00:00",
+   "errors": {},
+   "media_urls": {
+    "earth": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg",
+    "ocean_pacific": "https://ocean.weather.gov/shtml/P_full_00hrsfc.gif",
+    "ocean_atlantic": "https://ocean.weather.gov/shtml/A_full_00hrsfc.gif"
+   },
+   "storms": [],
+   "ocean_storms": [
+    {
+     "lat": 50,
+     "lon": -133,
+     "pressure_mb": 954,
+     "hours": 0,
+     "inland": false,
+     "heading": "NW",
+     "speed_mph": 29,
+     "distance_mi": 2923,
+     "direction_from_reader": "WNW",
+     "basin": "North Pacific",
+     "warning": "Storm-force",
+     "agency": "OPC",
+     "source_url": "https://ocean.weather.gov/shtml/NFDHSFEP1.txt",
+     "peak_wind_kt": 55,
+     "peak_wind_mph": 65
+    },
+    {
+     "lat": 37,
+     "lon": -74,
+     "pressure_mb": 1008,
+     "hours": 0,
+     "inland": false,
+     "heading": "NE",
+     "speed_mph": 40,
+     "distance_mi": 402,
+     "direction_from_reader": "SSW",
+     "basin": "North Atlantic",
+     "warning": "Storm-force",
+     "agency": "OPC",
+     "source_url": "https://ocean.weather.gov/shtml/NFDHSFAT1.txt",
+     "peak_wind_kt": 50,
+     "peak_wind_mph": 60
+    },
+    {
+     "lat": 48,
+     "lon": 173,
+     "pressure_mb": 973,
+     "hours": 24,
+     "inland": false,
+     "heading": null,
+     "speed_mph": null,
+     "distance_mi": 5077,
+     "direction_from_reader": "NW",
+     "basin": "North Pacific",
+     "warning": "Storm-force",
+     "agency": "OPC",
+     "source_url": "https://ocean.weather.gov/shtml/NFDHSFEP1.txt",
+     "peak_wind_kt": 50,
+     "peak_wind_mph": 60
+    }
+   ],
+   "hazards": [
+    {
+     "type": "Flood",
+     "code": "FL",
+     "name": "Flood in United States",
+     "title": "Flood in United States",
+     "alert": "green",
+     "country": "United States",
+     "from": "2026-11-17T01:00:00",
+     "to": "2026-12-30T01:00:00",
+     "severity": "Magnitude 0 ",
+     "lon": -77.2647,
+     "lat": 38.938,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=22&eventtype=FL"
+    },
+    {
+     "type": "Flood",
+     "code": "FL",
+     "name": "Flood in Türkiye",
+     "title": "Flood in Türkiye",
+     "alert": "green",
+     "country": "Türkiye",
+     "from": "2026-12-27T01:00:00",
+     "to": "2026-12-29T01:00:00",
+     "severity": "Magnitude 0 ",
+     "lon": 30.7277,
+     "lat": 36.928,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104340&episodeid=1&eventtype=FL"
+    },
+    {
+     "type": "Flood",
+     "code": "FL",
+     "name": "Flood in Brazil",
+     "title": "Flood in Brazil",
+     "alert": "green",
+     "country": "Brazil",
+     "from": "2026-12-27T01:00:00",
+     "to": "2026-12-29T01:00:00",
+     "severity": "Magnitude 0 ",
+     "lon": -46.6334,
+     "lat": -23.5507,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104332&episodeid=1&eventtype=FL"
+    },
+    {
+     "type": "Flood",
+     "code": "FL",
+     "name": "Flood in Indonesia",
+     "title": "Flood in Indonesia",
+     "alert": "green",
+     "country": "Indonesia",
+     "from": "2026-10-24T01:00:00",
+     "to": "2026-12-29T01:00:00",
+     "severity": "Magnitude 0 ",
+     "lon": 100.6133,
+     "lat": -0.5828,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=156&eventtype=FL"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Australia",
+     "title": "Forest fires in Australia",
+     "alert": "green",
+     "country": "Australia",
+     "from": "2026-12-22T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5343 ha",
+     "lon": 143.82,
+     "lat": -18.8215,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034795&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-28T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5104 ha",
+     "lon": 21.2639,
+     "lat": 8.6159,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034794&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-16T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6233 ha",
+     "lon": 30.0346,
+     "lat": 9.0876,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034793&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan, Central African Republic",
+     "title": "Forest fires in South Sudan, Central African Republic",
+     "alert": "green",
+     "country": "South Sudan, Central African Republic",
+     "from": "2026-12-23T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5075 ha",
+     "lon": 25.0592,
+     "lat": 7.5636,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034792&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan, Central African Republic",
+     "title": "Forest fires in South Sudan, Central African Republic",
+     "alert": "green",
+     "country": "South Sudan, Central African Republic",
+     "from": "2026-12-24T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5477 ha",
+     "lon": 25.6749,
+     "lat": 6.942,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034791&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Ethiopia",
+     "title": "Forest fires in Ethiopia",
+     "alert": "green",
+     "country": "Ethiopia",
+     "from": "2026-12-25T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5293 ha",
+     "lon": 35.8787,
+     "lat": 9.6535,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034790&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-26T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5304 ha",
+     "lon": 23.5507,
+     "lat": 7.8721,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034789&episodeid=2&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan, Central African Republic",
+     "title": "Forest fires in South Sudan, Central African Republic",
+     "alert": "green",
+     "country": "South Sudan, Central African Republic",
+     "from": "2026-12-26T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6410 ha",
+     "lon": 26.9083,
+     "lat": 5.8554,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034788&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-26T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5699 ha",
+     "lon": 29.3589,
+     "lat": 5.586,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034787&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-27T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5044 ha",
+     "lon": 27.6701,
+     "lat": 5.6733,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034786&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-27T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6120 ha",
+     "lon": 26.7889,
+     "lat": 6.5243,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034785&episodeid=1&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Australia",
+     "title": "Forest fires in Australia",
+     "alert": "green",
+     "country": "Australia",
+     "from": "2026-12-25T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 8329 ha",
+     "lon": 142.3385,
+     "lat": -19.8689,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034784&episodeid=2&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Brazil",
+     "title": "Forest fires in Brazil",
+     "alert": "green",
+     "country": "Brazil",
+     "from": "2026-12-21T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6122 ha",
+     "lon": -52.6229,
+     "lat": -1.6367,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034783&episodeid=4&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-21T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5241 ha",
+     "lon": 23.8804,
+     "lat": 7.9463,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034781&episodeid=2&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Nigeria",
+     "title": "Forest fires in Nigeria",
+     "alert": "green",
+     "country": "Nigeria",
+     "from": "2026-12-22T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5188 ha",
+     "lon": 5.7064,
+     "lat": 11.1358,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034780&episodeid=2&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Nigeria",
+     "title": "Forest fires in Nigeria",
+     "alert": "green",
+     "country": "Nigeria",
+     "from": "2026-12-22T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6805 ha",
+     "lon": 5.8704,
+     "lat": 10.6963,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034779&episodeid=2&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Ghana",
+     "title": "Forest fires in Ghana",
+     "alert": "green",
+     "country": "Ghana",
+     "from": "2026-12-23T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6206 ha",
+     "lon": -1.7884,
+     "lat": 10.6991,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034778&episodeid=3&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Côte d'Ivoire",
+     "title": "Forest fires in Côte d'Ivoire",
+     "alert": "green",
+     "country": "Côte d'Ivoire",
+     "from": "2026-12-25T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 6129 ha",
+     "lon": -3.8762,
+     "lat": 8.8403,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034777&episodeid=3&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-26T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 9487 ha",
+     "lon": 24.0471,
+     "lat": 7.7066,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034776&episodeid=3&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-23T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5311 ha",
+     "lon": 24.2617,
+     "lat": 7.3162,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034774&episodeid=3&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Ethiopia, South Sudan",
+     "title": "Forest fires in Ethiopia, South Sudan",
+     "alert": "green",
+     "country": "Ethiopia, South Sudan",
+     "from": "2026-12-25T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 9228 ha",
+     "lon": 33.7015,
+     "lat": 7.7118,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034773&episodeid=4&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-26T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 11096 ha",
+     "lon": 25.5377,
+     "lat": 6.8938,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034772&episodeid=4&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in Central African Republic",
+     "title": "Forest fires in Central African Republic",
+     "alert": "green",
+     "country": "Central African Republic",
+     "from": "2026-12-24T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 17670 ha",
+     "lon": 24.1026,
+     "lat": 7.5427,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034769&episodeid=6&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-25T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 9520 ha",
+     "lon": 31.3655,
+     "lat": 9.1192,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034768&episodeid=5&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan",
+     "title": "Forest fires in South Sudan",
+     "alert": "green",
+     "country": "South Sudan",
+     "from": "2026-12-19T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 5842 ha",
+     "lon": 30.9097,
+     "lat": 6.5177,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034766&episodeid=3&eventtype=WF"
+    },
+    {
+     "type": "Wildfire",
+     "code": "WF",
+     "name": "Forest fires in South Sudan, Central African Republic",
+     "title": "Forest fires in South Sudan, Central African Republic",
+     "alert": "green",
+     "country": "South Sudan, Central African Republic",
+     "from": "2026-12-23T00:00:00",
+     "to": "2026-12-29T00:00:00",
+     "severity": "Green impact for forestfire in 12183 ha",
+     "lon": 26.6857,
+     "lat": 6.451,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1034764&episodeid=6&eventtype=WF"
+    }
+   ],
+   "events": {
+    "events": [
+     {
+      "title": "Iceberg A76C",
+      "category": "Sea and Lake Ice",
+      "date": "2026-12-24T00:00:00Z",
+      "lon": -20.23,
+      "lat": -57.58,
+      "magnitude": "112.0 NM^2",
+      "source": "https://usicecenter.gov/Products/AntarcIcebergs"
+     },
+     {
+      "title": "Iceberg D32",
+      "category": "Sea and Lake Ice",
+      "date": "2026-12-24T00:00:00Z",
+      "lon": -38.68,
+      "lat": -56.36,
+      "magnitude": "54.0 NM^2",
+      "source": "https://usicecenter.gov/pub/Iceberg_Tabular.csv"
+     },
+     {
+      "title": "Iceberg A81",
+      "category": "Sea and Lake Ice",
+      "date": "2026-12-24T00:00:00Z",
+      "lon": -37.12,
+      "lat": -53.11,
+      "magnitude": "700.0 NM^2",
+      "source": "https://usicecenter.gov/pub/Iceberg_Tabular.csv"
+     },
+     {
+      "title": "Iceberg D33A",
+      "category": "Sea and Lake Ice",
+      "date": "2026-12-24T00:00:00Z",
+      "lon": -54.01,
+      "lat": -64.22,
+      "magnitude": "136.0 NM^2",
+      "source": "https://usicecenter.gov/pub/Iceberg_Tabular.csv"
+     },
+     {
+      "title": "Iceberg A84",
+      "category": "Sea and Lake Ice",
+      "date": "2026-12-24T00:00:00Z",
+      "lon": -85.87,
+      "lat": -67.84,
+      "magnitude": "48.0 NM^2",
+      "source": "https://usicecenter.gov/pub/Iceberg_Tabular.csv"
+     },
+     {
+      "title": "Tropical Cyclone 08P",
+      "category": "Severe Storms",
+      "date": "2026-12-25T06:00:00Z",
+      "lon": -148.9,
+      "lat": -15.3,
+      "magnitude": "35.0 kts",
+      "source": "https://www.metoc.navy.mil/jtwc/products/sh0827.tcw",
+      "track": [
+       [
+        -147.0,
+        -10.3
+       ],
+       [
+        -147.3,
+        -10.8
+       ],
+       [
+        -148,
+        -11.6
+       ],
+       [
+        -148.2,
+        -12
+       ],
+       [
+        -148.6,
+        -12.5
+       ],
+       [
+        -148.8,
+        -13.1
+       ],
+       [
+        -149,
+        -13.6
+       ],
+       [
+        -149,
+        -14.1
+       ],
+       [
+        -149,
+        -14.6
+       ],
+       [
+        -149.1,
+        -14.6
+       ],
+       [
+        -148.9,
+        -14.9
+       ],
+       [
+        -148.7,
+        -15.1
+       ],
+       [
+        -148.9,
+        -15.3
+       ]
+      ]
+     }
+    ],
+    "counts": {
+     "Sea and Lake Ice": 5,
+     "Severe Storms": 1
+    }
+   },
+   "cities": [
+    {
+     "name": "Reykjavík",
+     "lat": 64.15,
+     "lon": -21.94,
+     "temp_f": 35,
+     "code": 3,
+     "is_day": 0,
+     "high_f": 35,
+     "low_f": 33,
+     "pop": 49,
+     "local_time": "2026-12-30T05:45",
+     "tz": "GMT"
+    },
+    {
+     "name": "London",
+     "lat": 51.51,
+     "lon": -0.13,
+     "temp_f": 50,
+     "code": 3,
+     "is_day": 0,
+     "high_f": 52,
+     "low_f": 41,
+     "pop": 94,
+     "local_time": "2026-12-30T05:45",
+     "tz": "GMT"
+    },
+    {
+     "name": "Cairo",
+     "lat": 30.04,
+     "lon": 31.24,
+     "temp_f": 52,
+     "code": 1,
+     "is_day": 1,
+     "high_f": 67,
+     "low_f": 52,
+     "pop": 3,
+     "local_time": "2026-12-30T07:45",
+     "tz": "GMT+2"
+    },
+    {
+     "name": "Nairobi",
+     "lat": -1.29,
+     "lon": 36.82,
+     "temp_f": 66,
+     "code": 0,
+     "is_day": 1,
+     "high_f": 81,
+     "low_f": 59,
+     "pop": 14,
+     "local_time": "2026-12-30T08:45",
+     "tz": "GMT+3"
+    },
+    {
+     "name": "Mumbai",
+     "lat": 19.08,
+     "lon": 72.88,
+     "temp_f": 88,
+     "code": 0,
+     "is_day": 1,
+     "high_f": 90,
+     "low_f": 73,
+     "pop": 0,
+     "local_time": "2026-12-30T11:15",
+     "tz": "GMT+5:30"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "temp_f": 84,
+     "code": 53,
+     "is_day": 1,
+     "high_f": 85,
+     "low_f": 75,
+     "pop": 100,
+     "local_time": "2026-12-30T13:45",
+     "tz": "GMT+8"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69,
+     "temp_f": 48,
+     "code": 0,
+     "is_day": 1,
+     "high_f": 49,
+     "low_f": 36,
+     "pop": 0,
+     "local_time": "2026-12-30T14:45",
+     "tz": "GMT+9"
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.87,
+     "lon": 151.21,
+     "temp_f": 75,
+     "code": 1,
+     "is_day": 1,
+     "high_f": 97,
+     "low_f": 70,
+     "pop": 31,
+     "local_time": "2026-12-30T16:45",
+     "tz": "GMT+11"
+    },
+    {
+     "name": "Anchorage",
+     "lat": 61.22,
+     "lon": -149.9,
+     "temp_f": 5,
+     "code": 0,
+     "is_day": 0,
+     "high_f": 8,
+     "low_f": 1,
+     "pop": 2,
+     "local_time": "2026-12-29T20:45",
+     "tz": "GMT-9"
+    },
+    {
+     "name": "Los Angeles",
+     "lat": 34.05,
+     "lon": -118.24,
+     "temp_f": 55,
+     "code": 3,
+     "is_day": 0,
+     "high_f": 60,
+     "low_f": 52,
+     "pop": 49,
+     "local_time": "2026-12-29T21:45",
+     "tz": "GMT-8"
+    },
+    {
+     "name": "Mexico City",
+     "lat": 19.43,
+     "lon": -99.13,
+     "temp_f": 55,
+     "code": 0,
+     "is_day": 0,
+     "high_f": 69,
+     "low_f": 45,
+     "pop": 0,
+     "local_time": "2026-12-29T23:45",
+     "tz": "GMT-6"
+    },
+    {
+     "name": "São Paulo",
+     "lat": -23.55,
+     "lon": -46.63,
+     "temp_f": 77,
+     "code": 0,
+     "is_day": 0,
+     "high_f": 97,
+     "low_f": 75,
+     "pop": 0,
+     "local_time": "2026-12-30T02:45",
+     "tz": "GMT-3"
+    }
+   ],
+   "global_temp": {
+    "date": "2026-12-24",
+    "value_c": 13.41,
+    "anomaly_c": 0.85,
+    "baseline": "1991–2020",
+    "rank": 2,
+    "years": 87,
+    "recent_anomalies": [
+     0.97,
+     0.93,
+     0.88,
+     0.88,
+     0.92,
+     0.91,
+     0.91,
+     0.9,
+     0.94,
+     0.89,
+     0.81,
+     0.78,
+     0.8,
+     0.79,
+     0.79,
+     0.82,
+     0.79,
+     0.81,
+     0.8,
+     0.79,
+     0.79,
+     0.75,
+     0.72,
+     0.72,
+     0.75,
+     0.79,
+     0.77,
+     0.79,
+     0.85,
+     0.87,
+     0.88,
+     0.86,
+     0.85,
+     0.78,
+     0.72,
+     0.69,
+     0.68,
+     0.68,
+     0.69,
+     0.76,
+     0.83,
+     0.87,
+     0.9,
+     0.89,
+     0.88,
+     0.87,
+     0.86,
+     0.86,
+     0.87,
+     0.88,
+     0.89,
+     0.88,
+     0.86,
+     0.86,
+     0.9,
+     1.02,
+     1.08,
+     1.07,
+     1.02,
+     0.94,
+     0.87,
+     0.89,
+     0.94,
+     1.01,
+     1.1,
+     1.13,
+     1.11,
+     1.13,
+     1.17,
+     1.15,
+     1.12,
+     1.03,
+     0.97,
+     0.96,
+     0.95,
+     0.98,
+     1.0,
+     1.08,
+     1.1,
+     1.08,
+     1.05,
+     1.06,
+     1.05,
+     1.08,
+     1.14,
+     1.21,
+     1.26,
+     1.33,
+     1.34,
+     1.29,
+     1.26,
+     1.29,
+     1.37,
+     1.38,
+     1.33,
+     1.28,
+     1.23,
+     1.14,
+     1.09,
+     1.06,
+     1.05,
+     1.01,
+     0.93,
+     0.9,
+     0.92,
+     0.94,
+     0.92,
+     0.9,
+     0.81,
+     0.76,
+     0.81,
+     0.79,
+     0.76,
+     0.7,
+     0.71,
+     0.74,
+     0.79,
+     0.79,
+     0.82,
+     0.85
+    ],
+    "source": "ERA5 via Climate Reanalyzer (University of Maine)",
+    "url": "https://climatereanalyzer.org/clim/t2_daily/"
+   },
+   "sea_ice": {
+    "north": {
+     "date": "2026-12-28",
+     "extent_mkm2": 11.83,
+     "anomaly_mkm2": -1.28,
+     "rank_lowest": 1,
+     "years": 43,
+     "baseline": "1991–2020",
+     "source": "NSIDC Sea Ice Index v4",
+     "url": "https://nsidc.org/sea-ice-today"
+    },
+    "south": {
+     "date": "2026-12-28",
+     "extent_mkm2": 6.18,
+     "anomaly_mkm2": -1.54,
+     "rank_lowest": 4,
+     "years": 43,
+     "baseline": "1991–2020",
+     "source": "NSIDC Sea Ice Index v4",
+     "url": "https://nsidc.org/sea-ice-today"
+    }
+   },
+   "tropical_season": {
+    "Atlantic": false,
+    "East Pacific": false
+   }
+  }
+ },
+ "media": {
+  "radar_local": {
+   "file": "radar-local.gif",
+   "source_url": "https://radar.weather.gov/ridge/standard/KBOX_loop.gif",
+   "caption": "KBOX base reflectivity, last two hours",
+   "credit": "NOAA/NWS",
+   "bytes": 533799,
+   "width": 600,
+   "height": 550,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "radar_region": {
+   "file": "radar-region.gif",
+   "source_url": "https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif",
+   "caption": "Northeast radar mosaic",
+   "credit": "NOAA/NWS",
+   "bytes": 655000,
+   "width": 600,
+   "height": 571,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_now": {
+   "file": "fronts-now.gif",
+   "source_url": "https://www.wpc.ncep.noaa.gov/sfc/namussfcwbg.gif",
+   "caption": "Surface analysis: fronts and pressure now",
+   "credit": "NOAA/NWS Weather Prediction Center",
+   "bytes": 41910,
+   "width": 748,
+   "height": 562,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_day1": {
+   "file": "fronts-day1.gif",
+   "source_url": "https://www.wpc.ncep.noaa.gov/basicwx/92fndfd.gif",
+   "caption": "Forecast fronts and precipitation, day 1",
+   "credit": "NOAA/NWS Weather Prediction Center",
+   "bytes": 58051,
+   "width": 1019,
+   "height": 712,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_day2": {
+   "file": "fronts-day2.gif",
+   "source_url": "https://www.wpc.ncep.noaa.gov/basicwx/94fndfd.gif",
+   "caption": "Forecast fronts and precipitation, day 2",
+   "credit": "NOAA/NWS Weather Prediction Center",
+   "bytes": 57650,
+   "width": 1019,
+   "height": 712,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_day3": {
+   "file": "fronts-day3.gif",
+   "source_url": "https://www.wpc.ncep.noaa.gov/basicwx/96fndfd.gif",
+   "caption": "Forecast fronts and precipitation, day 3",
+   "credit": "NOAA/NWS Weather Prediction Center",
+   "bytes": 54087,
+   "width": 1019,
+   "height": 712,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_close_now": {
+   "file": "fronts-close-now.png",
+   "source_url": "https://www.wpc.ncep.noaa.gov/sfc/lrgnamsfcwbg.gif",
+   "caption": "Surface analysis, close-up: fronts and pressure now",
+   "credit": "NOAA/NWS Weather Prediction Center",
+   "bytes": 99322,
+   "width": 1400,
+   "height": 1050,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_close_h24": {
+   "file": "fronts-close-h24.png",
+   "source_url": "https://ocean.weather.gov/shtml/A_24hrsfc.gif",
+   "caption": "Surface forecast, close-up: fronts, pressure and storm tracks 24 hours ahead",
+   "credit": "NOAA/NWS Ocean Prediction Center",
+   "bytes": 106110,
+   "width": 660,
+   "height": 611,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_close_h48": {
+   "file": "fronts-close-h48.png",
+   "source_url": "https://ocean.weather.gov/shtml/A_48hrsfc.gif",
+   "caption": "Surface forecast, close-up: fronts, pressure and storm tracks 48 hours ahead",
+   "credit": "NOAA/NWS Ocean Prediction Center",
+   "bytes": 98952,
+   "width": 660,
+   "height": 611,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "fronts_close_h72": {
+   "file": "fronts-close-h72.png",
+   "source_url": "https://ocean.weather.gov/shtml/A_72hrsfc.gif",
+   "caption": "Surface forecast, close-up: fronts, pressure and storm tracks 72 hours ahead",
+   "credit": "NOAA/NWS Ocean Prediction Center",
+   "bytes": 101916,
+   "width": 660,
+   "height": 611,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "satellite": {
+   "file": "satellite.webp",
+   "frames": 14,
+   "bytes": 904144,
+   "width": 600,
+   "height": 600,
+   "start": "2026-12-30T03:16:00+00:00",
+   "end": "2026-12-30T05:26:00+00:00",
+   "source_url": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ne/GEOCOLOR/",
+   "caption": "GOES-19 GeoColor, Northeast sector",
+   "credit": "NOAA/NESDIS STAR"
+  },
+  "earth": {
+   "file": "earth.jpg",
+   "source_url": "https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg",
+   "caption": "GOES-19 full disk in GeoColor",
+   "credit": "NOAA/NESDIS STAR",
+   "bytes": 351354,
+   "width": 678,
+   "height": 678,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "ocean_atlantic": {
+   "file": "ocean-atlantic.gif",
+   "source_url": "https://ocean.weather.gov/shtml/A_full_00hrsfc.gif",
+   "caption": "Surface analysis, North Atlantic",
+   "credit": "NOAA/NWS Ocean Prediction Center",
+   "bytes": 183589,
+   "width": 2440,
+   "height": 1600,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "ocean_pacific": {
+   "file": "ocean-pacific.gif",
+   "source_url": "https://ocean.weather.gov/shtml/P_full_00hrsfc.gif",
+   "caption": "Surface analysis, North Pacific",
+   "credit": "NOAA/NWS Ocean Prediction Center",
+   "bytes": 190659,
+   "width": 2440,
+   "height": 1600,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "sat-abf5273d40": {
+   "file": "sat-abf5273d40.jpg",
+   "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg&WIDTH=900&HEIGHT=675&LAYERS=GOES-West_ABI_GeoColor,Coastlines_15m&TIME=2026-12-30T04:40:00Z&BBOX=31.50,-133.43,45.50,-109.57",
+   "credit": "NOAA GOES-18 via NASA GIBS",
+   "taken": "4:40 AM UTC, Dec 30",
+   "width": 900,
+   "height": 675,
+   "caption": "Atmospheric river drives Sierra blizzard and flood threat across California, seen from space at 4:40 AM UTC, Dec 30",
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "sat-376002ae75": {
+   "file": "sat-376002ae75.jpg",
+   "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg&WIDTH=900&HEIGHT=675&LAYERS=GOES-East_ABI_GeoColor,Coastlines_15m&TIME=2026-12-30T04:40:00Z&BBOX=-32.28,-67.95,-18.28,-47.31",
+   "credit": "NOAA GOES-19 via NASA GIBS",
+   "taken": "4:40 AM UTC, Dec 30",
+   "width": 900,
+   "height": 675,
+   "caption": "Update: Paraguay River sets a record at Asunción as El Niño floods spread, seen from space at 4:40 AM UTC, Dec 30",
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "sat-eb6e888009": {
+   "file": "sat-eb6e888009.jpg",
+   "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg&WIDTH=900&HEIGHT=675&LAYERS=Himawari_AHI_Band13_Clean_Infrared,Coastlines_15m&TIME=2026-12-30T04:40:00Z&BBOX=-42.00,133.61,-28.00,156.39",
+   "credit": "JMA Himawari (infrared) via NASA GIBS",
+   "taken": "4:40 AM UTC, Dec 30",
+   "width": 900,
+   "height": 675,
+   "caption": "Australia: extreme heat and fires in the south, heatwave and a possible cyclone in the north, seen from space at 4:40 AM UTC, Dec 30",
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "sat-24226689a9": {
+   "file": "sat-24226689a9.jpg",
+   "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg&WIDTH=900&HEIGHT=675&LAYERS=GOES-East_ABI_GeoColor,Coastlines_15m&TIME=2026-12-30T04:40:00Z&BBOX=24.22,-93.26,38.22,-71.44",
+   "credit": "NOAA GOES-19 via NASA GIBS",
+   "taken": "4:40 AM UTC, Dec 30",
+   "width": 900,
+   "height": 675,
+   "caption": "Satilla River floods southeast Georgia after record crest at Waycross, seen from space at 4:40 AM UTC, Dec 30",
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "sat-e545eee3f0": {
+   "file": "sat-e545eee3f0.jpg",
+   "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&STYLES=&FORMAT=image/jpeg&WIDTH=900&HEIGHT=675&LAYERS=GOES-East_ABI_GeoColor,Coastlines_15m&TIME=2026-12-30T04:40:00Z&BBOX=34.77,-83.95,48.77,-58.93",
+   "credit": "NOAA GOES-19 via NASA GIBS",
+   "taken": "4:40 AM UTC, Dec 30",
+   "width": 900,
+   "height": 675,
+   "caption": "Near Boston: major flooding on the Pawtuxet River at Cranston, seen from space at 4:40 AM UTC, Dec 30",
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "img-23eaf2888f": {
+   "file": "img-23eaf2888f.jpg",
+   "source_url": "https://scx1.b-cdn.net/csz/news/800a/2026/artists-depiction-of-e.jpg",
+   "credit": "arXiv",
+   "width": 800,
+   "height": 327,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "img-f58c99312f": {
+   "file": "img-f58c99312f.jpg",
+   "source_url": "https://scx1.b-cdn.net/csz/news/800a/2018/contrail.jpg",
+   "credit": "Phys.org",
+   "width": 800,
+   "height": 530,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "img-853ad24f53": {
+   "file": "img-853ad24f53.jpg",
+   "source_url": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324209806.jpg",
+   "credit": "Intellia presentation (SEC)",
+   "width": 1400,
+   "height": 933,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "img-6ffdc60dc4": {
+   "file": "img-6ffdc60dc4.jpg",
+   "source_url": "https://scx1.b-cdn.net/csz/news/800a/2026/artists-impression-of-2.jpg",
+   "credit": "Phys.org",
+   "width": 800,
+   "height": 530,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  },
+  "img-73156588e8": {
+   "file": "img-73156588e8.jpg",
+   "source_url": "https://scx1.b-cdn.net/csz/news/800a/2023/soil-3.jpg",
+   "credit": "Phys.org",
+   "width": 800,
+   "height": 530,
+   "fetched_at": "2026-12-30T05:49:52+00:00"
+  }
+ },
+ "sections": {
+  "weather_local": {
+   "headline": "Morning flurries, then a blustery dry afternoon as rivers stay high",
+   "deck": "Light snow or flurries from about 7 a.m. to midday will mostly miss the pavement; the bigger local story is rivers still in flood after five wet days.",
+   "summary": "A weak trough sweeps up the coast this morning and brings a period of flurries or light snow, a trace to half an inch at most, mostly on grass. Afternoon turns dry and gusty from the northwest, and the next real chance of precipitation is Saturday. Rivers west and southwest of Boston will take days to fall below flood stage.",
+   "dayparts": [
+    {
+     "label": "Tonight",
+     "headline": "Mostly cloudy, quiet, near freezing",
+     "detail": "West wind 3 to 7 mph. Flurries may start near the south coast around 5 a.m. and spread north toward Boston by about 7 a.m."
+    },
+    {
+     "label": "Wednesday",
+     "headline": "Morning flurries, blustery dry afternoon",
+     "detail": "Scattered snow showers from about 7 a.m. to 1 p.m., with less than an inch possible, then perhaps a few rain showers between 1 and 3 p.m. Northwest wind 6 to 12 mph, gusting to 22 mph."
+    },
+    {
+     "label": "Wednesday Night",
+     "headline": "Clearing, colder, wind easing",
+     "detail": "Mostly clear with a northwest wind around 8 mph. Dry for the whole night."
+    }
+   ],
+   "hazards": [
+    {
+     "level": "info",
+     "title": "No NWS alerts for Boston",
+     "when": "Today",
+     "detail": "No watches, warnings or advisories are listed for the Boston forecast point. Small Craft Advisories on parts of the coastal waters run until 7 a.m. or 7 p.m. depending on zone."
+    },
+    {
+     "level": "advisory",
+     "title": "Icy spots on roads",
+     "when": "Early morning commute",
+     "detail": "Forecasters warn that subfreezing temperatures outside the urban areas can freeze standing water from swollen rivers and streams. Flurries may overlap the commute, but snow on paved surfaces should be minimal."
+    },
+    {
+     "level": "info",
+     "title": "River flooding continues",
+     "when": "Through late week",
+     "detail": "NWS Boston says many rivers remain in minor to moderate flood and the Pawtuxet at Cranston is in major flood. The Pawtuxet was at 14.57 ft late Tuesday, forecast near 14.2 ft at 7 a.m. and 13.1 ft by 7 p.m. The Charles at Dover was at 6.58 ft, minor flood, and is still forecast to rise to 6.8 ft by 7 p.m. Avoid flooded roads and check local officials for evacuation notices."
+    },
+    {
+     "level": "info",
+     "title": "Gusty northwest wind",
+     "when": "Afternoon into evening",
+     "detail": "Gusts in the low to mid 20s mph, a bit higher in exposed spots. It feels like the mid 20s with the wind."
+    }
+   ],
+   "forecaster_notes": "Boston's forecasters describe a strong short-wave trough rounding the base of a larger trough over the Mid-Atlantic, then pivoting up the coast and tilting negative as it crosses southern New England this morning. That gives some lift, but the air is dry. In their words, \"model soundings struggle to saturate the column,\" and cloud bases of 3,000 to 4,000 feet make accumulating snow hard to get. They expect \"a trace to a half inch\" on non-paved surfaces. The upper end, 1 to 2 inches mainly on higher terrain, applies only if the models underestimate moisture.\n\nThe surface low that goes with the trough stays well offshore, crossing Georges Bank toward the Maritimes. That keeps Boston on the dry side and brings the northwest wind behind it.\n\nThe forecasters are least sure about Saturday. A robust short wave approaches in west-northwest flow, and \"the dilemma is how quickly can this positive/open tilt trough transition to a closed wave before moving offshore.\" They note \"large spread remains\" in the guidance and that \"all of these solutions are in play.\" Rain, snow or a mix are all possible. Wind is the more plausible issue Sunday.",
+   "confidence": "moderate",
+   "confidence_reason": "Today and Thursday are well agreed, with a tight ensemble and small amounts, but forecasters call Saturday's track unsettled and the model spread widens sharply after that.",
+   "plan": [
+    "Commute: leave a few extra minutes. Flurries from about 7 a.m. will be light, but icy patches from freezing floodwater are possible, especially outside the city. Check MBTA alerts, since some North Station commuter rail lines were still affected Tuesday.",
+    "Wear a winter coat and a hat all day. The morning is around freezing and the afternoon wind makes it feel like the mid 20s.",
+    "Umbrella: optional. A hood or cap handles the flurries; a few rain showers are possible between 1 and 3 p.m.",
+    "Best time outside: late afternoon, roughly 4 to 8 p.m., when the model shows the driest and clearest stretch. Sunset is 4:20 p.m.",
+    "Stay out of floodwater and away from swollen rivers and streams; the Taunton River has also had sewage spills, with advice to avoid contact."
+   ],
+   "fronts": [
+    {
+     "when": "Monday into Tuesday",
+     "feature": "low",
+     "status": "passed",
+     "name": "Monday's nor'easter, now in the Maritimes",
+     "where_now": "Near the Gulf of St. Lawrence, about 998 mb on the evening analysis, moving northeast to merge with a deeper Maritime low.",
+     "effect": "It brought heavy rain, damaging wind and river flooding Monday, and its departure drove Tuesday's gusty west wind, which eased after sunset."
+    },
+    {
+     "when": "Wednesday morning, about 7 a.m. to 1 p.m.",
+     "feature": "trough",
+     "status": "now",
+     "name": "Upper trough with a coastal low offshore",
+     "where_now": "A weak low of about 1007 to 1008 mb was off the Virginia coast Tuesday evening, moving northeast near 35 kt and strengthening offshore.",
+     "effect": "Flurries or light snow reach Boston from about 7 a.m. and end around midday. Wind turns to a gustier northwest in the afternoon and skies clear by evening."
+    },
+    {
+     "when": "Wednesday night into Thursday",
+     "feature": "trough",
+     "status": "coming",
+     "name": "Weakening trough over offshore waters",
+     "where_now": "",
+     "effect": "Northwest wind stays up overnight, with gusts to the 20s mph, then eases Thursday. Thursday is sunny and near 40."
+    },
+    {
+     "when": "Friday into Friday night",
+     "feature": "high",
+     "status": "coming",
+     "name": "High pressure over New England",
+     "where_now": "",
+     "effect": "Light southwest wind and mostly sunny skies for New Year's Day, then clouds return Friday night as the high moves east."
+    },
+    {
+     "when": "Saturday into Sunday",
+     "feature": "low",
+     "status": "coming",
+     "name": "Mid-Atlantic wave and offshore low",
+     "where_now": "",
+     "effect": "A chance of rain and snow Saturday, then a low that strengthens south of New England, with breezy to windy conditions Sunday. Track and timing are unsettled."
+    }
+   ],
+   "map_outlook": "Today's low runs east of Massachusetts over Georges Bank and into the Maritimes, so Boston gets only the trailing flurries (about 7 a.m. to 1 p.m.), then dry, gusty northwest wind. High pressure builds Thursday and Friday with no precipitation. The next system comes off the Mid-Atlantic coast Saturday, with a 30% chance of rain and snow in Boston's forecast. The Weather Prediction Center expects it to redevelop into a closed low over the Atlantic. The forecasters say the spread is large, so no snow amount can be given. The ocean forecast calls for local gusts to 30 kt and seas to 8 ft by Sunday, and the Ocean Prediction Center says the system \"could produce a prolonged period of very hazardous conditions across the waters.\"",
+   "weekend": "Saturday carries a chance of rain or snow and Sunday turns breezy, but the storm's track is not settled, so check again Friday.",
+   "feature": null,
+   "glossary": [
+    {
+     "term": "Negative tilt",
+     "definition": "A trough whose axis leans from northwest to southeast, a shape that often strengthens lift and storms."
+    },
+    {
+     "term": "Ensemble",
+     "definition": "A set of many forecast runs with slightly different starting conditions, used to show how much the models disagree."
+    },
+    {
+     "term": "Flood stage",
+     "definition": "The river height at which water begins to cause damage; minor, moderate and major flooding sit at higher levels."
+    }
+   ],
+   "sources": [
+    {
+     "name": "NWS Boston/Norton Area Forecast Discussion",
+     "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+    },
+    {
+     "name": "NWS Weather Prediction Center short range discussion",
+     "url": "https://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdspd"
+    },
+    {
+     "name": "NWS Weather Prediction Center extended discussion",
+     "url": "https://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdepd"
+    },
+    {
+     "name": "NOAA water gauge, Pawtuxet River at Cranston",
+     "url": "https://api.water.noaa.gov/nwps/v1/gauges/crar1"
+    },
+    {
+     "name": "NOAA water gauge, Charles River at Dover",
+     "url": "https://api.water.noaa.gov/nwps/v1/gauges/dovm3"
+    },
+    {
+     "name": "NOAA Ocean Prediction Center offshore forecast",
+     "url": "https://ocean.weather.gov/shtml/NFDOFFNT1.php"
+    },
+    {
+     "name": "NBC Boston",
+     "url": "https://www.nbcboston.com/news/local/gov-healey-mobilizes-state-resources-to-help-storm-battered-communities/4069751/"
+    }
+   ]
+  },
+  "weather_world": {
+   "headline": "California braces for days of rain and Sierra blizzard as Paraguay's river breaks its 1983 record",
+   "deck": "A long atmospheric river peaks late Thursday into New Year's Day, the Paraguay River tops 9.29 m at Asunción, and Australia sweats through extreme heat.",
+   "summary": "California is in the first stretch of a multi-day atmospheric river, with feet of Sierra snow now and 3 to 8 inches of coastal rain in Los Angeles by Friday. In South America, the Paraguay River set a new record at Asunción and the Peru landslide toll rose to 79. Southeast Georgia's Satilla River is cresting downstream, Australia's heat is easing in the south and building in Queensland, and the global tropics are quiet.",
+   "events": [
+    {
+     "kind": "storm",
+     "severity": "extreme",
+     "region": "California and western Nevada",
+     "lat": 38.5,
+     "lon": -121.5,
+     "headline": "Atmospheric river drives Sierra blizzard and flood threat across California",
+     "summary": "NWS Sacramento says \"An Atmospheric River event continues to unfold across the state of California today,\" with Sierra snow of \"2 to 5 feet between 5000 to 7000 feet, 6 to 9 feet above 7000 feet.\" A blizzard warning above 5,000 ft runs to about 7 a.m. ET Saturday, Jan. 2, and gusts reach 80 mph in the Sierra. Southern California's worst comes from late New Year's Eve through at least New Year's Day: NWS Los Angeles expects 3 to 8 inches of rain on coasts and valleys and 8 to 16 inches in foothills and mountains.",
+     "impact": "Flash flood alerts cover 35 million people in California and Nevada, Yosemite is closed through at least 11 a.m. ET Friday, Waymo suspended Bay Area service, and SMUD outages peaked near 25,000 Tuesday night.",
+     "sources": [
+      {
+       "name": "NWS Sacramento",
+       "url": "https://forecast.weather.gov/product.php?site=STO&issuedby=STO&product=AFD"
+      },
+      {
+       "name": "NWS Los Angeles",
+       "url": "https://forecast.weather.gov/product.php?site=LOX&issuedby=LOX&product=AFD"
+      },
+      {
+       "name": "CBS Sacramento",
+       "url": "https://www.cbsnews.com/sacramento/news/northern-california-atmospheric-river-new-years/"
+      },
+      {
+       "name": "NBC News",
+       "url": "https://nbcnews.com/weather/storms/tornado-threat-los-angeles-california-rain-snow-storm-rcna616992"
+      }
+     ],
+     "image_key": "sat-abf5273d40"
+    },
+    {
+     "kind": "flood",
+     "severity": "extreme",
+     "region": "Paraguay, Argentina, Peru, Bolivia, Ecuador",
+     "lat": -25.28,
+     "lon": -57.63,
+     "headline": "Update: Paraguay River sets a record at Asunción as El Niño floods spread",
+     "summary": "The Paraguay River reached 9.29 m (30.5 ft) at Asunción on Tuesday, 28 cm above the 1983 record of 9.01 m and up from 8.50 m on Dec. 21. Hydrology deputy director Jorge Sánchez expects about 9.50 m, and the emergency could last to July 2027. UPI reports at least 28 dead in Paraguay, about 18,000 evacuated in Argentina, 14 weather-related deaths in Bolivia and 108 in Ecuador since Aug. 29; the Dec. 21 Puno, Peru landslide toll is now 79, up from at least 54.",
+     "impact": "Paraguay's military coordination center counts 50,898 families affected, more than 54,400 people out of their homes and 379 shelters, with Alberdi on red alert.",
+     "sources": [
+      {
+       "name": "ABC Color",
+       "url": "https://www.abc.com.py/clima/2026/12/29/rio-paraguay-sigue-batiendo-su-record-en-asuncion-y-alcanza-los-929-metros/"
+      },
+      {
+       "name": "La Nación (Paraguay)",
+       "url": "https://www.lanacion.com.py/pais/2026/12/29/inundaciones-afectan-a-mas-de-50000-familias-y-el-rio-paraguay-rompe-record-en-asuncion/"
+      },
+      {
+       "name": "RDN",
+       "url": "https://rdn.com.py/2026/12/29/crecida-del-rio-paraguay-preven-950-metros-e-inundaciones-hasta-julio-de-2027"
+      },
+      {
+       "name": "UPI",
+       "url": "https://upi.com/Top_News/World-News/2026/12/28/latam-south-america-el-nino-floods/4771798467350"
+      }
+     ],
+     "image_key": "sat-376002ae75"
+    },
+    {
+     "kind": "heat",
+     "severity": "high",
+     "region": "Southeast Australia and Queensland",
+     "lat": -35.0,
+     "lon": 145.0,
+     "headline": "Australia: extreme heat and fires in the south, heatwave and a possible cyclone in the north",
+     "summary": "Mildura hit 44.1C (111F) Tuesday, Melbourne reached 40.5C (105F), its hottest December day since 2019, and western Sydney topped 40C (104F) Wednesday. Crews fought more than 100 fires across Victoria, South Australia and Tasmania, and a woman was killed by a falling branch at a Gippsland campsite. Queensland's heatwave continues, with 44C (111F) forecast at Longreach, and the Bureau of Meteorology is watching tropical low 05U in the Gulf of Carpentaria.",
+     "impact": "More than 130,000 Victorian homes and businesses lost power Tuesday; Sydney's forecast for Thursday is 24C with showers and storms.",
+     "sources": [
+      {
+       "name": "AAP via Michael West Media",
+       "url": "https://michaelwest.com.au/sleepless-night-as-wind-change-extends-fire-danger-aap"
+      },
+      {
+       "name": "ABC News Australia",
+       "url": "https://abc.net.au/news/2026-12-29/close-call-for-victorian-bushfires/107521584"
+      },
+      {
+       "name": "ABC News Australia",
+       "url": "https://www.abc.net.au/news/2026-12-30/severe-weather-warning-for-large-parts-of-queensland-wednesday/107543864"
+      }
+     ],
+     "image_key": "sat-eb6e888009"
+    },
+    {
+     "kind": "flood",
+     "severity": "high",
+     "region": "Southeast Georgia",
+     "lat": 31.22,
+     "lon": -82.35,
+     "headline": "Satilla River floods southeast Georgia after record crest at Waycross",
+     "summary": "The Satilla at Waycross set a record of about 22.8 ft, against 22.4 ft in 1948, and was slowly falling Monday. The crest is moving downstream to Atkinson, where flood stage is 13 ft and a forecast made Monday afternoon called for 23.5 ft Wednesday. Gov. Brian Kemp declared a state of emergency and said \"do not take this lightly.\"",
+     "impact": "Hundreds were evacuated, two Coffee County dams partly failed and at least eight highways closed.",
+     "sources": [
+      {
+       "name": "Insurance Journal",
+       "url": "https://www.insurancejournal.com/news/southeast/2026/12/28/897175.htm"
+      },
+      {
+       "name": "WeatherBoy",
+       "url": "https://weatherboy.com/satilla-river-crests-at-record-high-in-south-georgia/"
+      },
+      {
+       "name": "The Georgia Sun",
+       "url": "https://thegeorgiasun.com/weather/families-on-4-brantley-county-roads-urged-to-leave-as-satilla-keeps-rising/"
+      }
+     ],
+     "image_key": "sat-24226689a9"
+    },
+    {
+     "kind": "flood",
+     "severity": "moderate",
+     "region": "Rhode Island and eastern Massachusetts",
+     "lat": 41.77,
+     "lon": -71.44,
+     "headline": "Near Boston: major flooding on the Pawtuxet River at Cranston",
+     "summary": "NWS Boston says many rivers remain in minor to moderate flood, with major flooding on the Pawtuxet River at Cranston, R.I. Boston's point forecast has snow showers before 1 p.m., then rain showers, a high of 39 and gusts to 22 mph. A storm-force low is moving northeast about 400 miles south-southwest of Boston.",
+     "impact": "Riverside communities in Rhode Island face continued high water; Boston itself sees a raw but light-precipitation day, then sun Thursday near 40.",
+     "sources": [
+      {
+       "name": "NWS Boston/Norton",
+       "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD&format=CI&version=1&glossary=0"
+      },
+      {
+       "name": "NWS Boston point forecast",
+       "url": "https://forecast.weather.gov/MapClick.php?lat=42.36&lon=-71.06"
+      }
+     ],
+     "image_key": "sat-e545eee3f0"
+    }
+   ],
+   "tropics": "No tropical cyclone is active worldwide. The NHC's seasons are closed, and JTWC's latest advisories list no cyclones or disturbances in the western Pacific, South Pacific or Indian Ocean; Zita from last week is no longer active. The Bureau of Meteorology is watching tropical low 05U, which has a moderate chance of becoming a cyclone in the Gulf of Carpentaria around Sunday to Monday. Among ocean storms, OPC has a storm-force low of 1008 mb moving northeast at 40 mph about 400 miles south-southwest of Boston, with peak winds near 60 mph, well offshore at 37N 74W. In the North Pacific, a 954 mb storm-force low at 50N 133W has peak winds near 65 mph and is moving northwest, and a 973 mb low near 48N 173E is forecast with 60 mph winds in 24 hours. No source ties the 954 mb low directly to the California rain.",
+   "climate_pulse": "Global air temperature on Dec. 24 was 0.85°C above the 1991–2020 average, second warmest for the date in 87 years of ERA5 data, and the past seven daily anomalies climbed steadily from 0.70 to 0.85°C. One day's rank says little alone, but it fits the warm backdrop of a strengthening El Niño. Arctic sea ice on Dec. 28 covered 11.83 million km², 1.28 million below the 1991–2020 average and the lowest for the date in 43 years of NSIDC records. Antarctic ice was 6.18 million km², fourth lowest for the date.",
+   "sources": [
+    {
+     "name": "Climate Reanalyzer (University of Maine)",
+     "url": "https://climatereanalyzer.org/clim/t2_daily/"
+    },
+    {
+     "name": "NSIDC Sea Ice Today",
+     "url": "https://nsidc.org/sea-ice-today"
+    },
+    {
+     "name": "NOAA OPC Atlantic",
+     "url": "https://ocean.weather.gov/shtml/NFDHSFAT1.txt"
+    },
+    {
+     "name": "NOAA OPC Pacific",
+     "url": "https://ocean.weather.gov/shtml/NFDHSFEP1.txt"
+    },
+    {
+     "name": "JTWC",
+     "url": "https://www.metoc.navy.mil/jtwc/products/abpwweb.txt"
+    }
+   ]
+  },
+  "science": {
+   "headline": "A bigger Birch and Swinnerton-Dyer claim, comets around two more stars, and a sulfur layer made by jets",
+   "lead": {
+    "kicker": "Number theory",
+    "headline": "OpenAI now claims the full Birch and Swinnerton-Dyer formula, not just the rank",
+    "deck": "Eight new manuscripts posted December 25 extend the claim to abelian varieties over number fields and to the leading coefficient; nothing shows an independent check yet.",
+    "summary": "Since our December 23 item on the rank claim, OpenAI has added eight manuscripts to its public repository. Its history entry says \"the leading coefficient of its L-function at 1 is exactly the value predicted by Birch and Swinnerton-Dyer,\" and that \"the order of vanishing equals the Mordell–Weil rank.\" The claim now covers abelian varieties over number fields, a much wider class than elliptic curves over the rationals. It is a claim, not peer reviewed, and no prize has been awarded.",
+    "why_it_matters": "If the proof holds, a Millennium Prize problem falls, and the human work of checking it will take far longer than the writing did. Until referees and specialists weigh in, treat it as a claim.",
+    "details": "The Birch and Swinnerton-Dyer conjecture links two things about an elliptic curve. One is arithmetic: how many independent rational points the curve has, called its rank. The other is analytic: how a function built from the curve, its L-function, behaves at the point s=1. The December 19 release claimed the first match, rank equals order of vanishing. The December 25 entry adds the leading coefficient, the number the L-function approaches once that vanishing is accounted for, which the conjecture ties to finer arithmetic invariants of the curve.\n\nThe December 25 history entry also records a one-sentence fix to the generator count in the proof of Proposition 18.3 (p. 479) of the December 19 finiteness paper. The theorem statement is unchanged.\n\nOpenAI's own README is cautious about the collection as a whole: \"This collection includes results at different stages of verification,\" and \"Some of the unformalized results could have issues.\" It calls the manuscripts \"a form of raw research data, rather than polished academic papers.\" MIT's Andrew Sutherland ran the Lean files from the December 19 release and all 48 checks passed; that check does not extend to the new papers.\n\nThe Clay Mathematics Institute, in a statement dated December 23 that predates this release, said \"the journey from these announcements to the required state of rigorous human understanding will undoubtedly be arduous\" and that \"the unhurried nature of the evaluation process remains valuable.\"\n\nA separate arXiv essay posted today, by Raffaele Marco Carbone and Marco D'Ambra, frames the tension. Results now arrive with formal versions \"while academics and experts struggle reading the proofs and understanding them.\" They picture mathematics as an ellipse with two foci, production and understanding.",
+    "sources": [
+     {
+      "name": "OpenAI math repository, history",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+     },
+     {
+      "name": "OpenAI math repository, README",
+      "url": "https://github.com/openai/math"
+     },
+     {
+      "name": "Clay Mathematics Institute",
+      "url": "https://www.claymath.org/news/millennium-prize-problems-update-2/"
+     },
+     {
+      "name": "arXiv (Carbone and D'Ambra)",
+      "url": "https://arxiv.org/abs/2612.47111"
+     }
+    ],
+    "image_url": null,
+    "is_update": true
+   },
+   "stories": [
+    {
+     "kicker": "Exoplanets",
+     "headline": "Astronomers double the known stars with comets crossing them",
+     "deck": "Archival TESS data on 25 stars with extreme debris disks yielded two new systems, one with 76 transits.",
+     "summary": "Bell and colleagues searched TESS data for the brightness dips comets cause. They report \"76 distinct exocomet transits\" in WISE J045959.96-084136.7 across three sectors, with radii from 0.1 to 5.6 km. A second star, TYC 8830-410-1, shows rarer events, about 0.038 per day. Only Beta Pictoris and RZ Psc were known before. This is a preprint submitted to ApJ Letters.",
+     "why_it_matters": "A sample of two becomes four, which lets astronomers start comparing how comet swarms differ with a star's age. The authors put the occurrence rate near 12% of extreme debris disks, from a small sample with wide uncertainty.",
+     "details": "A comet's dust tail makes a lopsided, shark-fin dip, where a planet's is symmetric. Both systems show \"a broader range of transit morphologies than previously identified.\" On TYC 8830 the authors write \"we cannot definitively determine whether or not these events are exocomets\"; some could be dust clouds. Universe Today's Andy Tomaswick notes: \"Admittedly, we are starting from a low base.\"",
+     "sources": [
+      {
+       "name": "arXiv",
+       "url": "https://arxiv.org/abs/2612.25147"
+      },
+      {
+       "name": "Phys.org",
+       "url": "https://phys.org/news/2026-12-astronomers-transiting-exocomet.html"
+      }
+     ],
+     "image_url": "https://scx1.b-cdn.net/csz/news/800a/2026/artists-depiction-of-e.jpg",
+     "is_update": false,
+     "image_key": "img-23eaf2888f"
+    },
+    {
+     "kicker": "Atmosphere",
+     "headline": "A decade of flights shows jets feed sulfur into the northern stratosphere",
+     "deck": "SO2 at 9 to 13 km runs above 30 parts per trillion, against a background below 5.",
+     "summary": "A PNAS study led by NOAA's Andrew Rollins drew on seven airborne campaigns from 2015 to 2025 and 205 vertical profiles, mostly over North Atlantic flight corridors. Of the Northern Hemisphere corridor measurements taken in the stratosphere, 82% showed elevated SO2; the Southern Hemisphere showed none. The team estimates aviation adds 44,000 to 99,000 tons of sulfur a year, against about 110,000 tons from natural background sources. \"Our measurements over the last 10 years show a persistent and widespread influence from the global aviation fleet,\" Rollins says.",
+     "why_it_matters": "Those corridors include the Boston to Europe routes. The authors say aviation \"could become the largest continuous source of sulfur to the stratosphere\" by mid-century, which makes it a test case for studying deliberate aerosol injection.",
+     "details": "The tonnage depends partly on an assumed fuel sulfur content; typical fuel is about 0.06% by weight and the limit is 0.3%. The team ruled out surface pollution, ocean sources and volcanoes. The net climate effect is not quantified here, so the study does not say whether it warms or cools. Cornell's Daniele Visione, outside the work, says it \"shows with unprecedented clarity the impacts of aviation on lower stratospheric composition.\"",
+     "sources": [
+      {
+       "name": "Phys.org",
+       "url": "https://phys.org/news/2026-12-aircraft-emissions-sulfur-aerosol-footprint.html"
+      },
+      {
+       "name": "PNAS",
+       "url": "https://doi.org/10.1073/pnas.2616895123"
+      },
+      {
+       "name": "Science Media Centre Spain",
+       "url": "https://sciencemediacentre.es/en/node/8470"
+      }
+     ],
+     "image_url": "https://scx1.b-cdn.net/csz/news/800a/2018/contrail.jpg",
+     "is_update": false,
+     "image_key": "img-f58c99312f"
+    },
+    {
+     "kicker": "Medicine",
+     "headline": "First in-body CRISPR therapy has an FDA decision date of March 10",
+     "deck": "Intellia's lonvo-z, a one-time infusion for hereditary angioedema, is under priority review.",
+     "summary": "According to Intellia's November filing, the FDA's target date for lonvo-z is March 10, 2027, and it is not yet approved. In the phase 3 HAELO trial (52 on drug, 28 on placebo), attacks fell a mean 87% (95% CI 78 to 93%), and 62% of patients were attack-free versus 11% on placebo. The FDA is \"not currently planning to hold an advisory committee.\" New Scientist says the first in-body CRISPR treatment is expected to be approved soon.",
+     "why_it_matters": "Editing cells inside the body, rather than removing and reworking them, is the route to treating many more conditions. Durability is the open question; follow-up is a median 7.6 months, longest about 4 years.",
+     "details": "Safety data from 93 pooled patients: infusion reactions 55%, headache 19%, fatigue 18%. Two serious events were reported, a pulmonary embolism and a perforated appendicitis judged unrelated to treatment. These are company data, and no price has been given. The FDA accepted the application for patients 16 and older.",
+     "sources": [
+      {
+       "name": "Intellia presentation (SEC)",
+       "url": "https://www.sec.gov/Archives/edgar/data/0001652130/000119312526458422/ntla-ex99_1.htm"
+      },
+      {
+       "name": "New Scientist",
+       "url": "https://www.newscientist.com/article/2604176-the-first-in-body-crispr-treatment-is-expected-to-be-approved-soon/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+      },
+      {
+       "name": "HCPLive",
+       "url": "https://www.hcplive.com/view/lonvo-z-bla-accepted-fda-priority-review-hae"
+      }
+     ],
+     "image_url": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324209806.jpg",
+     "is_update": false,
+     "image_key": "img-853ad24f53"
+    },
+    {
+     "kicker": "Quantum materials",
+     "headline": "A light pulse flips electron spins with no magnetic field",
+     "deck": "Regensburg physicists reversed spin polarization on a topological insulator's surface in under a trillionth of a second.",
+     "summary": "On the surface of a topological insulator, an electron's spin is tied to its direction of motion. The group of Rupert Huber used the electric field of a light wave to drive those electrons back and forth almost without collisions; reversing the current reverses the spin. The surface behaves as magnetic only during the pulse. The work appears in Nature Photonics.",
+     "why_it_matters": "It shows spin can be controlled at light-wave speed, roughly 1,000 times faster than conventional electronic clock rates according to the article. It is a lab demonstration, not a device.",
+     "details": "A second short pulse took snapshots by reading changes in reflected light. Lead author Philipp Weißenberger says: \"At first, the light pulses were also making the crystal vibrate, and that was messing with our measurements.\"",
+     "sources": [
+      {
+       "name": "Phys.org",
+       "url": "https://phys.org/news/2026-12-pulse-reverses-electron-alignment-magnetic.html"
+      },
+      {
+       "name": "Nature Photonics",
+       "url": "https://doi.org/10.1038/s41566-026-02054-3"
+      }
+     ],
+     "image_url": "https://scx1.b-cdn.net/csz/news/800a/2026/artists-impression-of-2.jpg",
+     "is_update": false,
+     "image_key": "img-6ffdc60dc4"
+    },
+    {
+     "kicker": "Soil and climate",
+     "headline": "Warming reshuffles soil carbon more than it shrinks it",
+     "deck": "A PNAS synthesis of field experiments finds total soil carbon down 2.5%, with the particulate fraction hit hardest.",
+     "summary": "The study reports: \"Experimental warming reduced total SOC by 2.5% on average, while MAOC increased slightly by 3.2% and POC decreased by 4.1%.\" Particulate carbon is largely plant debris and decays more readily; mineral-associated carbon is bound to mineral grains and tends to last longer. In projections for 2 °C and 4.8 °C, \"POC responses intensified with warming duration, while MAOC initially declined before partially recovering.\"",
+     "why_it_matters": "A small change in the total can hide a shift toward the more durable, or more vulnerable, forms of carbon, which matters for soil carbon in climate projections. These are pooled averages, and the long-duration results are projections.",
+     "details": "",
+     "sources": [
+      {
+       "name": "Phys.org",
+       "url": "https://phys.org/news/2026-12-climate-reshapes-soil-carbon-composition.html"
+      },
+      {
+       "name": "PNAS",
+       "url": "https://doi.org/10.1073/pnas.2624262123"
+      }
+     ],
+     "image_url": "https://scx1.b-cdn.net/csz/news/800a/2023/soil-3.jpg",
+     "is_update": false,
+     "image_key": "img-73156588e8"
+    },
+    {
+     "kicker": "Algebraic topology",
+     "headline": "Asok gives explicit presentations for the first homotopy of motivic spheres",
+     "deck": "A 196-page preprint covers all n over any field; the groups are nonabelian, but only mildly.",
+     "summary": "Fabien Morel described the first nonvanishing homotopy sheaf of these motivic spheres for n = 1 and 2. Aravind Asok's preprint extends this to every n, finding the sheaves nilpotent \"of class exactly two for even n≥4 and exactly three for odd n≥3.\" One consequence: unlike for higher suspensions, a map from one of these spheres to itself is not generally determined by its degree. Not peer reviewed.",
+     "why_it_matters": "",
+     "details": "",
+     "sources": [
+      {
+       "name": "arXiv",
+       "url": "https://arxiv.org/abs/2612.45327"
+      }
+     ],
+     "image_url": null,
+     "is_update": false
+    }
+   ],
+   "numbers": [
+    {
+     "value": "76",
+     "label": "Exocomet transits in one star",
+     "context": "WISE J045959.96-084136.7 showed 76 distinct transits across three TESS sectors, with comet radii of 0.1 to 5.6 km."
+    },
+    {
+     "value": "87%",
+     "label": "Reduction in attack rate",
+     "context": "Intellia's phase 3 trial of lonvo-z reported a mean 87% drop in hereditary angioedema attacks against placebo, in company data."
+    },
+    {
+     "value": "30 parts per trillion",
+     "label": "Stratospheric SO2 near flight corridors",
+     "context": "At 9 to 13 km the measured SO2 exceeds this level, against a typical background below 5 ppt."
+    }
+   ]
+  },
+  "ai": {
+   "headline": "Claude Desktop drops a hidden device check; Android moves to quantum-resistant connections",
+   "deck": "Update Claude Desktop today. Also: the double-usage promotion ends Sunday at 7 p.m., and today's build turns your year of phone clips into a 90-second reel.",
+   "news": [
+    {
+     "kicker": "Privacy · Update",
+     "headline": "Anthropic pulls the \"Umber Finch\" device scanner from Claude Desktop",
+     "summary": "A developer known as WildVariable found an undisclosed module in Claude Desktop that could gather 136 fields about a PC, including machine identifiers and Windows license status, and could count keyboard and mouse activity, though not keystroke contents. Anthropic says the test ran Dec. 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra desktop accounts, aimed at bulk fake accounts and resale of access. Engadget quotes the company: \"The test did not read your chats, documents or anything you typed,\" and \"We are deleting the information collected as part of this test.\" Anthropic also admitted \"this code was broader than the test required.\"",
+     "for_you": "You use Claude on a Windows 11 PC, so you were in the eligible pool. The fix is Claude Desktop 20.3155.2 (Dec. 28) or later; builds 20.10192.0 and .1 shipped Dec. 29. On Windows, 20.3155.1 contained the module, and the scanner file was `resources/umber-finch.bin`. A community script from LayoutXML, not from Anthropic, looks in `%APPDATA%\\Claude` or `%LOCALAPPDATA%\\Claude-Data` for `umber-finch.json` (a check started) and `umber-finch-3.json` (the server accepted a report). Notebookcheck cautions that \"rotated or deleted logs mean a clean result cannot prove the module never ran.\" Anthropic says similar test code in the Android and iOS apps is being stopped, so update the app on the Fold too. How many accounts actually sent data is still unanswered.",
+     "try_it": "Open Claude Desktop, check Settings for the version number, and install the update if it is older than 20.3155.2.",
+     "sources": [
+      {
+       "name": "Engadget",
+       "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+      },
+      {
+       "name": "Notebookcheck",
+       "url": "https://www.notebookcheck.net/Anthropic-faces-a-third-2026-privacy-nightmare-over-hidden-Claude-spyware.1491390.0.html"
+      },
+      {
+       "name": "LayoutXML on GitHub",
+       "url": "https://github.com/LayoutXML/Umber-Finch-check"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      }
+     ]
+    },
+    {
+     "kicker": "Android · Security",
+     "headline": "Android makes post-quantum key exchange the default for app connections, starting January",
+     "summary": "Google says hybrid post-quantum key exchange (X25519MLKEM768) becomes the preferred TLS 1.3 method on supported Android 12 and higher devices, rolling out through January 2027. Apps using the HttpsURLConnection or OkHttp defaults get it through Google Play system updates; WebView, Cronet and Chrome have had ML-KEM since 2024 and 2025. Servers must support it too.",
+     "for_you": "Nothing to toggle on the Fold. Google's authors write that \"these safeguards roll out automatically without requiring setting changes from users.\" The threat they describe is that \"recorded traffic could be decrypted years later ('store now, decrypt later').\" Your part is keeping Google Play system updates current. If you write Android apps: Android will distrust public P-256 root and intermediate certificates shortly after Chrome does in March 2027. Leaf certificates remain accepted.",
+     "try_it": "On the Fold, open Settings > Security and privacy > More security settings > System updates, and tap Google Play system update to see its date and install anything pending.",
+     "sources": [
+      {
+       "name": "Android Developers Blog",
+       "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+      }
+     ]
+    },
+    {
+     "kicker": "Claude Desktop · Windows",
+     "headline": "Claude Desktop's Dec. 29 update fixes Windows bugs and carries one warning about pasting",
+     "summary": "Version 20.10192.0 fixes unsent drafts and settings vanishing at every launch on some PCs with Claude installed on a second drive. It also stops the app closing when Claude stops a shell command, fixes scheduled tasks losing a new time saved just as they ran, and stops windowed programs Claude opened, such as Notepad with unsaved text, from closing without asking at restart or shutdown.",
+     "for_you": "If your Claude install lives on a second drive or you use scheduled tasks, this is the build you want, and it also covers the Umber Finch fix. The release notes carry a caution: \"Some pastes can still change them, for example 25 μg into 25 mg, so check units and doses.\" Proofread any numbers pasted from Word, Excel, PowerPoint or a web page.",
+     "try_it": "",
+     "sources": [
+      {
+       "name": "Claude release notes",
+       "url": "https://claude.com/docs/cowork/changelog"
+      }
+     ]
+    },
+    {
+     "kicker": "Coding agents",
+     "headline": "Simon Willison edited 25 videos with Claude Code and Codex, using ffmpeg and contact sheets",
+     "summary": "In a Dec. 29 retrospective on his Datasette video advent calendar, Willison describes editing with coding agents that drive ffmpeg and look at \"contact sheets,\" grids of frames in one image. He worked in one long conversation, so preferences from earlier edits carried forward. He writes: \"Claude Opus 5.6 doesn't accept audio input, but it can still do a surprisingly good job of editing.\"",
+     "for_you": "The method needs nothing you don't own: Claude Code on the PC, free ffmpeg, and clips copied off the Fold. Willison says \"it can generate waveform images and use them as vision input\" and \"both models are skilled at using ffmpeg.\" Today's build applies this to your own 2026 clips.",
+     "try_it": "",
+     "sources": [
+      {
+       "name": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+      }
+     ]
+    },
+    {
+     "kicker": "Claude · Update",
+     "headline": "Double usage ends Sunday at 7 p.m.",
+     "summary": "The holiday promotion ends Jan. 3 at 4 p.m. Pacific, which is Sunday, Jan. 3, 7 p.m. Eastern. It covers claude.ai on web, desktop and mobile, plus Claude Code, on eligible paid plans for accounts created before Dec. 21. Usage counts half as much toward the five-hour and weekly limits. It does not cover the API or usage credits.",
+     "for_you": "Long, image-heavy sessions are cheapest before Sunday evening. The reel build below fits that window: it involves many frame grids and several rounds of notes.",
+     "try_it": "",
+     "sources": [
+      {
+       "name": "Claude Help Center",
+       "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      }
+     ]
+    },
+    {
+     "kicker": "Gemini · On your phone",
+     "headline": "Gemini Live now keeps working after you hang up",
+     "summary": "Google says the new Gemini Live takes several requests at once, can \"finish the job after you hang up,\" and notifies you when it is done. It is free on Android and iOS in more than 70 languages, and it can put what the camera or a shared screen shows into Sheets or Docs. Some features need setup or a subscription, and users must be 18 or older.",
+     "for_you": "On the Fold you can point the camera at a pantry shelf and ask for a Google Sheet inventory, then walk away. Google says \"Gemini is designed to first ask for your permission\" before sending email, editing shared documents or updating invites, so expect prompts for those.",
+     "try_it": "Open Gemini Live on the Fold, point the camera at a shelf, and ask for an inventory in a new Google Sheet.",
+     "sources": [
+      {
+       "name": "Google, The Keyword",
+       "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+      },
+      {
+       "name": "Google, December AI recap",
+       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      }
+     ]
+    }
+   ],
+   "build": {
+    "title": "A 2026 highlight reel for New Year's Eve, cut by Claude Code on your PC",
+    "tagline": "Copy 15 to 30 clips off the Fold, let Claude Code pick and cut them with ffmpeg, watch the result unfolded tonight or tomorrow.",
+    "why_now": "Willison's Dec. 29 write-up shows Claude Code driving ffmpeg and judging footage through contact sheets, and usage counts at half until Sunday at 7 p.m.",
+    "outcome": "A single 90-second 1080p MP4 at C:\\Reel2026\\out\\reel-2026.mp4, with every clip in a matching format and even loudness, and a raw folder you never touched.",
+    "difficulty": "medium",
+    "minutes": 90,
+    "cost": "$0 beyond your existing Claude subscription; ffmpeg is free",
+    "uses": [
+     "Samsung Galaxy Z Fold8 Ultra",
+     "Windows 11 Pro desktop PC",
+     "VS Code with Claude Code",
+     "Claude subscription (claude.ai)"
+    ],
+    "optional_upgrades": [
+     "A royalty-free music track from a source you trust, which ffmpeg can mix under the clips"
+    ],
+    "flow": [
+     "Fold clips",
+     "USB to PC raw folder",
+     "ffprobe and contact sheets",
+     "Claude proposes shot list",
+     "ffmpeg renders reel",
+     "Watch on the Fold"
+    ],
+    "steps": [
+     {
+      "title": "Move the clips to the PC",
+      "minutes": 10,
+      "body": "Unlock the Fold and plug it into the PC with USB. Pull down the notification shade, tap the USB charging notification, and choose **File Transfer**. On the PC, open the phone in File Explorer and copy 15 to 30 short clips (Internal storage > DCIM > Camera) into `C:\\Reel2026\\raw`. These are copies; the phone keeps the originals. Leave out anything you wouldn't want uploaded, because frame grids go to Anthropic in step 5. Android's guide: https://support.google.com/android/answer/9064445",
+      "code": null,
+      "code_lang": null
+     },
+     {
+      "title": "Install ffmpeg and Claude Code",
+      "minutes": 5,
+      "body": "Open PowerShell and install ffmpeg (the gyan.dev full build, https://www.gyan.dev/ffmpeg/builds/). If the Claude Code command line isn't installed yet, install it too (https://code.claude.com/docs/en/quickstart). Then open a **new** terminal so the PATH refreshes, and confirm the filters you need exist; the last command should list zscale, tonemap, tile and loudnorm.",
+      "code": "winget install ffmpeg\nwinget install Anthropic.ClaudeCode\nffmpeg -hide_banner -filters | findstr \"zscale tonemap tile loudnorm\"",
+      "code_lang": "powershell"
+     },
+     {
+      "title": "Write the rules file",
+      "minutes": 3,
+      "body": "Create the folders and save the file below as `C:\\Reel2026\\CLAUDE.md`. Claude Code reads it at the start of every session in that folder. The first line is the safety net: plan mode usually blocks file edits, but shell commands can still write files, so the rule is what protects your originals.",
+      "code": "Never modify or delete anything in raw/. Put intermediates in work/ and finals in out/.\nOutput: 1920x1080, 30 fps, SDR, about 90 seconds.\nShow me the shot list before rendering.",
+      "code_lang": "markdown"
+     },
+     {
+      "title": "Start Claude Code in plan mode",
+      "minutes": 2,
+      "body": "In PowerShell, create the work and out folders, change into the project, and launch Claude Code with the plan permission mode (https://code.claude.com/docs/en/permission-modes).",
+      "code": "New-Item -ItemType Directory -Force C:\\Reel2026\\work, C:\\Reel2026\\out | Out-Null\ncd C:\\Reel2026\nclaude --permission-mode plan",
+      "code_lang": "powershell"
+     },
+     {
+      "title": "Have Claude inspect and look at every clip",
+      "minutes": 15,
+      "body": "Paste the prompt below. Claude should run `ffprobe` on each file and build a contact sheet per clip (one frame every 2 seconds in a 5x4 grid, so it covers the first 40 seconds; for long clips it should use a longer interval). Claude Code's Read tool views JPEG and PNG files (https://code.claude.com/docs/en/tools-reference). You can also run the helper script yourself to see what it produces. Docs: https://ffmpeg.org/ffprobe.html and https://ayosec.github.io/ffmpeg-filters-docs/8.0/Filters/Video/tile.html\n\nPrompt:\n\n> For every file in raw/, use ffprobe to list duration, resolution, frame rate and color_transfer. Make a contact sheet of each clip in work/ and look at it. Then propose a shot list: file, start time, length, why. Ask me which moments matter.\n\nAnswer its questions about which moments matter. Claude cannot hear audio, so tell it where speech or laughter must not be cut.",
+      "code": "# C:\\Reel2026\\sheets.ps1  (run: powershell -File C:\\Reel2026\\sheets.ps1)\n$raw  = 'C:\\Reel2026\\raw'\n$work = 'C:\\Reel2026\\work'\nGet-ChildItem \"$raw\\*\" -Include *.mp4,*.mov | ForEach-Object {\n  Write-Host \"== $($_.Name)\"\n  ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,color_transfer:format=duration -of json $_.FullName\n  ffmpeg -y -v error -i $_.FullName -vf \"fps=1/2,scale=320:-2,tile=5x4\" -frames:v 1 \"$work\\$($_.BaseName)_sheet.jpg\"\n}",
+      "code_lang": "powershell"
+     },
+     {
+      "title": "Approve the plan and render",
+      "minutes": 35,
+      "body": "Review the shot list and edit it in conversation. Then approve it and choose **manually approve edits** so you see each command before it runs. Ask Claude to cut every shot to one identical format (H.264 video, AAC 48 kHz stereo audio, 1920x1080, 30 fps), fitting vertical or square clips with a padded frame. Clips with no sound need a silent track added, for example with `-f lavfi -i anullsrc=r=48000:cl=stereo` and `-shortest`.\n\n**HDR trap:** if ffprobe reports `color_transfer` as `smpte2084` or `arib-std-b67`, the clip is HDR and colors can look washed out unless converted to SDR. The ffmpeg docs example filter chain is `zscale=transfer=linear,tonemap=clip,zscale=transfer=bt709,format=yuv420p`; `tonemap=hable` keeps more highlight and shadow detail. Ask Claude to render one test frame and adjust before doing all clips (https://ayosec.github.io/ffmpeg-filters-docs/8.0/Filters/Video/tonemap.html).\n\nThe segment command, the join, and the loudness pass look like this. In the join list, paths are relative to the list file (https://ffmpeg.org/ffmpeg-formats.html). The -16 loudness target is a suggested choice; the filter's default is -24 (https://ayosec.github.io/ffmpeg-filters-docs/8.0/Filters/Audio/loudnorm.html).",
+      "code": "# One shot (repeat per shot; START and LEN in seconds)\nffmpeg -ss START -t LEN -i raw\\clip.mp4 -vf \"scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p\" -c:v libx264 -crf 18 -c:a aac -ar 48000 -ac 2 work\\seg01.mp4\n\n# work\\list.txt contains one line per segment, in order:\n#   file 'seg01.mp4'\n#   file 'seg02.mp4'\nffmpeg -f concat -safe 0 -i work\\list.txt -c copy out\\joined.mp4\n\n# Even out loudness\nffmpeg -i out\\joined.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:v copy out\\reel-2026.mp4",
+      "code_lang": "powershell"
+     },
+     {
+      "title": "Watch on the Fold and revise",
+      "minutes": 20,
+      "body": "Copy `reel-2026.mp4` back over USB into the phone's Movies folder and watch it unfolded. Give notes in the same conversation, such as \"shorter opening, more of the kitchen clip\"; Claude keeps your earlier preferences within that session. Because Claude can't hear the result, check speech cut-offs and loudness jumps yourself.",
+      "code": null,
+      "code_lang": null
+     }
+    ],
+    "verify": [
+     "`ffmpeg -hide_banner -filters | findstr \"zscale tonemap tile loudnorm\"` lists all four filters.",
+     "Every file in `C:\\Reel2026\\raw` still has its original size and modified date after the session.",
+     "`ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv out\\reel-2026.mp4` reports 1920, 1080 and 30/1.",
+     "HDR clips look natural, not gray or washed out, in a test frame before the full render.",
+     "The reel plays start to finish on the Fold with no volume jumps between clips."
+    ],
+    "daily_use": "Do the copy and contact-sheet step once, then revise the reel in short sittings: a note over coffee, a re-render while you work. The same setup handles a birthday or trip reel later by pointing a fresh folder at new clips.",
+    "risks": [
+     "Privacy: the video files stay on the PC, but the frame grids Claude looks at are sent to Anthropic. Leave out clips of people or places you wouldn't want uploaded. On consumer plans, Anthropic keeps Claude Code data for 30 days if model training is off and 5 years if it is on; check https://claude.ai/settings/data-privacy-controls (https://code.claude.com/docs/en/data-usage).",
+     "Data loss: shell commands can still write files in plan mode. The rule in CLAUDE.md, working on copies, and manually approving edits keep your originals safe.",
+     "Washed-out color from HDR clips: check color_transfer in step 5 and test-render one frame before the batch.",
+     "Failed or garbled commands: the commands here come from ffmpeg's documentation. Run a two-clip reel first, then scale up.",
+     "Cost: usage counts half until Sunday, Jan. 3 at 7 p.m. ET; after that long image-heavy sessions use your limits at the normal rate. Use a longer contact-sheet interval for long clips to keep the images few."
+    ],
+    "next_level": [
+     "Add a music bed and have ffmpeg duck it under speech using timestamps you supply.",
+     "Ask Claude to burn in short titles with the drawtext filter, such as month names.",
+     "Save the working commands as a PowerShell script so next year's reel is one command."
+    ]
+   },
+   "quick_wins": [
+    {
+     "title": "Update Claude Desktop to 20.3155.2 or later",
+     "how": "Check the version in Settings and install the update; the Dec. 29 build 20.10192.0 also carries the fix. Update the Claude app on the Fold as well, since Anthropic says mobile test code is being removed.",
+     "where": "Windows 11 PC · Claude Desktop, and Fold8 Ultra · Play Store"
+    },
+    {
+     "title": "Check your Claude training setting",
+     "how": "Open claude.ai/settings/data-privacy-controls; the toggle decides whether Claude Code data is kept for 30 days or 5 years.",
+     "where": "claude.ai · Settings"
+    },
+    {
+     "title": "Proofread units after pasting into Claude Desktop",
+     "how": "When you paste from Word, Excel, PowerPoint or a web page, re-read every unit and dose, because the release notes say 25 μg can still become 25 mg.",
+     "where": "Windows 11 PC · Claude Desktop"
+    }
+   ],
+   "watchlist": [
+    "Anthropic's answer on how many accounts actually sent Umber Finch data, which remains unreported.",
+    "Android's distrust of public P-256 root and intermediate certificates, expected shortly after Chrome's change in March 2027; developers should check their certificate chains.",
+    "Ollama 0.41.0, now at release candidates rc0 and rc1 with only minor notes so far; wait for the final release before updating a local setup.",
+    "Samsung's CES 2027 showings, Jan. 6 to 9 in Las Vegas, for any Galaxy AI announcements."
+   ]
+  },
+  "lesson": {
+   "field": "Physics, earth science and chemistry",
+   "title": "Seven percent per degree: why your heated apartment turns into a desert",
+   "topic_key": "clausius-clapeyron",
+   "hook": "Every Boston winter the air indoors gets drier than the Sahara's nights, and nobody adds a gram of desert to it. The cause is one equation from 1834 that says how fast saturation vapor pressure climbs with temperature. It also sets how hard the rain falls in a warming climate.",
+   "connection": "Today's science stories include warming soils and aircraft-altered air; this lesson covers the physics of water vapor that underlies how the atmosphere responds to temperature, starting from your radiator.",
+   "level": "Undergraduate, intuition first, then derivation",
+   "minutes": 15,
+   "series": null,
+   "part": null,
+   "prerequisites": [
+    "Single-variable calculus (separable differential equations)",
+    "Ideal gas law",
+    "Basic idea of entropy and Gibbs energy"
+   ],
+   "objectives": [
+    "Explain saturation vapor pressure as a balance of molecular traffic, not as air 'holding' water",
+    "Derive (1/e_s) de_s/dT = L/(R_v T²) from equal Gibbs energies",
+    "Estimate the roughly 7% per kelvin growth and use it to predict indoor relative humidity",
+    "Connect the same number to heavier extreme rainfall"
+   ],
+   "sections": [
+    {
+     "heading": "Traffic across a surface",
+     "body": "Water molecules keep leaving a liquid surface and returning to it. **Saturation vapor pressure**, written \\(e_s\\), is the vapor pressure at which the two rates balance. Warmer water has more molecules energetic enough to escape, so the balance point sits higher.\n\nNotice what is missing: the air. \\(e_s\\) depends on temperature and hardly at all on whatever else is in the space above the water. Alistair Fraser's Bad Clouds FAQ is blunt about the popular phrase: \"Air is not holding the water vapor in any sense.\" He adds that \"if all the air is removed, the relationship between the equilibrium vapor pressure and temperature remains the same.\" William Brune's atmospheric science text says the same of \\(e_s\\): \"It is essentially independent of the atmospheric pressure, or any other factors.\"\n\n**Relative humidity** is \\(RH = e/e_s(T)\\), where \\(e\\) is the actual vapor pressure. The **dew point** \\(T_d\\) is the temperature where \\(e_s(T_d) = e\\).",
+     "figure_svg": "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\" font-size=\"13\"><line x1=\"30\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"30\" y1=\"150\" x2=\"30\" y2=\"15\" stroke=\"currentColor\"/><path class=\"a1\" d=\"M30 145 C120 140 200 110 250 30\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"/><line class=\"mu\" x1=\"30\" y1=\"125\" x2=\"270\" y2=\"125\" stroke=\"currentColor\" stroke-dasharray=\"4 3\"/><text x=\"200\" y=\"170\">temperature</text><text x=\"36\" y=\"28\">vapor pressure</text><text class=\"a1\" x=\"130\" y=\"90\" fill=\"currentColor\">e_s(T)</text><text class=\"mu\" x=\"175\" y=\"118\" fill=\"currentColor\">e fixed</text></svg>",
+     "figure_caption": "Heating moves you right along the curve. The actual vapor pressure e stays on the dashed line, so e / e_s falls.",
+     "callout": "Pitfall: 'warm air holds more water' predicts the right direction but names the wrong mechanism. Say instead that water vapor at saturation rises steeply with temperature."
+    },
+    {
+     "heading": "Why a heated house is dry",
+     "body": "Heating air adds no water. The vapor pressure \\(e\\) stays put while \\(e_s\\) climbs, so \\(RH\\) falls. The UW–Madison Weather Guys put it this way: \"Cold outside air entering your home is heated by your furnace; this increases the temperature but not the dew point.\"\n\nThe flip side is that very cold outdoor air can be nearly saturated while holding almost no water. Carla Helfferich wrote of Alaska in the Alaska Science Forum: \"It turns out that our frigid midwinter air is quite humid.\" Humid in relative terms, thin in absolute terms.",
+     "figure_svg": null,
+     "figure_caption": null,
+     "callout": null
+    },
+    {
+     "heading": "Derivation from equal Gibbs energy",
+     "body": "Along the coexistence curve of liquid and vapor the specific Gibbs energies are equal: \\(g_l = g_v\\). Moving along the curve, \\(dg_l = dg_v\\). With \\(dg = -s\\,dT + v\\,dp\\), where \\(s\\) is specific entropy and \\(v\\) specific volume, this gives the Clapeyron equation\n\n\\[\\frac{dp}{dT} = \\frac{\\Delta s}{\\Delta v} = \\frac{L}{T\\,\\Delta v},\\]\n\nwhere \\(L\\) is the latent heat of vaporization, so \\(\\Delta s = L/T\\).\n\nNow make two approximations. The vapor volume is far larger than the liquid volume, so \\(\\Delta v \\approx v_v\\). And the vapor is an ideal gas: \\(v_v = R_v T/e_s\\), with \\(R_v = 461.5\\) J/(kg·K). Then\n\n\\[\\frac{1}{e_s}\\frac{de_s}{dT} = \\frac{L}{R_v T^2}.\\]\n\nHolding \\(L\\) constant and integrating from a reference point \\((T_0, e_{s0})\\):\n\n\\[e_s(T) = e_{s0}\\exp\\!\\left[\\frac{L}{R_v}\\left(\\frac{1}{T_0}-\\frac{1}{T}\\right)\\right].\\]\n\nWith \\(e_{s0} = 6.11\\) hPa at \\(T_0 = 273\\) K. Clapeyron published the first form in 1834 using a Carnot cycle; Clausius put it on its thermodynamic footing in 1850.",
+     "figure_svg": null,
+     "figure_caption": null,
+     "callout": "L is not quite constant: 2.501×10⁶ J/kg at 0 °C and 2.257×10⁶ J/kg at 100 °C. Constant L is good to a percent or two over everyday temperatures."
+    },
+    {
+     "heading": "Where seven percent comes from",
+     "body": "The left side is the fractional growth per kelvin. At 273 K:\n\n\\[\\frac{L}{R_v T^2} = \\frac{2.501\\times10^6}{461.5\\times 273.15^2} \\approx 0.073\\ \\text{K}^{-1}.\\]\n\nSo about 7.3% per kelvin. The rate is nearer 6% around room temperature and about 8.5% near −20 °C. At roughly 7%, \\(e_s\\) doubles about every 10 °C.\n\nThere is a molecular reading too. Escaping costs about 0.47 eV per molecule, around 18 times \\(kT\\) at room temperature. The exponential is a Boltzmann factor, and its fractional change per kelvin is about \\(18/294 \\approx 6\\%\\).",
+     "figure_svg": null,
+     "figure_caption": null,
+     "callout": null
+    },
+    {
+     "heading": "Beyond the living room",
+     "body": "The same arithmetic runs the sky. IPCC AR6 FAQ 11.1 says: \"The intensification of extreme precipitation is driven by the increase in atmospheric water vapour (about 7% per 1°C of warming near the surface), although this is modulated by various dynamical changes.\" The same FAQ notes that slower processes hold global average precipitation to only 2 to 3% per 1 °C. Seven percent is a baseline for extremes, not a law for every place.\n\nIce adds a twist. Because the sublimation latent heat (2.834×10⁶ J/kg) exceeds that of vaporization, \\(e_s\\) over ice is lower than over water below 0 °C. At −10 °C that is about 2.60 hPa over ice against 2.87 hPa over water, so air saturated for droplets is roughly 10% supersaturated for ice, and crystals grow at the droplets' expense.",
+     "figure_svg": null,
+     "figure_caption": null,
+     "callout": null
+    }
+   ],
+   "worked_example": {
+    "problem": "Saturated outdoor air at −5 °C is brought inside and heated to 21 °C, adding no water. What is the indoor relative humidity? Then, for an assumed home, how much water per day would hold it at 40%?",
+    "steps": [
+     {
+      "title": "Pick a formula",
+      "body": "Use the Magnus form with \\(T\\) in °C and \\(e_s\\) in hPa: \\(e_s = 6.1094\\exp[17.625\\,T/(T+243.04)]\\)."
+     },
+     {
+      "title": "Evaluate both temperatures",
+      "body": "\\(e_s(-5) = 4.22\\) hPa. \\(e_s(21) = 24.82\\) hPa. The outdoor air is saturated, so \\(e = 4.22\\) hPa."
+     },
+     {
+      "title": "Relative humidity",
+      "body": "\\(RH = 4.22/24.82 \\approx 17\\%\\), before people, cooking and showers add water. Cross-check: the constant-L formula gives \\(e_s(21)\\approx 25.2\\) hPa, about 1.5% above Magnus."
+     },
+     {
+      "title": "Target of 40% RH",
+      "body": "\\(e = 0.40\\times 24.82 = 9.93\\) hPa, which corresponds to a dew point near 6.9 °C. Any window surface colder than that collects water."
+     },
+     {
+      "title": "Water needed per cubic meter",
+      "body": "Vapor density is \\(e/(R_vT)\\). Indoors at 294 K that is 7.3 g/m³; the warmed incoming air carries 3.1 g/m³. The shortfall is 4.2 g per cubic meter of fresh air."
+     },
+     {
+      "title": "Scale to a home (assumed, not measured)",
+      "body": "Suppose a 400 m³ home exchanges half its air each hour: 200 m³/h. That needs about 0.84 kg of water per hour, roughly 20 liters per day, minus what occupants already add. A small apartment scales down in proportion."
+     }
+    ],
+    "answer": "About 17% relative humidity. Holding 40% in the illustrative 400 m³ home would take roughly 20 liters of water a day, less what occupants contribute."
+   },
+   "exercises": [
+    {
+     "difficulty": "warm-up",
+     "prompt": "Using 'e_s doubles about every 10 °C', estimate the relative humidity when saturated air at −10 °C is heated to 20 °C. Then compare with Magnus values of 2.87 hPa at −10 °C and 23.33 hPa at 20 °C.",
+     "hint": "30 °C is three doublings.",
+     "solution": "Three doublings give a factor of 8, so RH is about 1/8 = 12.5%. Magnus gives 2.87/23.33 = 12.3%."
+    },
+    {
+     "difficulty": "core",
+     "prompt": "Compute \\(L/(R_vT^2)\\) at \\(T = 293\\) K using \\(L = 2.45\\times10^6\\) J/kg and \\(R_v = 461.5\\) J/(kg·K). Interpret the result.",
+     "hint": "Square 293 first, then divide.",
+     "solution": "\\(293^2 = 85849\\). \\(461.5\\times85849 = 3.962\\times10^7\\). \\(2.45\\times10^6/3.962\\times10^7 \\approx 0.062\\) per K, so about 6% growth in saturation vapor pressure per kelvin near 20 °C."
+    },
+    {
+     "difficulty": "stretch",
+     "prompt": "Repeat the derivation for ice and vapor with sublimation heat \\(L_s\\). Show that \\(e_{si} < e_s\\) below 0 °C, given both curves meet at 0 °C.",
+     "hint": "Compare the slopes of \\(\\ln e\\) against \\(T\\) at the meeting point.",
+     "solution": "The same steps give \\(d\\ln e_{si}/dT = L_s/(R_vT^2)\\). Since \\(L_s > L_v\\), the ice curve has the larger slope. Both equal 6.11 hPa at 273 K, so moving to colder temperatures the ice curve falls faster and \\(e_{si} < e_s\\) for all \\(T < 0\\) °C."
+    }
+   ],
+   "recall": {
+    "from_date": "2026-12-23",
+    "lesson": "The equation of time: why the earliest sunset comes two weeks before the shortest day",
+    "question": "Using the tilt rate \\((1 - 1/\\cos\\varepsilon)\\times 1.019^\\circ\\)/day with \\(\\varepsilon = 23.44^\\circ\\), verify the −22 s per day figure.",
+    "answer": "\\(\\cos 23.44^\\circ \\approx 0.9175\\), so \\(1/\\cos = 1.0899\\) and \\(1 - 1.0899 = -0.0899\\). Times 1.019 gives \\(-0.0916^\\circ\\)/day. Multiply by 240 s per degree: about \\(-22\\) s per day."
+   },
+   "takeaways": [
+    "Saturation vapor pressure depends on temperature, not on the air around it.",
+    "(1/e_s) de_s/dT = L/(R_v T²), about 7% per kelvin near freezing and 6% near room temperature.",
+    "Heating air without adding water lowers relative humidity because e stays fixed while e_s climbs.",
+    "The same 7% is the baseline for heavier extreme rainfall, though local results vary."
+   ],
+   "glossary": [
+    {
+     "term": "Saturation vapor pressure",
+     "definition": "The vapor pressure at which evaporation and condensation at a surface balance."
+    },
+    {
+     "term": "Relative humidity",
+     "definition": "The ratio of actual vapor pressure to saturation vapor pressure at the same temperature."
+    },
+    {
+     "term": "Dew point",
+     "definition": "The temperature at which saturation vapor pressure equals the actual vapor pressure."
+    },
+    {
+     "term": "Latent heat",
+     "definition": "The energy per unit mass absorbed in changing phase at constant temperature."
+    },
+    {
+     "term": "Magnus formula",
+     "definition": "An empirical fit for saturation vapor pressure as a function of Celsius temperature."
+    }
+   ],
+   "further": [
+    {
+     "name": "Brune, Fundamentals of Atmospheric Science, section 3.3",
+     "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Fundamentals_of_Atmospheric_Science_(Brune)/03%3A_Moist_Processes/3.03%3A_Phase_Diagram_for_Water_Vapor_-_Clausius_Clapeyron_Equation"
+    },
+    {
+     "name": "Tatum, Heat and Thermodynamics, ch. 14",
+     "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Heat_and_Thermodynamics_(Tatum)/14%3A_The_Clausius-Clapeyron_Equation"
+    },
+    {
+     "name": "Fraser, Bad Clouds FAQ",
+     "url": "https://personal.ems.psu.edu/~fraser/Bad/BadFAQ/BadCloudsFAQ.html"
+    },
+    {
+     "name": "EPA Mold Course, chapter 2",
+     "url": "https://www.epa.gov/mold/mold-course-chapter-2"
+    }
+   ],
+   "next_up": "A follow-up lesson would use the same relation to explain cloud formation, lifting condensation level and why dew point sets the base of a cloud."
+  },
+  "front": {
+   "lead_section": "weather_local",
+   "lead_headline": "Morning flurries, then a blustery dry afternoon as rivers stay high",
+   "lead_deck": "Light snow or flurries from about 7 a.m. to midday will mostly miss the pavement; the bigger local story is rivers still in flood after five wet days.",
+   "lead_body": "A weak trough brings flurries or light snow this morning, a trace to half an inch at most, mostly on grass. The afternoon turns dry and gusty from the northwest, with a high near 39 and gusts in the low to mid 20s mph. NWS Boston says the Pawtuxet at Cranston is in major flood, and rivers west and southwest of the city will take days to fall.",
+   "briefs": [
+    {
+     "section": "weather_local",
+     "text": "Watch for icy spots on the early commute; subfreezing air can freeze standing water from swollen rivers and streams."
+    },
+    {
+     "section": "weather_local",
+     "text": "The Charles at Dover, 6.58 ft in minor flood, is still forecast to rise to 6.8 ft by 7 p.m."
+    },
+    {
+     "section": "weather_world",
+     "text": "California's multi-day atmospheric river peaks late Thursday into New Year's Day, with 3 to 8 inches of coastal rain in Los Angeles by Friday."
+    },
+    {
+     "section": "weather_world",
+     "text": "The Paraguay River broke its 1983 record at Asunción, topping 9.29 m."
+    },
+    {
+     "section": "ai",
+     "text": "Update Claude Desktop today: Anthropic pulled the \"Umber Finch\" device scanner, and the double-usage promotion ends Sunday at 7 p.m."
+    },
+    {
+     "section": "science",
+     "text": "OpenAI now claims the full Birch and Swinnerton-Dyer formula, not just the rank, a bigger claim than earlier coverage."
+    },
+    {
+     "section": "lesson",
+     "text": "Why your heated apartment feels drier than the Sahara at night: one 1834 equation and about seven percent per degree."
+    }
+   ],
+   "editor_note": "Sunset is at 4:20 p.m. and the dry window runs from 4 to 8 p.m., so if you want a walk, take it then, with a hat for the wind."
+  }
+ }
+}
