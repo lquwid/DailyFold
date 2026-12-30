@@ -235,6 +235,8 @@
     } catch { /* storage unavailable */ }
     return out.sort((a, b) => (a.edition + a.order).localeCompare(b.edition + b.order));
   };
+  // The panel at the bottom gathers this issue's notes only; notes on other issues stay on those pages.
+  const issueNotes = () => allNotes().filter((n) => n.edition === edition);
   function describe(n) {
     const lines = [`Section: ${n.section}${PROMPTS[n.sectionId] ? ` (${PROMPTS[n.sectionId]})` : ""}`];
     if (n.headline) lines.push(`Article: "${n.headline}"${n.kicker ? ` [${n.kicker}]` : ""}`);
@@ -260,7 +262,7 @@
   const panel = document.querySelector("[data-notes-panel]");
   function refreshPanel() {
     if (!panel) return;
-    const list = allNotes();
+    const list = issueNotes();
     panel.hidden = list.length === 0;
     const ol = panel.querySelector("[data-notes-list]");
     ol.replaceChildren(...list.map((n) => {
@@ -269,7 +271,7 @@
       b.textContent = n.headline || n.section;
       const meta = document.createElement("span");
       meta.className = "meta";
-      meta.textContent = n.headline ? ` ${n.section} · ${n.edition}` : ` ${n.edition}`;
+      meta.textContent = n.headline ? ` ${n.section}` : "";
       const p = document.createElement("p");
       p.textContent = n.text;
       li.append(b, meta, p);
@@ -278,10 +280,10 @@
   }
   if (panel) {
     const status = panel.querySelector("[data-notes-status]");
-    panel.querySelector("[data-notes-send]").addEventListener("click", () => deliver(request(allNotes()), status));
+    panel.querySelector("[data-notes-send]").addEventListener("click", () => deliver(request(issueNotes()), status));
     panel.querySelector("[data-notes-clear]").addEventListener("click", () => {
-      if (!window.confirm("Clear every saved note on this phone?")) return;
-      allNotes().forEach((n) => { try { localStorage.removeItem("df:note:" + n.edition + ":" + n.ref); } catch { /* ignore */ } });
+      if (!window.confirm("Clear the notes on this issue?")) return;
+      issueNotes().forEach((n) => { try { localStorage.removeItem("df:note:" + n.edition + ":" + n.ref); } catch { /* ignore */ } });
       document.querySelectorAll("[data-note]").forEach((t) => { t.value = ""; t.dispatchEvent(new Event("input")); });
       refreshPanel();
     });
