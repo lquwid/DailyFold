@@ -78,8 +78,10 @@ jobs:
           key: edition-cache-${{ github.run_id }}
           restore-keys: edition-cache-
 
+      # "republish" skips every step that collects, researches or builds, so it can never spend.
       - name: Collect and write research briefs
         id: prep
+        if: ${{ !inputs.republish }}
         env:
           REBUILD: ${{ inputs.rebuild }}
           PRESET: ${{ inputs.preset }}
@@ -94,7 +96,7 @@ jobs:
       # the API's. Each desk's notes are saved where the build step looks for them; a desk that
       # fails here (usage limit, timeout) is researched through the API if the cap has room.
       - name: Research on the Claude subscription
-        if: steps.prep.outputs.briefs != '' && env.HAS_SUBSCRIPTION == 'true'
+        if: ${{ !inputs.republish && steps.prep.outputs.briefs != '' && env.HAS_SUBSCRIPTION == 'true' }}
         continue-on-error: true
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -126,6 +128,7 @@ jobs:
           wait
 
       - name: Build the edition
+        if: ${{ !inputs.republish }}
         env:
           REBUILD: ${{ inputs.rebuild }}
           PRESET: ${{ inputs.preset }}
@@ -140,6 +143,7 @@ jobs:
 
       - name: Keep the backlog and the edition
         id: commit
+        if: ${{ !inputs.republish }}
         run: |
           git config user.name "dailyfold-bot"
           git config user.email "dailyfold-bot@users.noreply.github.com"
@@ -160,7 +164,7 @@ jobs:
 
       # Also saved when the build failed partway, so a retry reuses the research already bought.
       - uses: actions/cache/save@v4
-        if: always() && steps.commit.outputs.built != 'false'
+        if: ${{ always() && !inputs.republish && steps.commit.outputs.built != 'false' }}
         with:
           path: |
             site/e
